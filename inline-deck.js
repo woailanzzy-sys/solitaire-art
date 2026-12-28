@@ -21,10 +21,17 @@ for(const r of [...table.entries,...table.variants]){
  additions.push({id,virtual:true,category:r.category,label:r.name,file:r.code+'.png',width,height,bytes:Math.floor(r.before.length*.75),source:r.kind,keywords:r.ids.join(' ')})
  }
 }
-const flow=flowData
+const flow=flowData,four=fourData
 Object.assign(assets,flow.assets)
 for(const r of flow.entries)links.set(r.ids[0],r)
-const frames=flow.screens.map(r=>{
+Object.assign(assets,four.assets)
+for(const r of four.entries){
+ r.before=assets[r.ids[0]].data
+ links.set(r.ids[0],r)
+ const original=items.find(a=>a.id===r.ids[0])
+ original.keywords=[original.keywords||'',r.name,r.code].join(' ')
+}
+const frames=[...flow.screens,...four.screens].map(r=>{
  links.set(r.code,r)
  return {id:r.code,label:r.name,virtual:true,category:r.category,file:r.after,width:900,height:1600,bytes:r.bytes,source:r.kind,keywords:r.ids.join(' ')+' '+r.note}
 })
@@ -61,9 +68,10 @@ function update(){
  })
 }
 function init(render){
- el('results').insertAdjacentHTML('beforebegin','<div class="pairBar" id="pairBar"><select id="scope" aria-label="显示范围"><option value="">全部原始资源</option><option value="done">仅已改版</option><option value="cards">整牌与牌背</option><option value="table">第二批 · 牌桌与操作</option><option value="flow">第三批 · 弹窗与流程</option></select><span id="pairCount"></span><button id="pick">全选当前</button><button id="unpick">清空选择</button><select id="form" aria-label="导出内容"><option value="all">前后对照 ZIP</option><option value="after">仅 D5 PNG</option><option value="before">仅原版预览</option><option value="source">原始文件</option><option value="sheet">并排图片 ZIP</option><option value="csv">配对表 CSV</option></select><button id="pack"></button><small id="tip"></small></div>')
+ el('results').insertAdjacentHTML('beforebegin','<div class="pairBar" id="pairBar"><select id="scope" aria-label="显示范围"><option value="">全部原始资源</option><option value="done">仅已改版</option><option value="cards">整牌与牌背</option><option value="table">第二批 · 牌桌与操作</option><option value="flow">第三批 · 弹窗与流程</option><option value="four">第四批 · 品牌与设置</option></select><span id="pairCount"></span><button id="pick">全选当前</button><button id="unpick">清空选择</button><select id="form" aria-label="导出内容"><option value="all">前后对照 ZIP</option><option value="after">仅 D5 PNG</option><option value="before">仅原版预览</option><option value="source">原始文件</option><option value="sheet">并排图片 ZIP</option><option value="csv">配对表 CSV</option></select><button id="pack"></button><small id="tip"></small></div>')
  el('stage').insertAdjacentHTML('beforeend','<div id="duo"><div class="two"><div><img id="leftPic" alt="改版前"></div><div><img id="rightPic" alt="D5"></div><input type="range" min="0" max="100" value="50" aria-label="滑动对比" id="cut"></div><div class="leg"><span>改版前</span><span>D5</span></div><button id="wipe">滑动对比</button></div>')
  el('detail').querySelector('.info').insertAdjacentHTML('beforeend','<section id="pairedInfo"><select id="linked" aria-label="原件与相关资源"></select><p id="origin"></p><div class="pairActions"><a id="d5">下载 D5</a><a hidden id="layer">透明层</a><button id="png">并排图</button><button id="both">本组 ZIP</button></div></section>')
+ if(location.hash==='#four')el('scope').value='four'
  if(location.hash==='#flow')el('scope').value='flow'
  if(location.hash==='#table')el('scope').value='table'
  if(location.hash==='#cards')el('scope').value='cards'
@@ -93,16 +101,18 @@ function init(render){
 function pool(all,c,only){
  if(prevCat!==c||prevOnly!==only){
  chosen.clear()
- if(only||prevOnly||(c>0&&c<3&&el('scope').value==='flow')||(c>2&&el('scope').value==='cards')||(el('scope').value==='table'&&![0,3,4,6,9].includes(c)))el('scope').value=''
+ if(only||prevOnly||(el('scope').value==='four'&&![0,2,3,4].includes(c))||(c>0&&c<3&&el('scope').value==='flow')||(c>2&&el('scope').value==='cards')||(el('scope').value==='table'&&![0,3,4,6,9].includes(c)))el('scope').value=''
  prevCat=c;prevOnly=only
  }
  el('pairBar').hidden=false
+ el('scope').options[5].disabled=only||![0,2,3,4].includes(c)
  el('scope').options[4].disabled=only||c===1||c===2
  el('scope').options[2].disabled=only||c>2
  el('scope').options[3].disabled=only||![0,3,4,6,9].includes(c)
  el('scope').options[2].textContent=c===1?'完整牌面':c===2?'完整牌背':'整牌与牌背'
- if(el('scope').value==='flow')return frames.concat(all.filter(a=>pair(a)?.flow))
- if(el('scope').value==='table')return all.filter(a=>pair(a)?.note&&!pair(a).flow).concat(additions)
+ if(el('scope').value==='four')return frames.filter(a=>pair(a).four).concat(all.filter(a=>pair(a)?.four))
+ if(el('scope').value==='flow')return frames.filter(a=>pair(a).flow).concat(all.filter(a=>pair(a)?.flow))
+ if(el('scope').value==='table')return all.filter(a=>pair(a)?.note&&!pair(a).flow&&!pair(a).four).concat(additions)
  if(el('scope').value==='cards')return cards
  if(el('scope').value==='done')return all.filter(pair).concat(frames)
  return all
@@ -110,15 +120,16 @@ function pool(all,c,only){
 function decorate(list,c,only){
  matches=list.filter(pair)
  const whole=el('scope').value==='cards'
- el('tip').textContent=el('scope').value==='flow'?'10 组录屏静帧与 10 组原包组件。整屏 D5 导出含透明前景层，原始文件含对应静帧。':el('scope').value==='table'?'第二批含 27 组原件配对和 12 项关联素材。组合及状态左侧为原版参考，点开可查具体来源。':whole?'四张 A 和牌背为原包整图。其余 48 张由原始点数、花色和 #435 预览底板合成，位置近似。':'左侧原版，右侧 D5。仅导出有配对的资源。点开组件可查看关联成品。'+(!only?' 可筛选整牌、第二批或第三批素材。':'')
+ el('tip').textContent=el('scope').value==='four'?'8 组整屏和 22 组独立资源。整屏左侧含 2 张录屏帧、6 张原包组件拼图，右侧可导出 D5 与透明层。':el('scope').value==='flow'?'10 组录屏静帧与 10 组原包组件。整屏 D5 导出含透明前景层，原始文件含对应静帧。':el('scope').value==='table'?'第二批含 27 组原件配对和 12 项关联素材。组合及状态左侧为原版参考，点开可查具体来源。':whole?'四张 A 和牌背为原包整图。其余 48 张由原始点数、花色和 #435 预览底板合成，位置近似。':'左侧原版，右侧 D5。仅导出有配对的资源。点开组件可查看关联成品。'+(!only?' 可按批次筛选素材。':'')
  const tiles=el('results').querySelectorAll('article')
  list.forEach((a,i)=>{
  const r=pair(a);if(!r)return
  const tile=tiles[i],thumb=tile.querySelector('.thumb')
  tile.classList.add('paired');if(r.note)tile.classList.add('tablePair')
- if(a.virtual){tile.querySelector('.star').remove();tile.querySelector('.tag').textContent=r.layer?'整屏 · '+r.code.slice(-2):r.extra?'关联 · #'+r.ids[0]:r.kind==='组件合成'?'合成 · '+a.id:'#'+a.id}
+ if(a.virtual){tile.querySelector('.star').remove();tile.querySelector('.tag').textContent=r.four&&r.layer?(r.kind==='原版录屏帧'?'录屏':'组件拼图')+' · '+r.code.slice(-2):r.layer?'整屏 · '+r.code.slice(-2):r.extra?'关联 · #'+r.ids[0]:r.kind==='组件合成'?'合成 · '+a.id:'#'+a.id}
  thumb.className='thumb duoThumb'+(r.oldSize?' part':'')
  thumb.innerHTML='<div><img loading="lazy" alt="原版" src="'+uri(r.before)+'"><small>原版</small></div><div><img loading="lazy" alt="D5" src="'+uri(r.after)+'"><small>D5</small></div>'
+ if(r.four&&r.layer)thumb.querySelector('small').textContent=r.kind==='原版录屏帧'?'录屏':'组件拼图'
  const title=tile.querySelector('strong')
  title.textContent=r.oldSize?r.name:a.label
  tile.querySelector('.meta').innerHTML='<span>'+(r.note?'D5 · '+r.newSize:r.oldSize?related(a.id).length+' 张关联牌':'D5 · 468 × 688')+'</span><button class="choosePair"></button>'
@@ -133,7 +144,8 @@ function show(a){
  el('zoom').style.display=r?'none':''
  el('detail').querySelector('.dialogbar strong').textContent=r?'资源详情 · 原版与 D5':'资源详情'
  if(!r){el('download').textContent='下载原图';return}
- const variants=r.flow?[r,...(r.layer?flow.entries.filter(v=>r.ids.includes(v.ids[0])):flow.screens.filter(v=>v.ids.includes(a.id)))]:r.note?[r,...table.variants.filter(v=>v.ids.includes(a.id))]:r.oldSize?[r,...related(a.id)]:[r]
+ const family=r.four?four:flow
+ const variants=r.flow||r.four?[r,...(r.layer?family.entries.filter(v=>r.ids.includes(v.ids[0])):family.screens.filter(v=>v.ids.includes(a.id)))]:r.note?[r,...table.variants.filter(v=>v.ids.includes(a.id))]:r.oldSize?[r,...related(a.id)]:[r]
  el('linked').replaceChildren(...variants.map((v,i)=>new Option((i?(r.note?'关联 · ':'关联整牌 · '):'')+v.name,i)))
  el('linked').hidden=variants.length===1
  el('duo').classList.remove('wipe');el('wipe').textContent='滑动对比'
@@ -146,7 +158,7 @@ function display(r){
  el('layer').hidden=!r.layer
  if(r.layer){el('layer').href=uri(r.layer);el('layer').download=r.layer}
  el('duo').classList.toggle('wide',r.code==='ui-hud'||r.code==='458-stats')
- el('duo').querySelector('.leg span').textContent=r.extra?'原版参考':'改版前'
+ el('duo').querySelector('.leg span').textContent=r.four&&r.layer?r.kind:r.extra?'原版参考':'改版前'
  el('leftPic').src=uri(r.before);el('rightPic').src=uri(r.after)
  el('duo').classList.toggle('piece',!!r.oldSize)
  el('details').innerHTML='<h2>'+r.name+'</h2><small>'+r.kind+'　/　'+r.code+'</small><p>原版 '+(r.oldSize||'160 × 231')+' → D5 '+(r.newSize||'468 × 688')+' px</p>'+r.ids.map(i=>'<a download="'+assets[i].file+'" href="'+uri(assets[i].data)+'">'+assets[i].file+' ↓</a>').join('')
@@ -160,7 +172,7 @@ async function comparePng(r){
  g.fillStyle='#f9f5e9';g.font='bold 36px Arial';g.fillText('SOLITAIRE    /    '+r.code,76,65,820)
  g.textAlign='right';g.fillStyle='#9ae4bc';g.fillText('D5    ·    v1.1',c.width-76,65)
  g.textAlign='center';g.font='bold 28px Arial';g.fillStyle='#ffffff'
- for(const [key,x,label] of [['before',320,r.extra?'Original  ·  Reference':r.kind!=='组件合成'?'Original':'Original  ·  Composite'],['after',880,'D5  ·  Classic Premium']]){
+ for(const [key,x,label] of [['before',320,r.four&&r.layer&&r.kind!=='原版录屏帧'?'Original  ·  Components':r.extra?'Original  ·  Reference':r.kind!=='组件合成'?'Original':'Original  ·  Composite'],['after',880,'D5  ·  Classic Premium']]){
   const img=new Image();img.src=uri(r[key]);await img.decode()
   if(r.layer){const left=key==='before'?76:1064;g.drawImage(img,left,110,900,1600);g.fillText(label,left+450,1778);continue}
   if(r.oldSize){

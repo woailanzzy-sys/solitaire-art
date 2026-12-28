@@ -35,7 +35,7 @@ function bundle(rows,assets,mode='all'){
   if(mode==='all'||mode==='before')files.set('before/'+r.code+'.png',decode(r.before))
   if(mode==='all'||mode==='after')files.set('D5/'+r.code+'.png',decode(r.after))
   if(r.layer&&(mode==='all'||mode==='after'))files.set('layers/'+r.code+'.png',decode(r.layer))
-  if(r.layer&&mode==='source')files.set('source/'+r.code+'-ref.png',decode(r.before))
+  if(r.layer&&mode==='source'&&r.kind!=='原包组件参考图')files.set('source/'+r.code+'-ref.png',decode(r.before))
   if(mode==='all'||mode==='source')for(const id of r.ids)files.set('source/'+assets[id].file,decode(assets[id].data))
  }
  if(mode==='all')files.set('mapping.csv',enc.encode(mapping(rows,assets)))
