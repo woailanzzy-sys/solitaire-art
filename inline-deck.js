@@ -15,8 +15,9 @@ let matches=[],active,prevCat
 const picked=()=>chosen.size?[...chosen].map(id=>originalPairs[id]):matches.map(pair)
 function update(){
  const set=picked()
- el('pack').disabled=!set.length
- el('pack').textContent=(chosen.size?'导出已选 ':'导出当前 ')+set.length
+ const waiting=set.filter(r=>!r.after).length
+ el('pack').disabled=!set.length||!!waiting
+ el('pack').textContent=waiting?'加载中 · 剩余 '+waiting:(chosen.size?'导出已选 ':'导出当前 ')+set.length
  el('unpick').disabled=!chosen.size;el('pick').disabled=!matches.length
  el('pairCount').textContent=matches.length+' 组可对照'
  document.querySelectorAll('.choosePair').forEach(b=>{
@@ -63,9 +64,11 @@ function decorate(list){
  const tiles=el('results').querySelectorAll('article')
  list.forEach((a,i)=>{
   const r=pair(a);if(!r)return
+  if(tiles[i].querySelector(".choosePair"))return
   const tile=tiles[i],thumb=tile.querySelector('.thumb')
   tile.classList.add('paired')
   thumb.className='thumb duoThumb part'
+  if(!r.after){thumb.innerHTML='<span>加载对照中…</span>';return}
   thumb.innerHTML='<div><img loading="lazy" alt="改版前" src="'+uri(r.before)+'"><small>改版前</small></div><div><img loading="lazy" alt="改版后" src="'+uri(r.after)+'"><small>改版后</small></div>'
   tile.querySelector('strong').textContent=r.name
   tile.querySelector('.meta').innerHTML='<span>改版后 · '+r.newSize+'</span><button class="choosePair"></button>'
@@ -104,5 +107,14 @@ async function comparePng(r){
  }
  return new Promise((ok,fail)=>c.toBlob(b=>b?ok(b):fail(Error('PNG')),'image/png'))
 }
-return {init,pool,decorate,show,info:a=>{const r=pair(a);return r?{id:a.id,name:r.name,before:a.file,after:'after-'+a.file}:null}}
+function fill(data){
+ for(const [id,[before,after]] of Object.entries(data)){
+  Object.assign(originalPairs[id],{before,after})
+  assets[id].data=before
+ }
+ if(!matches.some(a=>data[a.id]))return
+ if(!pending)pending=requestAnimationFrame(()=>{pending=0;decorate(result)})
+}
+let pending=0
+return {fill,init,pool,decorate,show,info:a=>{const r=pair(a);return r?{id:a.id,name:r.name,before:a.file,after:'after-'+a.file}:null}}
 })()

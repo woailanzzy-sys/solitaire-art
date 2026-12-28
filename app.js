@@ -96,6 +96,7 @@ $('results').onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('article'))e.tar
 function show(i){
  current=(i+result.length)%result.length
  const a=result[current]
+ if(deck?.info(a)&&!originalPairs[a.id].after){$('tip').textContent='该资源正在加载，请稍后再试。';return}
  $('position').textContent=(current+1)+' / '+result.length
  viewImage(a);$('large').alt=a.label
  $('large').className='';$('zoom').textContent='原始尺寸'
