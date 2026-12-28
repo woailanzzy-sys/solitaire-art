@@ -1,3 +1,38 @@
+const imagesLoaded={},requests={}
+function ensureImage(id){
+ if(images[id])return Promise.resolve(images[id])
+ const n=groupOf[id]
+ if(!requests[n])requests[n]=new Promise((ok,fail)=>{
+  const script=document.createElement('script')
+  script.src='pack-'+n+'.js'
+  script.onload=()=>{script.remove();ok()}
+  script.onerror=()=>{delete requests[n];script.remove();fail()}
+  document.head.append(script)
+ })
+ return requests[n].then(()=>images[id])
+}
+function hydrate(img){
+ const id=img.dataset.image
+ const show=data=>{
+  if(img.dataset.image!==id)return
+  img.src=data
+  if(img.id==='large'){$('download').href=data;$('download').textContent='下载原图'}
+ }
+ if(images[id])return show(images[id])
+ ensureImage(id).then(show).catch(()=>{if(img.dataset.image===id)img.alt='加载失败，点击图片重试'})
+}
+const watcher=new IntersectionObserver(entries=>{
+ for(const e of entries)if(e.isIntersecting){watcher.unobserve(e.target);hydrate(e.target)}
+},{rootMargin:'180px'})
+function watchGrid(){
+ watcher.disconnect()
+ document.querySelectorAll('.thumb img').forEach(img=>images[img.dataset.image]?hydrate(img):watcher.observe(img))
+}
+function viewImage(a){
+ $('download').removeAttribute('href');$('download').textContent='加载中…'
+ const img=$('large')
+ img.removeAttribute('src');img.dataset.image=a.id;img.onclick=()=>hydrate(img);hydrate(img)
+}
 const $=id=>document.getElementById(id)
 const paths={
 grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
@@ -35,8 +70,8 @@ function render(){
  $('title').innerHTML=(only&&!cat?'我的收藏':groups[cat])+'<small>'+result.length+'</small>'
  $('export').disabled=!result.length
  $('export').title='导出当前筛选的 '+result.length+' 项资源为 JSON'
- $('results').innerHTML=result.map(a=>`<article data-id="${a.id}" tabindex="0" title="${a.file}"><span class="tag">#${a.id}</span><button class="star ${fav.has(a.id)?'fav':''}" aria-label="收藏 ${a.label}" aria-pressed="${fav.has(a.id)}">${icon('star')}</button><div class="checks thumb"><img loading="lazy" alt="${a.label}" src="${src(a)}"></div><div class="caption"><div class="meta">${a.width} × ${a.height} px<b>PNG</b></div><strong>${a.label}</strong><span class="filename">${a.file}</span></div></article>`).join('')||'<div class="empty">'+(only&&!fav.size?'点击图片右上角的星标，将资源加入收藏':'没有找到匹配的资源')+'</div>'
- if(!$('results').classList.contains('rows'))document.querySelectorAll('.caption').forEach(c=>c.append(c.firstChild))
+ $('results').innerHTML=result.map(a=>`<article data-id="${a.id}" tabindex="0" title="${a.file}"><span class="tag">#${a.id}</span><button class="star ${fav.has(a.id)?'fav':''}" aria-label="收藏 ${a.label}" aria-pressed="${fav.has(a.id)}">${icon('star')}</button><div class="checks thumb"><img loading="lazy" alt="${a.label}" data-image="${a.id}"></div><div class="caption"><div class="meta">${a.width} × ${a.height} px<b>PNG</b></div><strong>${a.label}</strong><span class="filename">${a.file}</span></div></article>`).join('')||'<div class="empty">'+(only&&!fav.size?'点击图片右上角的星标，将资源加入收藏':'没有找到匹配的资源')+'</div>'
+ watchGrid();if(!$('results').classList.contains('rows'))document.querySelectorAll('.caption').forEach(c=>c.append(c.firstChild))
 }
 function toggle(id){
  fav.has(id)?fav.delete(id):fav.add(id)
@@ -72,10 +107,10 @@ function show(i){
  current=(i+result.length)%result.length
  const a=result[current]
  $('position').textContent=(current+1)+' / '+result.length
- $('large').src=src(a);$('large').alt=a.label
+ viewImage(a);$('large').alt=a.label
  $('large').className='';$('zoom').textContent='原始尺寸'
  $('details').innerHTML=`<h2>${a.label}</h2><small>#${a.id}　/　${a.category}</small><p>文件名</p>${a.file}<p>图片规格</p>${a.width} × ${a.height} px　 PNG　 ${(a.bytes/1024).toFixed(2)} KB<p>APK 内路径</p>${a.source}`
- $('download').href=src(a);$('download').download=a.file;mark()
+ $('download').download=a.file;mark()
  if(!$('detail').open)$('detail').showModal()
 }
 $('mark').onclick=()=>{toggle(result[current].id);mark()}
