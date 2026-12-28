@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>动效库 · Solitaire 美术工作台</title>
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="motion.css"><style>@media(max-width:1120px){header nav,body nav{overflow-x:auto;white-space:nowrap;gap:14px}nav>*{flex-shrink:0}}</style></head>
+<link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="motion.css"><style>/*pairs*/header nav{overflow-x:auto;white-space:nowrap;min-width:0}header nav>*{flex-shrink:0}.brand,#export{flex-shrink:0}/*endpairs*/@media(max-width:1120px){header nav,body nav{overflow-x:auto;white-space:nowrap;gap:14px}nav>*{flex-shrink:0}}</style></head>
 <body>
 <header><div class="wrap bar">
 <a class="brand" href="index.html"><b>♠</b>Solitaire <span>美术工作台</span></a>
-<nav><a href="index.html">资源库</a><a class="active" href="motion.html">动效库</a><a href="index.html#saved">我的收藏</a><a href="audio.html" target="_blank">音效库 ↗</a><a class="local-spec" href="design/index.html?v=D5-1.1">设计规范</a><a class="history-link" href="history.html">版本记录</a></nav>
+<nav><a class="active" href="index.html">资源库</a><a class="local-spec" href="design/index.html?v=D5-1.1">设计规范</a><a class="history-link" href="history.html">版本记录</a></nav>
 <button id="export">↓　导出清单</button></div></header>
 <main class="wrap">
+<div class="mediaTabs" role="navigation" aria-label="资源类型"><a href="index.html">图片 <small>457</small></a><a href="motion.html" aria-current="page">动效 <small>20</small></a><a href="audio.html">音效 <small>22</small></a></div>
 <div class="heading"><h1>动效库</h1><div class="tabs"><button id="real" class="chosen">录屏片段 <small>20</small></button><button id="config">原始配置 <small>17</small></button></div></div>
 <div id="footage">
 <section class="viewer">

@@ -39,16 +39,18 @@
 .wipe #cut{display:block;width:100%;accent-color:var(--mint);margin:12px 0 0}
 .wipe .two>div+div:after{content:'';position:absolute;left:var(--pct);inset-block:0;width:2px;background:#6ddbb6}
 @media(max-width:850px){#form{margin-left:0}.pairBar select{width:auto}.rows .paired{gap:7px}.rows .paired .thumb{width:125px}.rows .paired .meta{float:none;height:auto;flex-wrap:wrap;margin:0;gap:4px}.paired .caption{padding:9px}.paired .meta{font-size:10px}.choosePair{padding:3px}.hasPair #stage{min-height:0}.two>div{max-width:180px}.wipe .two{grid-template-columns:min(68%,180px)}}
-@media(max-width:680px){.duoThumb img{height:88px}.duoThumb:not(.part)>div:first-child img{height:96.8px;margin:-4.4px -3%}.rows .paired .star{margin-right:4px}.rows .paired .filename{display:none}.pairBar{gap:6px}.pairBar button{padding:8px}.paired .meta{height:auto;flex-wrap:wrap}}
+@media(max-width:680px){.duoThumb img{height:88px}.duoThumb:not(.part)>div:first-child img{height:96.8px;margin:-4.4px -3%}.rows .paired .filename{display:none}.pairBar{gap:6px}.pairBar button{padding:8px}.paired .meta{height:auto;flex-wrap:wrap}}
 
 .tablePair .duoThumb{background:linear-gradient(120deg,#205643,#103a30)}
 .tablePair .meta{font-size:11px}
 #duo.wide .two{flex-direction:column;gap:24px}
 #duo.wide .two>div{width:100%;aspect-ratio:4/1;max-width:none}
 #duo.wide.wipe .two{grid-template-columns:100%}
-#duo.wide:not(.wipe) .two>div:before{content:'原版参考';display:block;color:var(--mint)}
-#duo.wide:not(.wipe) .two>div+div:before{content:'D5'}
+#duo.wide:not(.wipe) .two>div:before{content:'改版前';display:block;color:var(--mint)}
+#duo.wide:not(.wipe) .two>div+div:before{content:'改版后'}
 #duo.wide:not(.wipe) .leg{visibility:hidden}
 #duo.wide:not(.wipe) .two>div{height:130px}
 #duo.wide:not(.wipe) .two img{height:105px}
 #duo.wide.wipe .two>div{aspect-ratio:3/1}
+
+.paired .meta{flex-wrap:wrap;height:auto;font-size:12px}.paired .tag{pointer-events:none}

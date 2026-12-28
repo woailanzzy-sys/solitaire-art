@@ -13,7 +13,7 @@ const versions = [
 const get=id=>document.getElementById(id)
 const find=id=>versions.find(v=>v.id===id)
 const a=get('a'),b=get('b'),stage=get('stage')
-get('count').textContent=versions.length+' 份稿件 · 同一牌局'
+
 for(const v of versions){
  for(const select of [a,b])select.add(new Option(v.id,v.id))
  const btn=document.createElement('button')
@@ -59,5 +59,38 @@ get('swap').onclick=()=>{[a.value,b.value]=[b.value,a.value];render()}
 get('side').onclick=()=>{split=false;render()}
 get('slide').onclick=()=>{split=true;render()}
 get('slider').oninput=e=>stage.style.setProperty('--pct',e.target.value+'%')
-window.onhashchange=restore
-restore()
+
+function listChanges(){
+ const q=get('changeQuery').value.trim().toLowerCase()
+ const list=changes.filter(r=>Object.values(r).join(' ').toLowerCase().includes(q))
+ get('count').textContent=list.length+' 条更新'
+ const root=get('entries')
+ root.replaceChildren()
+ if(!list.length)root.textContent='没有匹配的更新记录'
+ for(const r of list){
+  const row=document.createElement('section')
+  row.innerHTML='<time></time><div><span></span><b></b><p></p></div>'
+  row.children[0].textContent=r.date.length===10?r.date:new Date(r.date).toLocaleString('sv-SE',{timeZone:'Asia/Shanghai'}).slice(0,16)
+  row.querySelector('span').textContent=r.area
+  row.querySelector('b').textContent=r.title
+  row.querySelector('p').textContent=r.detail
+  if(r.sha){
+   const a=document.createElement('a')
+   a.href='https://github.com/woailanzzy-sys/solitaire-art/commit/'+r.sha
+   a.target='_blank';a.rel='noopener';a.textContent=r.sha.slice(0,7)+' ↗';row.append(a)
+  }
+  root.append(row)
+ }
+}
+function route(){
+ const visual=!!location.hash&&location.hash!=='#updates'
+ get('updates').hidden=visual
+ get('compareGrid').hidden=!visual
+ document.querySelector('.title a').hidden=!visual
+ get(visual?'compareLink':'updatesLink').setAttribute('aria-current','page')
+ get(visual?'updatesLink':'compareLink').removeAttribute('aria-current')
+ if(visual){get('count').textContent=versions.length+' 份稿件';restore()}else listChanges()
+}
+get('changeQuery').oninput=listChanges
+window.onhashchange=route
+route()

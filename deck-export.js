@@ -26,12 +26,20 @@ function zip(files){
  return new Blob([...data,...central,record([0x06054b50],0,0,files.size,files.size,[centralSize],[start],0)],{type:'application/zip'})
 }
 function mapping(rows,assets){
+ if(rows.every(r=>r.kind==='原包文件')){
+  const table=[['编号','名称','原始文件','改版前','改版后','改版前尺寸','改版后尺寸'],...rows.map(r=>[r.code,r.name,assets[r.code].file,'before/'+assets[r.code].file,'after/'+assets[r.code].file,r.oldSize,r.newSize])]
+  return '\ufeff'+table.map(row=>row.map(x=>'"'+x.replaceAll('"','""')+'"').join(',')).join('\r\n')
+ }
  const table=[['牌码或组件','名称','原版来源','对照图','D5 文件','原始组件编号','原始组件文件','配对说明','原版尺寸','D5 尺寸','透明层'],...rows.map(r=>[r.code,r.name,r.kind,'before/'+r.code+'.png','D5/'+r.code+'.png',r.ids.map(i=>'#'+i).join(' / '),r.ids.map(i=>assets[i].file).join(' / '),r.note|| (r.kind==='组件合成'?'435 为预览底板，实际运行时引用待核':r.code==='part-435'?'候选底板，实际引用待核':r.kind),r.oldSize||'160 × 231',r.newSize||'468 × 688',r.layer?'layers/'+r.code+'.png':''])]
  return '\ufeff'+table.map(row=>row.map(x=>'"'+x.replaceAll('"','""')+'"').join(',')).join('\r\n')
 }
 function bundle(rows,assets,mode='all'){
  const files=new Map(),decode=s=>s instanceof Uint8Array?s:Uint8Array.from(atob(s),v=>v.charCodeAt(0))
  for(const r of rows){
+  if(r.kind==='原包文件'){
+   for(const side of ['before','after'])if(mode==='all'||mode===side)files.set(side+'/'+assets[r.code].file,decode(r[side]))
+   continue
+  }
   if(mode==='all'||mode==='before')files.set('before/'+r.code+'.png',decode(r.before))
   if(mode==='all'||mode==='after')files.set('D5/'+r.code+'.png',decode(r.after))
   if(r.layer&&(mode==='all'||mode==='after'))files.set('layers/'+r.code+'.png',decode(r.layer))
