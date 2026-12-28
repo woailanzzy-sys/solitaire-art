@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>版本记录 · Solitaire 美术工作台</title>
+<link rel="stylesheet" href="style.css">
+<style>
+nav{overflow-x:auto;white-space:nowrap}nav>*{flex-shrink:0}
+main{padding:28px 0 56px}.title,.toolbar,.pair,.meta,.notehead{display:flex;align-items:center;gap:14px}
+.title,.toolbar,.notehead{justify-content:space-between}
+.title{margin-bottom:22px}h1{margin:0;font-size:28px}small,.muted{color:var(--muted)}
+.title a,.meta a,.notehead b{color:var(--mint)}
+.grid{display:grid;grid-template-columns:248px minmax(0,1fr);gap:32px}
+#log{display:flex;flex-direction:column;gap:6px}
+#log button{padding:12px;border-radius:12px;border:1px solid transparent;text-align:left;gap:12px}
+#log button:hover,.mode{background:#1a2025}
+#log button[aria-pressed=true]{background:#15322c;border-color:#397c68;color:var(--mint)}
+#log strong{font-size:17px;display:inline-block;min-width:45px}
+#log small{display:block;font-size:13px;margin-top:6px}
+.tag{font-size:12px;color:#afbcc6}.approved .tag{color:var(--mint)}
+.dot{width:10px;height:10px;border:2px solid #70808b;border-radius:50%;margin:0 4px}
+.approved .dot{background:var(--mint);border-color:var(--mint)}
+.toolbar{flex-wrap:wrap;margin-bottom:14px}.pair{gap:8px}
+select,.mode{border-radius:9px;border:1px solid #384149;background:#1b2127;padding:9px 11px}
+.mode{display:flex;padding:3px}.mode button{border-radius:6px;padding:7px 13px}
+.mode [aria-pressed=true]{background:var(--mint);color:#092e22;font-weight:600}
+#swap{font-size:23px;padding:4px 8px}
+#stage{display:flex;justify-content:center;gap:16px;border-radius:14px;background:#090e11;padding:16px;position:relative}
+.frame{width:min(46%,34vh,450px);position:relative}
+.frame img{width:100%;aspect-ratio:9/16;display:block;border-radius:8px}
+#stage.split .frame{width:min(100%,42vh,540px)}
+.split #right{position:absolute;inset:16px 0;margin:auto;clip-path:inset(0 0 0 var(--pct))}
+#drag{display:none;position:absolute;inset:0;margin:auto;width:min(calc(100% - 32px),42vh,540px)}
+.split #drag{display:block}
+#drag input{position:absolute;inset:0;margin:0;width:100%;height:100%;cursor:ew-resize;opacity:0}
+#drag:focus-within{outline:2px solid var(--mint)}
+#drag span{pointer-events:none;position:absolute;top:16px;bottom:16px;width:2px;background:white;left:var(--pct);box-shadow:0 0 6px #0008}
+#drag span:after{content:'↔';position:absolute;top:50%;transform:translate(-50%,-50%);background:white;color:#123b32;font-size:22px;border-radius:50%;width:36px;line-height:36px;text-align:center}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.note{background:var(--panel);padding:17px;border:1px solid var(--line);border-radius:12px}
+.notehead{font-size:16px;flex-wrap:wrap;gap:6px}.note a{font-size:13px}
+.note p{color:#c4cdd5;line-height:1.75;margin:10px 0 0}
+.meta{font-size:13px;margin:12px 0;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:960px){.grid{display:block}#log{flex-direction:row;overflow:auto;margin-bottom:16px}#log button{flex:none}.dot{display:none}.title{margin-bottom:12px}}
+@media(max-width:600px){main{padding-top:18px}h1{font-size:22px}.title small,.pair .muted{display:none}.toolbar{gap:8px}.notes{grid-template-columns:1fr}.note{padding:13px}#stage{gap:8px}.pair{gap:5px}.mode button{padding:6px 12px}.title a{font-size:13px}}
+</style></head>
+<body><header><div class="wrap bar">
+<a class="brand" href="index.html"><b>♠</b>Solitaire <span>美术工作台</span></a>
+<nav><a href="index.html">资源库</a><a href="motion.html">动效库</a><a href="index.html#saved">我的收藏</a><a href="audio.html" target="_blank">音效库 ↗</a><a href="design/index.html">设计规范</a><a href="history.html" class="active" aria-current="page">版本记录</a></nav>
+</div></header>
+<main class="wrap">
+<div class="title"><div class="pair"><h1>版本记录</h1><small id="count"></small></div><a href="design/index.html">D4 定稿 · 设计规范 ↗</a></div>
+<div class="grid"><div><div id="log" aria-label="选择版本"></div></div>
+<section>
+<div class="toolbar"><div class="pair">
+<span class="muted">对比</span><select id="a" aria-label="左侧版本"></select><button id="swap" title="交换左右版本" aria-label="交换左右版本">⇄</button><select id="b" aria-label="右侧版本"></select>
+</div><div class="mode"><button id="side">并排查看</button><button id="slide">滑动对比</button></div></div>
+<div id="stage" style="--pct:50%">
+<div class="frame" id="left"><img></div><div class="frame" id="right"><img></div>
+<div id="drag"><span></span><input id="slider" type="range" min="0" max="100" value="50" aria-label="左右分界线"></div></div>
+<div class="meta"><span id="status" aria-live="polite"></span><span class="muted">同一牌局 · 900 × 1600</span></div>
+<div class="notes"><div class="note"></div><div class="note"></div></div>
+</section></div></main>
+<script src="history.js"></script></body></html>
