@@ -1,6 +1,6 @@
 (()=>{
 const $=id=>document.getElementById(id),folder=document.querySelector('.showroom').dataset.folder
-const url=(s,side)=>folder+s.id+'-'+side+'.png'
+const url=(s,side)=>folder+s.id+'-'+side+'.png?v=18'
 let current,selected='after'
 $('total').textContent=scenes.length+' 组'
 $('pages').innerHTML=scenes.map(s=>`<a href="#${s.id}"><img alt="" src="${url(s,'after')}">${s.title}</a>`).join('')
