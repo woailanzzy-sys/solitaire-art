@@ -6,7 +6,7 @@ for(const a of items){
  if(!r)continue
  assets[a.id]={file:a.file,data:r.before}
  Object.assign(r,{ids:[a.id],oldSize:a.width+' × '+a.height,kind:'原包文件'})
- a.keywords=[a.keywords||'',r.name].join(' ')
+ a.keywords=[a.keywords||'',r.name,r.keywords||''].join(' ')
 }
 const save=(file,blob)=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
@@ -28,6 +28,7 @@ function init(render){
  el('results').insertAdjacentHTML('beforebegin','<div class="pairBar" id="pairBar"><select id="scope" aria-label="显示范围"><option value="">全部资源</option><option value="done">已改版</option><option value="pending">未改版</option></select><span id="pairCount"></span><button id="pick">全选当前</button><button id="unpick">清空选择</button><select id="form" aria-label="导出内容"><option value="all">前后对照 ZIP</option><option value="after">仅改版后 PNG</option><option value="before">仅改版前 PNG</option><option value="sheet">并排图片 ZIP</option><option value="csv">配对表 CSV</option></select><button id="pack"></button><small id="tip"></small></div>')
  el('stage').insertAdjacentHTML('beforeend','<div id="duo"><div class="two"><div><img id="leftPic" alt="改版前"></div><div><img id="rightPic" alt="改版后"></div><input type="range" min="0" max="100" value="50" aria-label="滑动对比" id="cut"></div><div class="leg"><span>改版前</span><span>改版后</span></div><button id="wipe">滑动对比</button></div>')
  el('detail').querySelector('.info').insertAdjacentHTML('beforeend','<section id="pairedInfo"><p id="origin"></p><div class="pairActions"><a id="d5">下载改版后</a><button id="png">并排图</button><button id="both">本组 ZIP</button></div></section>')
+ if(location.hash==='#batch9')el('query').value='第九批'
  if(/^#\d+$/.test(location.hash))el('query').value=location.hash
  el('scope').onchange=()=>{chosen.clear();render()}
  el('pick').onclick=()=>{matches.forEach(a=>chosen.add(a.id));update()}
