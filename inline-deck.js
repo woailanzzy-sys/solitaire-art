@@ -26,9 +26,10 @@ function update(){
  })
 }
 function init(render){
- el('results').insertAdjacentHTML('beforebegin','<div class="pairBar" id="pairBar"><select id="scope" aria-label="显示范围"><option value="">全部资源</option><option value="done">已改版</option><option value="pending">未改版</option></select><span id="pairCount"></span><button id="pick">全选当前</button><button id="unpick">清空选择</button><select id="form" aria-label="导出内容"><option value="all">前后对照 ZIP</option><option value="after">仅改版后 PNG</option><option value="before">仅改版前 PNG</option><option value="sheet">并排图片 ZIP</option><option value="csv">配对表 CSV</option></select><button id="pack"></button><small id="tip"></small></div>')
+ el('results').insertAdjacentHTML('beforebegin','<div class="pairBar" id="pairBar"><select id="scope" aria-label="显示范围"><option value="">全部资源</option><option value="done">已改版</option><option value="reuse">原样复用</option></select><span id="pairCount"></span><button id="pick">全选当前</button><button id="unpick">清空选择</button><select id="form" aria-label="导出内容"><option value="all">前后对照 ZIP</option><option value="after">仅改版后 PNG</option><option value="before">仅改版前 PNG</option><option value="sheet">并排图片 ZIP</option><option value="csv">配对表 CSV</option></select><button id="pack"></button><small id="tip"></small></div>')
  el('stage').insertAdjacentHTML('beforeend','<div id="duo"><div class="two"><div><img id="leftPic" alt="改版前"></div><div><img id="rightPic" alt="改版后"></div><input type="range" min="0" max="100" value="50" aria-label="滑动对比" id="cut"></div><div class="leg"><span>改版前</span><span>改版后</span></div><button id="wipe">滑动对比</button></div>')
  el('detail').querySelector('.info').insertAdjacentHTML('beforeend','<section id="pairedInfo"><p id="origin"></p><div class="pairActions"><a id="d5">下载改版后</a><button id="png">并排图</button><button id="both">本组 ZIP</button></div></section>')
+ if(location.hash==='#batch14')el('query').value='第十四批'
  if(location.hash==='#batch13')el('query').value='第十三批'
  if(location.hash==='#batch12')el('query').value='第十二批'
  if(location.hash==='#batch11')el('query').value='第十一批'
@@ -60,11 +61,12 @@ function init(render){
 function pool(all,c){
  if(prevCat!==c){chosen.clear();prevCat=c}
  const scope=el('scope').value
- return scope?all.filter(a=>Boolean(pair(a))===(scope==='done')):all
+ return scope?all.filter(a=>pair(a)&&Boolean(pair(a).reuse)===(scope==='reuse')):all
 }
 function decorate(list){
  matches=list.filter(pair)
- el('tip').textContent='左侧为改版前，右侧为改版后。仅有配对的原件可导出对照。'
+ const reused=matches.filter(a=>pair(a).reuse).length
+ el('tip').textContent='已改版 '+(matches.length-reused)+' 件 · 原样复用 '+reused+' 件。复用项的前后文件完全相同。'
  const tiles=el('results').querySelectorAll('article')
  list.forEach((a,i)=>{
   const r=pair(a);if(!r)return
@@ -75,7 +77,7 @@ function decorate(list){
   if(!r.after){thumb.innerHTML='<span>加载对照中…</span>';return}
   thumb.innerHTML='<div><img loading="lazy" alt="改版前" src="'+uri(r.before)+'"><small>改版前</small></div><div><img loading="lazy" alt="改版后" src="'+uri(r.after)+'"><small>改版后</small></div>'
   tile.querySelector('strong').textContent=r.name
-  tile.querySelector('.meta').innerHTML='<span>改版后 · '+r.newSize+'</span><button class="choosePair"></button>'
+  tile.querySelector('.meta').innerHTML='<span>'+(r.reuse?'原样复用':'改版后')+' · '+r.newSize+'</span><button class="choosePair"></button>'
   tile.querySelector('.choosePair').onclick=e=>{e.stopPropagation();chosen.has(a.id)?chosen.delete(a.id):chosen.add(a.id);update()}
  })
  update()
@@ -93,7 +95,7 @@ function show(a){
  el('wipe').textContent='滑动对比'
  el('cut').value=50;el('duo').style.setProperty('--pct','50%')
  el('leftPic').src=uri(r.before);el('rightPic').src=uri(r.after)
- el('origin').textContent='改版后 · '+r.name+' · '+r.newSize+' px'
+ el('origin').textContent=(r.reuse?'原样复用 · 与原图一致 · ':'改版后 · ')+r.name+' · '+r.newSize+' px'
  el('download').textContent='下载改版前';el('download').href=uri(r.before);el('download').download=a.file
  el('d5').href=uri(r.after);el('d5').download='after-'+a.file
 }
@@ -103,7 +105,7 @@ async function comparePng(r){
  ctx.fillStyle='#09392c';ctx.fillRect(0,0,c.width,c.height)
  ctx.fillStyle='#fff';ctx.font='bold 34px "Microsoft YaHei", sans-serif';ctx.textAlign='center'
  ctx.fillText('#'+r.code+'   '+r.name,600,68,1100)
- for(const [key,x,label] of [['before',320,'改版前'],['after',880,'改版后']]){
+ for(const [key,x,label] of [['before',320,'改版前'],['after',880,r.reuse?'改版后（原样复用）':'改版后']]){
   const img=new Image();img.src=uri(r[key]);await img.decode()
   const k=Math.min(490/img.width,658/img.height)
   ctx.drawImage(img,x-img.width*k/2,463-img.height*k/2,img.width*k,img.height*k)
@@ -120,5 +122,5 @@ function fill(data){
  if(!pending)pending=requestAnimationFrame(()=>{pending=0;decorate(result)})
 }
 let pending=0
-return {fill,init,pool,decorate,show,info:a=>{const r=pair(a);return r?{id:a.id,name:r.name,before:a.file,after:'after-'+a.file}:null}}
+return {fill,init,pool,decorate,show,info:a=>{const r=pair(a);return r?{id:a.id,name:r.name,status:r.reuse?'原样复用':'已改版',before:a.file,after:'after-'+a.file}:null}}
 })()

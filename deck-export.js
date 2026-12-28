@@ -27,7 +27,7 @@ function zip(files){
 }
 function mapping(rows,assets){
  if(rows.every(r=>r.kind==='原包文件')){
-  const table=[['编号','名称','原始文件','改版前','改版后','改版前尺寸','改版后尺寸'],...rows.map(r=>[r.code,r.name,assets[r.code].file,'before/'+assets[r.code].file,'after/'+assets[r.code].file,r.oldSize,r.newSize])]
+  const table=[['编号','名称','原始文件','改版前','改版后','改版前尺寸','改版后尺寸','处理方式'],...rows.map(r=>[r.code,r.name,assets[r.code].file,'before/'+assets[r.code].file,'after/'+assets[r.code].file,r.oldSize,r.newSize,r.reuse?'原样复用':'已改版'])]
   return '\ufeff'+table.map(row=>row.map(x=>'"'+x.replaceAll('"','""')+'"').join(',')).join('\r\n')
  }
  const table=[['牌码或组件','名称','原版来源','对照图','D5 文件','原始组件编号','原始组件文件','配对说明','原版尺寸','D5 尺寸','透明层'],...rows.map(r=>[r.code,r.name,r.kind,'before/'+r.code+'.png','D5/'+r.code+'.png',r.ids.map(i=>'#'+i).join(' / '),r.ids.map(i=>assets[i].file).join(' / '),r.note|| (r.kind==='组件合成'?'435 为预览底板，实际运行时引用待核':r.code==='part-435'?'候选底板，实际引用待核':r.kind),r.oldSize||'160 × 231',r.newSize||'468 × 688',r.layer?'layers/'+r.code+'.png':''])]
