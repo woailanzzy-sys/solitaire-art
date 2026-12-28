@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拼装效果 · Solitaire 美术工作台</title>
+<link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="assembly.css"></head>
+<body><header><div class="wrap bar">
+<a class="brand" href="index.html"><b>♠</b>Solitaire <span>美术工作台</span></a>
+<nav><a href="index.html">资源库</a><a href="assembly.html" class="active" aria-current="page">拼装效果</a><a class="local-spec" href="design/index.html?v=D5-1.1">设计规范</a><a href="history.html">版本记录</a></nav>
+</div></header>
+<main class="wrap showroom" data-folder="assembly/">
+<div class="rail"><div class="railTitle">拼装效果 <small id="total"></small></div><div id="pages"></div></div>
+<section class="canvas"><div class="headrow"><div><div class="eyebrow" id="section"></div><h1 id="title"></h1></div>
+<div class="modes"><button id="side" aria-pressed="true">并排对比</button><button id="slide" aria-pressed="false">滑动对比</button></div></div>
+<div id="viewer">
+<div class="labels"><span>原版 <small id="source"></small></span><span>改版后 <small>D5 资源拼装稿</small></span></div>
+<div class="stage"><img id="before"><img id="after"><div id="divider"><b>‹ ›</b></div><input type="range" min="0" max="100" value="50" aria-label="移动分界线，左侧原版，右侧改版后"></div>
+</div>
+<div class="downloads"><a id="oldFile" download>↓ 原版 PNG</a><button id="zoom">⤢ 放大查看</button><a id="newFile" download>↓ 改版后 PNG</a></div>
+</section>
+<section class="notes"><div class="stamp">D5 &nbsp; / &nbsp; 交付参考</div><h2>拼装说明</h2><p id="note"></p>
+<dl><dt>画布</dt><dd>900 × 1600 px</dd><dt>版本</dt><dd>D5 v1.1</dd><dt>状态</dt><dd>静态目标稿</dd></dl>
+<p class="muted" id="method"></p>
+<details open><summary id="summary"></summary><div id="parts"></div></details>
+</section></main>
+<dialog id="light"><div class="dialogbar"><strong id="bigtitle"></strong><button id="switchImg">切换原版</button><button id="actual">原尺寸</button><button id="close" aria-label="关闭">×</button></div><div id="imageBox"><img id="full" alt=""></div></dialog>
+<script src="assembly-data.js"></script><script src="assembly.js"></script></body></html>
