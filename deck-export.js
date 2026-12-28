@@ -1,0 +1,43 @@
+// Shared, offline ZIP writer. PNGs are already compressed.
+const enc=new TextEncoder()
+const crcTable=Uint32Array.from({length:256},(_,v)=>{
+ for(let n=0;n<8;n++)v=(v&1)?(0xedb88320^(v>>>1)):v>>>1
+ return v
+})
+function zip(files){
+ const data=[],central=[]
+ let start=0,centralSize=0
+ const record=(...fields)=>{
+  const a=new Uint8Array(fields.reduce((n,f)=>n+(Array.isArray(f)?4:2),0)),d=new DataView(a.buffer)
+  let p=0
+  for(const f of fields)if(Array.isArray(f)){d.setUint32(p,f[0],true);p+=4}else{d.setUint16(p,f,true);p+=2}
+  return a
+ }
+ for(const [file,b] of files){
+  const name=enc.encode(file)
+  let c=0xffffffff
+  for(const v of b)c=(c>>>8)^crcTable[(c^v)&255]
+  const info=[20,2048,0,0,33,[~c],[b.length],[b.length],name.length,0]
+  const h=record([0x04034b50],...info),ch=record([0x02014b50],20,...info,0,0,0,[0],[start])
+  data.push(h,name,b);central.push(ch,name)
+  centralSize+=ch.length+name.length
+  start+=h.length+name.length+b.length
+ }
+ return new Blob([...data,...central,record([0x06054b50],0,0,files.size,files.size,[centralSize],[start],0)],{type:'application/zip'})
+}
+function mapping(rows,assets){
+ const table=[['牌码或组件','名称','原版来源','对照图','D5 文件','原始组件编号','原始组件文件','底板说明','原版尺寸','D5 尺寸'],...rows.map(r=>[r.code,r.name,r.kind,'before/'+r.code+'.png','D5/'+r.code+'.png',r.ids.map(i=>'#'+i).join(' / '),r.ids.map(i=>assets[i].file).join(' / '),r.kind==='组件合成'?'435 为预览底板，实际运行时引用待核':r.code==='part-435'?'候选底板，实际引用待核':r.kind,r.oldSize||'160 × 231',r.newSize||'468 × 688'])]
+ return '\ufeff'+table.map(row=>row.map(x=>'"'+x.replaceAll('"','""')+'"').join(',')).join('\r\n')
+}
+function bundle(rows,assets,mode='all'){
+ const files=new Map(),decode=s=>Uint8Array.from(atob(s),v=>v.charCodeAt(0))
+ for(const r of rows){
+  if(mode==='all'||mode==='before')files.set('before/'+r.code+'.png',decode(r.before))
+  if(mode==='all'||mode==='after')files.set('D5/'+r.code+'.png',decode(r.after))
+  if(mode==='all'||mode==='source')for(const id of r.ids)files.set('source/'+assets[id].file,decode(assets[id].data))
+ }
+ if(mode==='all')files.set('mapping.csv',enc.encode(mapping(rows,assets)))
+ return zip(files)
+}
+if(typeof module!=='undefined')module.exports={bundle,mapping}
+

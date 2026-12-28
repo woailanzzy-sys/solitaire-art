@@ -29,6 +29,13 @@ function watchGrid(){
  document.querySelectorAll('.thumb img').forEach(img=>images[img.dataset.image]?hydrate(img):watcher.observe(img))
 }
 function viewImage(a){
+ if(deck?.info(a)){
+  const img=$('large')
+  delete img.dataset.image
+  img.onclick=null
+  img.removeAttribute('src')
+  return
+ }
  $('download').removeAttribute('href');$('download').textContent='加载中…'
  const img=$('large')
  img.removeAttribute('src');img.dataset.image=a.id;img.onclick=()=>hydrate(img);hydrate(img)
@@ -50,7 +57,8 @@ book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
 box:'M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10'}
 const icon=k=>'<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>'
 document.querySelectorAll('[data-i]').forEach(i=>i.innerHTML=icon(i.dataset.i))
-const src=a=>images[a.id],find=id=>items.find(a=>a.id===String(id)),icons=['grid','card','stack','diamond','toggle','gift','image','spark','book','box']
+let deck=window.inlineDeck
+const src=a=>a.virtual?deck.preview(a):images[a.id],find=id=>items.find(a=>a.id===String(id)),icons=['grid','card','stack','diamond','toggle','gift','image','spark','book','box']
 document.querySelector('.fan').innerHTML=[428,524,712,509,499].map((id,i)=>'<img alt="" style="--n:'+(i-2)+'" src="'+src(find(id))+'">').join('')
 $('size').innerHTML=icon('box')+(items.reduce((s,a)=>s+a.bytes,0)/1048576).toFixed(2)+' MB'
 let fav=new Set(),only=false,cat=0,result=[],current,dirty=false
@@ -64,7 +72,8 @@ function counts(){
 function render(){
  counts()
  const q=$('query').value.trim().toLowerCase().replace(/^#/,'')
- result=items.filter(a=>(!only||fav.has(a.id))&&(!cat||a.category===groups[cat])&&(!q||[a.label,a.file,a.category].join(' ').toLowerCase().includes(q)||Number(a.id)===Number(q)))
+ const pool=deck?.pool(items,cat,only)||items
+ result=pool.filter(a=>(!only||fav.has(a.id))&&(!cat||a.category===groups[cat])&&(!q||[a.label,a.file,a.category,a.keywords||""].join(' ').toLowerCase().includes(q)||Number(a.id)===Number(q)))
  const sort=[null,(a,b)=>a.id.localeCompare(b.id),(a,b)=>b.width*b.height-a.width*a.height,(a,b)=>b.bytes-a.bytes][$('sort').selectedIndex]
  if(sort)result.sort(sort)
  $('title').innerHTML=(only&&!cat?'我的收藏':groups[cat])+'<small>'+result.length+'</small>'
@@ -72,6 +81,7 @@ function render(){
  $('export').title='导出当前筛选的 '+result.length+' 项资源为 JSON'
  $('results').innerHTML=result.map(a=>`<article data-id="${a.id}" tabindex="0" title="${a.file}"><span class="tag">#${a.id}</span><button class="star ${fav.has(a.id)?'fav':''}" aria-label="收藏 ${a.label}" aria-pressed="${fav.has(a.id)}">${icon('star')}</button><div class="checks thumb"><img loading="lazy" alt="${a.label}" data-image="${a.id}"></div><div class="caption"><div class="meta">${a.width} × ${a.height} px<b>PNG</b></div><strong>${a.label}</strong><span class="filename">${a.file}</span></div></article>`).join('')||'<div class="empty">'+(only&&!fav.size?'点击图片右上角的星标，将资源加入收藏':'没有找到匹配的资源')+'</div>'
  watchGrid();if(!$('results').classList.contains('rows'))document.querySelectorAll('.caption').forEach(c=>c.append(c.firstChild))
+ deck?.decorate(result,cat,only)
 }
 function toggle(id){
  fav.has(id)?fav.delete(id):fav.add(id)
@@ -95,7 +105,7 @@ $('results').onclick=e=>{
  const c=e.target.closest('article');if(!c)return
  const id=c.dataset.id,b=e.target.closest('button')
  if(b){toggle(id);if(only)render();else{counts();b.classList.toggle('fav',fav.has(id));b.setAttribute('aria-pressed',fav.has(id))}}
- else show(result.indexOf(find(id)))
+ else show(result.findIndex(a=>a.id===id))
 }
 $('results').onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('article'))e.target.click()}
 function mark(){
@@ -111,6 +121,7 @@ function show(i){
  $('large').className='';$('zoom').textContent='原始尺寸'
  $('details').innerHTML=`<h2>${a.label}</h2><small>#${a.id}　/　${a.category}</small><p>文件名</p>${a.file}<p>图片规格</p>${a.width} × ${a.height} px　 PNG　 ${(a.bytes/1024).toFixed(2)} KB<p>APK 内路径</p>${a.source}`
  $('download').download=a.file;mark()
+ deck?.show(a)
  if(!$('detail').open)$('detail').showModal()
 }
 $('mark').onclick=()=>{toggle(result[current].id);mark()}
@@ -125,13 +136,15 @@ $('close').onclick=()=>$('detail').close()
 $('detail').onclose=render
 $('detail').onclick=e=>{if(e.target===$('detail'))$('detail').close()}
 document.onkeydown=e=>{
+ if(e.target.matches('select,input[type=range]'))return
  if($('detail').open){if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1)}
  else if(e.key==='/'&&e.target!==$('query')){e.preventDefault();$('query').focus()}
 }
 $('export').onclick=()=>{
  const link=document.createElement('a')
- link.href=URL.createObjectURL(new Blob([JSON.stringify(result.map(a=>({...a,favorite:fav.has(a.id),localPath:a.path})),null,2)],{type:'application/json'}))
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(result.map(a=>({...a,favorite:fav.has(a.id),localPath:a.path,paired:deck?.info(a)})),null,2)],{type:'application/json'}))
  link.download='Solitaire-'+(only?'收藏-':'')+groups[cat]+'-'+result.length+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
 }
+deck?.init(render)
 render()
 if(location.hash==='#saved')view(true)
