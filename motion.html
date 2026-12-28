@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>动效库 · Solitaire 美术工作台</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="motion.css"></head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><b>♠</b>Solitaire <span>美术工作台</span></a>
+<nav><a href="index.html">资源库</a><a class="active" href="motion.html">动效库</a><a href="index.html#saved">我的收藏</a><a href="audio.html" target="_blank">音效库 ↗</a></nav>
+<button id="export">↓　导出清单</button></div></header>
+<main class="wrap">
+<div class="heading"><h1>动效库</h1><div class="tabs"><button id="real" class="chosen">录屏片段 <small>20</small></button><button id="config">原始配置 <small>17</small></button></div></div>
+<div id="footage">
+<section class="viewer">
+<div class="display"><video id="movie" playsinline muted loop preload="auto" aria-label="动效预览"></video><button id="expand" title="全屏预览" aria-label="全屏预览">⛶</button></div>
+<div class="deck">
+<div class="line"><h2 id="name"></h2><a id="save" download>下载片段 ↓</a></div>
+<div id="stamp"></div>
+<input id="scrub" type="range" min="0" value="0" step="1" aria-label="选择帧">
+<div class="transport"><button id="prev" title="上一帧（←）">◀│</button><button id="play" title="播放或暂停（空格）">▶</button><button id="next" title="下一帧（→）">│▶</button><output id="count"></output><button id="repeat" class="lit" title="循环播放" aria-pressed="true">↻</button><select id="rate" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div>
+<p id="note"></p><button id="related"></button></div>
+</section>
+<section class="catalog"><div class="top"><div id="filters"></div><label>⌕<input id="search" type="search" placeholder="搜索动效" aria-label="搜索动效"></label></div>
+<div id="gallery"></div></section></div>
+<div id="inspector" hidden>
+<div id="cliplist"></div>
+<section id="chart"><div class="line"><h2 id="ctitle"></h2><button id="toFilm">查看录屏 →</button></div>
+<p id="cmeta"></p><div id="graph"></div><div id="tracks"></div></section>
+</div>
+</main>
+<script src="motion-data.js"></script><script src="motion.js"></script>
+</body></html>
