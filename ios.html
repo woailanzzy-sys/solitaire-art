@@ -23,8 +23,8 @@
 <p id="trail"></p><div id="refs"></div></div></div>
 <h3>页面跳转与返回</h3>
 <table><thead><tr><th>入口</th><th>操作与结果</th></tr></thead><tbody>
-<tr><td>日历</td><td>Leaderboard 始终打开本期榜单。Play 进入所选日期的牌局，历史补打不参榜。返回时保留日历月份和选日。</td></tr>
-<tr><td>已登录胜利</td><td>符合资格才提交。Today’s Rank 显示本期个人最佳对应的当前名次，点击进入榜单。Score、Time、Moves 仍是刚结束这局的数值。New Game 延续原菜单，Replay 重开同一副牌。</td></tr>
+<tr><td>日历</td><td>Leaderboard 始终打开本期榜单。Play 只进入今日挑战。历史月份仅供查看，过去和未来日期均不可开局。返回时保留浏览月份。</td></tr>
+<tr><td>已登录胜利</td><td>符合资格才提交。Today’s Rank 显示本期个人最佳对应的当前名次，点击进入榜单。Score、Time、Moves 仍是刚结束这局的数值。New Game 延续原菜单，Replay 仅在同一期内重开原牌局。若已换期，回到今日日历。</td></tr>
 <tr><td>未登录胜利</td><td>仅显示 View My Rank。点击进入全屏引导，不自动弹出。游戏内奖章、经验和正常结算不受登录影响。</td></tr>
 <tr><td>全屏引导 V2</td><td>Sign In 使用可用的系统认证界面。成功后刷新登录态并进入榜单。系统取消回引导，Maybe Later 和左上角返回均回原入口。没有可展示的认证界面时提示前往系统设置检查 Game Center，不循环弹窗。</td></tr>
 <tr><td>每日排行榜</td><td>全球列表按排名翻页，前三名分别展示金、银、铜章。本人行固定在底部，无成绩时显示未上榜。返回原入口，Play Again 开始本期新尝试，不覆盖经典牌局。若存在进行中挑战，先确认是否重开。</td></tr>
@@ -33,11 +33,11 @@
 <table><tbody>
 <tr><td>加载或失败</td><td>读取时显示 Loading…，提交中显示 Updating…，禁用重复点击。失败显示 Retry，可返回。离线时保留本地结算，不把缓存名次当作实时排名。</td></tr>
 <tr><td>没有记录</td><td>全榜为空显示 No scores yet。有榜无本人时显示 Not ranked，保留挑战按钮。数字 0 不作为名次。</td></tr>
-<tr><td>本局不参榜</td><td>使用 Magic 前提示本局仍可打卡但不能参榜，确认并实际使用后取消资格。补打、过期和使用 Magic 的结算行显示 View Leaderboard，只读今日榜，不用以往名次冒充本局成绩。</td></tr>
+<tr><td>本局不参榜</td><td>使用 Magic 前提示本局仍可打卡但不能参榜，确认并实际使用后取消资格。过期和使用 Magic 的结算行显示 View Leaderboard，只读今日榜，不用以往名次冒充本局成绩。</td></tr>
 <tr><td>账号或日期变化</td><td>返回前台重新核验账号和当前期次，刷新榜单。账号切换清空旧玩家的可见数据，禁止把旧账号待提交成绩转给新账号。</td></tr>
 </tbody></table></section>
 <section id="rules"><h2>03　参榜与计分</h2>
-<p>仅限本期固定牌局、翻一张、成功通关、未使用 Magic。可无限重试，Hint 可用，Undo 不回退累计步数。经典局、历史补打和未完成局不提交。每日奖章按挑战日期去重。</p>
+<p>仅限本期固定牌局、翻一张、成功通关、未使用 Magic。可无限重试，Hint 可用，Undo 不回退累计步数。经典局、过期局和未完成局不提交。每日奖章按挑战日期去重。</p>
 <h3>计步细则建议 · 上线前与现有 Moves 逐项核对</h3>
 <table><tbody><tr><td>每次 +1</td><td>翻一次牌堆、回收废牌、合法单牌移动、整组移牌、手动收一张牌、成功撤销一次。撤销后再次移动继续计步。</td></tr>
 <tr><td>每张 +1</td><td>自动收牌逐张累加，与手动一致。自动收尾开始时锁定用时，完成后再结算总步数。</td></tr>
@@ -69,7 +69,7 @@ elapsedSeconds = score % 100000
 <div class="links"><span>Apple 官方文档</span><a href="https://developer.apple.com/documentation/gamekit/initializing-and-configuring-game-center">玩家初始化 ↗</a><a href="https://developer.apple.com/documentation/gamekit/creating-recurring-leaderboards">周期排行榜 ↗</a><a href="https://developer.apple.com/help/app-store-connect/reference/game-center/leaderboards/">后台配置 ↗</a><a href="https://developer.apple.com/documentation/gamekit/gkleaderboard">GameKit 接口 ↗</a></div></section>
 <section id="test"><h2>05　验收清单 <small>测试用例 · 尚未在 iOS 实机执行</small></h2>
 <table><thead><tr><th>测试场景</th><th>预期结果</th></tr></thead><tbody>
-<tr><td>两台设备跨时区</td><td>同一期的日期、牌序、规则完全一致。旧局跨期完成后不污染新榜。</td></tr>
+<tr><td>两台设备跨时区</td><td>同一期的日期、牌序、规则完全一致。过期局不能继续或重玩，跨期通关不打卡、不参榜。</td></tr>
 <tr><td>同日重玩</td><td>依次完成 116 步 187 秒、118 步 90 秒、116 步 180 秒，榜单最终为 116 步 03:00，奖章只增加一次。</td></tr>
 <tr><td>计步与辅助</td><td>整组移动、成功撤销、再次移动按建议共 3 步。Hint 不加步；取消 Magic 不失去资格，实际使用后无提交。</td></tr>
 <tr><td>登录与返回</td><td>分别从日历和胜利页测试已登录、未登录、取消、成功、系统不可用。返回正确入口，不丢牌局，不重复发奖。</td></tr>
@@ -79,4 +79,4 @@ elapsedSeconds = score % 100000
 <p class="pending">开发前待确认　换日时刻与日历映射、撤销和自动收牌计步、计时暂停边界、游客成绩认领与离线补交。上文已列出建议口径。</p></section>
 </article></main>
 <dialog id="zoomArt"><button aria-label="关闭">×</button><img alt=""></dialog>
-<script>const scenes=[]</script><script src="daily-scenes.js"></script><script src="ios.js"></script></body></html>
+<script>const scenes=[]</script><script src="daily-scenes.js"></script><script src="ios.js?v=21"></script></body></html>

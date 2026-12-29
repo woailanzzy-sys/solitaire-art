@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>每日挑战打卡小组件 · iOS版 V1.0 · Solitaire 美术工作台</title>
-<link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="ios.css?v=20"><link rel="stylesheet" href="widgets.css"></head>
+<link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="ios.css?v=20"><link rel="stylesheet" href="widgets.css?v=21"></head>
 <body><header><div class="wrap bar"><a class="brand" href="index.html"><b>♠</b>Solitaire <span>美术工作台</span></a>
 <nav><a href="index.html">资源库</a><a href="assembly.html">拼装效果</a><a class="active" href="ios.html" aria-current="page">iOS版</a><a href="design/index.html?v=D5-1.1">设计规范</a><a href="history.html">版本记录</a></nav></div></header>
 <main class="wrap ios">
 <aside class="tree"><h2>iOS版</h2><details open><summary>V1.0</summary><a class="leaf" href="ios.html">排行榜</a><a class="leaf" href="#widgets" aria-current="page">每日挑战打卡小组件</a></details>
-<div class="toc"><small>本页目录</small><a href="#visual">01　视觉稿</a><a href="#guide">设置 · 添加指南</a><a href="#flow">02　交互流程</a><a href="#rules">03　打卡与补打</a><a href="#kit">04　技术接入</a><a href="#test">05　验收清单</a></div></aside>
+<div class="toc"><small>本页目录</small><a href="#visual">01　视觉稿</a><a href="#guide">设置 · 添加指南</a><a href="#flow">02　交互流程</a><a href="#rules">03　连续打卡</a><a href="#kit">04　技术接入</a><a href="#test">05　验收清单</a></div></aside>
 <article id="widgets">
 <div class="crumb">iOS版　 /　 V1.0　 /　 每日挑战打卡小组件</div>
 <div class="heading"><h1>每日挑战打卡小组件 <span>Daily Challenge</span></h1><a class="cta" href="#flow">演示交互 ↓</a></div>
-<p class="lead">在桌面查看打卡进度，一键开始或继续今日挑战。通关点亮金章，漏打后可补齐日期，恢复连续天数。</p>
+<p class="lead">在桌面查看打卡进度，一键开始或继续今日挑战。当天通关点亮金章，历史日期仅供查看。</p>
 <section id="visual"><h2>01　视觉稿 <small>D5 v1.1　·　3 种尺寸 × 3 种状态</small></h2>
 <div id="matrix"></div>
 <div class="links"><span>点击图片放大，选择「演示」体验当前状态。</span><a href="#guide">设置中的添加指南 ↓</a><a href="index.html#widgetui">18 件素材与坐标 ↗</a><a href="design/index.html?v=D5-1.1">设计规范 ↗</a></div>
@@ -36,27 +36,25 @@
 <h3>点击区域和目标页面</h3>
 <table><thead><tr><th>触发位置</th><th>进入游戏后的行为</th></tr></thead><tbody>
 <tr><td>小号整个组件</td><td>仅一个入口。未开始时 Play Today 加载本期固定牌局，进行中 Continue 恢复原牌序、步数与有效时间，已完成时 Completed 打开本期日历。</td></tr>
-<tr><td>中号与大号</td><td>奖杯、连续天数、主操作和其他空白区域与小号一致。点击整块周历或月历打开游戏内挑战日历，在游戏内选日补打。桌面不设置单个日期按钮。</td></tr>
+<tr><td>中号与大号</td><td>奖杯、连续天数、主操作和其他空白区域与小号一致。点击整块周历或月历打开游戏内挑战日历，查看完成记录。只有今天可以开局或重玩。桌面不设置单个日期按钮。</td></tr>
 <tr><td>从经典局进入</td><td>冷启动先恢复数据再处理跳转。已在游戏中时先保存当前局，经典与每日存档分开。重复点击已在玩的当天挑战，返回原局，不重新发牌。</td></tr>
-<tr><td>存档或日期变化</td><td>进入时重新读取实际状态。旧期 Continue 不带入新一期，旧局保留为历史进度。当前存档异常时进入日历提示重新开始，不能直接覆盖存档。</td></tr>
+<tr><td>存档或日期变化</td><td>进入时重新读取实际状态。旧期 Continue 不带入新一期，过期存档不可继续，历史奖章保留。当前存档异常时进入日历提示重新开始，不能直接覆盖存档。</td></tr>
 <tr><td>通关与返回</td><td>先保存打卡，再刷新小组件并沿用胜利结算。重复挑战不撤销已完成状态。退出挑战回到日历或原游戏入口，保留经典局。组件不直接登录、发奖或展示名次。</td></tr>
 </tbody></table>
 <p>状态判定顺序　已完成日期记录 → 同期有效存档 → 未开始。已通关后再次重玩，桌面仍显示 Completed。小组件仅负责跳转，实际结算始终由游戏处理。</p></section>
-<section id="rules"><h2>03　打卡与补打 <small>B 方案已确认 · 补齐后重算连续天数</small></h2>
-<p>以挑战日期去重。若今日已完成，从今天向前连续计数，否则从昨天开始。遇到首个缺失日期即停止，不在月末截断。补打填平缺口后自动连接两段记录。</p>
-<div class="repair"><h3>试一下补打</h3><p>示例为 1 月 3 日。12 月 28 日及之前未打卡。点击已过去的日期切换完成状态，观察跨年连续天数和月度进度。</p>
-<div id="dates"></div><div id="metrics" aria-live="polite"></div><div class="seg"><button id="restore">补打 12 月 31 日</button><button id="today">完成今日</button><button id="reset">重置示例</button></div></div>
+<section id="rules"><h2>03　连续打卡 <small>仅限当期挑战</small></h2>
+<p>当天首次通关点亮一枚奖章。过往日期只显示记录，错过的日期保持空白。未来日期不可选。当天可重复挑战，打卡只计一次。</p>
 <table><tbody>
-<tr><td>月度进度</td><td>分子是该挑战月内完成的不同日期数，分母为该月自然天数。补打上月只改上月计数，但可修复跨月连续天数。中号跨月周历显示相邻月份实际状态。</td></tr>
-<tr><td>连续打卡</td><td>今天未结束时保留截至昨天的连续记录。漏掉完整一天且今天未完成则为 0。补打未连接至今天或昨天的孤立日期，只点亮该日。与局内 Win Streak 单独统计。</td></tr>
-<tr><td>参与资格</td><td>无需登录 Game Center。离线通关、Hint、Undo、Magic 均可打卡。使用 Magic 或历史补打不能参榜。重复通关仅按<a class="inline" href="ios.html#rules">排行榜规则</a>判断是否改写最佳，打卡次数不变。</td></tr>
+<tr><td>月度进度</td><td>分子是该挑战月内完成的不同日期数，分母为该月自然天数。每月重新计数，连续天数可跨月延续。中号跨月周历显示相邻月份实际状态。</td></tr>
+<tr><td>连续打卡</td><td>今天尚未通关时，显示截至昨天的连续天数。若昨天未完成，显示 0。今天首次通关时，昨天已完成则加 1，否则从 1 天开始。与局内 Win Streak 单独统计。</td></tr>
+<tr><td>参与资格</td><td>无需登录 Game Center。离线通关、Hint、Undo、Magic 均可打卡。使用 Magic 后本局不参榜。重复通关仅按<a class="inline" href="ios.html#rules">排行榜规则</a>判断是否改写最佳，打卡次数不变。</td></tr>
 <tr><td>数据重置</td><td>仅在明确清除挑战记录时清空对应日期并重算，与普通统计重置区分。首次安装没有记录时显示 0 天、0/当月天数和 Play Today。</td></tr></tbody></table></section>
 <section id="kit"><h2>04　技术接入 <small>WidgetKit · 建议实现</small></h2>
 <h3>单一数据来源</h3>
 <p>游戏保存独立的每日挑战存档和已完成日期集合。通过 App Groups 原子写入只读展示快照，Widget Extension 读取快照，不从桌面直接修改牌局。建议字段如下。</p>
 <table><tbody><tr><td>期次</td><td><code>periodID, challengeDate, nextBoundary, rulesVersion</code>。与日历、榜单共用换日策略，离线也可计算本期。具体 UTC 起点待与排行榜统一。</td></tr>
 <tr><td>进度</td><td><code>completedDates, activePeriodID, hasValidSave, streak, monthCount</code>。日期按挑战日保存为 YYYY-MM-DD，连续天数由完整历史推导。快照覆盖可见周历、月历及下一期，跨月传递此前连续天数。</td></tr>
-<tr><td>更新</td><td><code>schemaVersion, updatedAt</code>。首次添加读取本机进度。开局首次存档、通关、补打、存档失效和重置后更新快照并请求 <code>reloadTimelines(ofKind:)</code>。系统调度可能延迟，勿承诺即时刷新。</td></tr></tbody></table>
+<tr><td>更新</td><td><code>schemaVersion, updatedAt</code>。首次添加读取本机进度。开局首次存档、通关、换期、存档失效和重置后更新快照并请求 <code>reloadTimelines(ofKind:)</code>。系统调度可能延迟，勿承诺即时刷新。</td></tr></tbody></table>
 <h3>链接与换日</h3>
 <p>建议默认 <code>widgetURL</code> 指向 <code>solitaire://daily/today</code>，中大号日历区用 <code>Link</code> 指向 <code>solitaire://daily/calendar</code>。只接受约定路由，进入游戏后由实际数据判定目标，不信任 URL 传入的完成状态。链接为拟定值。</p>
 <p>使用 Timeline 提前生成下次换期条目，切换日期、连续天数和月度进度。日期运算按统一日历增减自然日。旧快照不可用时显示中性加载状态，保留进入游戏的入口。切回前台后校对数据并按需刷新。</p>
@@ -69,9 +67,10 @@
 <tr><td>三尺寸与三状态</td><td>逐一对照 9 张稿，检查整体入口、日历入口、浅色与深色、系统着色、长连续天数和大字体。小号不显示日历。</td></tr>
 <tr><td>独立存档</td><td>经典局中途打开每日挑战，切后台后点 Continue，牌序、步数和计时正确。退出后原经典局未变。</td></tr>
 <tr><td>首次与重复通关</td><td>12 月 23 日首次通关变为 13 天、19/31，重复通关不再增加。离线或未登录可打卡，Magic 不参榜。</td></tr>
-<tr><td>补打与跨月</td><td>按上方示例补 12 月 31 日，连续从 2 天恢复到 5 天，1 月进度仍为 2/31。完成 1 月 3 日后为 6 天、3/31。检查闰年二月和六行月份。</td></tr>
-<tr><td>过期与恢复</td><td>换期后点旧组件仍进新一期。切换时区不重复打卡，历史局不进入当期排行榜。清除记录后重建快照。</td></tr>
+<tr><td>跨月与中断</td><td>12 月 31 日已连续 5 天，1 月 1 日首次通关后为 6 天、1/31。若错过 1 月 2 日，1 月 3 日开局前为 0 天，通关后为 1 天、2/31。1 月 2 日不能点击开局。</td></tr>
+<tr><td>过期与恢复</td><td>换期后点旧组件仍进新一期。切换时区不重复打卡，通关时再次校验期次，过期局不新增奖章、不计入连续天数、不参榜。清除记录后重建快照。</td></tr>
 </tbody></table></section></article></main>
 <dialog id="zoomArt"><button aria-label="关闭">×</button><img alt=""></dialog>
-<script>const scenes=[]</script><script src="widget-scenes.js"></script><script src="widgets.js"></script></body></html>
+<script>const scenes=[]</script><script src="widget-scenes.js"></script><script src="widgets.js?v=21"></script></body></html>
+
 

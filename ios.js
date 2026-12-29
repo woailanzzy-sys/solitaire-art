@@ -45,12 +45,12 @@ function render(){
  const back=()=>go(source()),arrow=[34,39,110,110]
  if(state===0){
   action('Leaderboard',()=>go(signed?2:3),[175,461,550,110])
-  action('Play',end('按日历选日开局，补打仅记录本地进度。'),[155,1415,590,112])
+  action('Play',end('进入今日固定牌局，历史日期仅供查看。'),[155,1415,590,112])
   action('返回牌桌',end('恢复进入日历前的牌局。'),arrow)
  }else if(state===1||state===4){
   action(signed?'Today’s Rank':'View My Rank',()=>go(signed?2:3),[115,883,670,110])
   action('New Game',end('打开原有 New Game 菜单。'),[132,1164,636,112])
-  action('Replay',end('重开当前挑战，新的尝试独立计步。'),[132,1304,636,112])
+  action('Replay',end('仅在同一期重开，独立计步。换期后返回今日日历。'),[132,1304,636,112])
  }else if(state===3){
   action('Sign In',()=>go(5),[111,1214,678,112])
   action('Maybe Later',back,[111,1360,678,112]);action('返回',back,arrow)

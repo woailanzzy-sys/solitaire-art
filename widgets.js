@@ -30,7 +30,7 @@ function render(){
  $('trail').textContent='选择上方状态，或点击图中入口。'
  $('actions').replaceChildren()
  $('refs').innerHTML='<a href="assembly.html#'+s.id+'">拼装详情 ↗</a>'+s.refs.map(([id,name])=>'<a title="'+name+'" href="index.html#'+id+'">#'+id+'</a>').join('')
- const cal=()=>{$('trail').textContent='桌面 → 游戏内挑战日历。可选择历史日期补打，返回时保留原局。'}
+ const cal=()=>{$('trail').textContent='桌面 → 游戏内挑战日历。历史日期仅供查看，只有今天可以挑战。返回时保留原局。'}
  const play=()=>{
  if(status===2)return cal()
  const msg=status?'Continue → 恢复今日牌序、步数和计时。':'Play Today → 保存经典局 → 加载今日固定牌局 → 已生成独立存档。'
@@ -52,24 +52,7 @@ function render(){
  if(status===1)button($('actions'),'模拟通关',()=>{status=2;render();$('trail').textContent='通关 → 点亮 23 日 → 13 天 · 19/31。桌面保持已完成。'})
 }
 render()
-let completed
-function reset(){completed=new Set([0,1,3,4]);draw()}
-function draw(){
- $('dates').replaceChildren()
- ;['12/29','12/30','12/31','1/1','1/2','1/3'].forEach((date,i)=>{
- const on=completed.has(i),b=button($('dates'),date+(on?' ✓':' ○'),()=>{on?completed.delete(i):completed.add(i);draw()})
- b.setAttribute('aria-pressed',on)
- })
- const end=completed.has(5)?5:4
- let first=end
- while(completed.has(first))first--
- const n=[...completed].filter(i=>i>=3).length
- $('metrics').textContent='连续 '+(end-first)+' 天　·　12 月 '+(completed.size-n)+'/31　·　1 月 '+n+'/31'
- $('restore').disabled=completed.has(2);$('today').disabled=completed.has(5)
-}
-$('restore').onclick=()=>{completed.add(2);draw()}
-$('today').onclick=()=>{completed.add(5);draw()}
-$('reset').onclick=reset;reset()
+
 })()
 
 ;(()=>{
