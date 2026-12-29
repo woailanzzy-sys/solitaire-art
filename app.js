@@ -103,9 +103,9 @@ function show(i){
  $('details').innerHTML=`<h2>${a.label}</h2><small>#${a.id}　/　${a.category}</small><p>文件名</p>${a.file}<p>图片规格</p>${a.width} × ${a.height} px　 PNG　 ${(a.bytes/1024).toFixed(2)} KB<p>APK 内路径</p>${a.source}`
  $('download').download=a.file
  deck?.show(a)
- if(a.widget||a.live){
+ if(a.quick||a.widget||a.live){
 
- $('details').innerHTML=$('details').innerHTML.split('<p>APK')[0]+'<p>'+(a.live?'实时活动':'小组件')+' · 3 倍 PNG</p>'+a.source+'<p>场景与定位（pt）</p>'+a.scenes.map(id=>{
+ $('details').innerHTML=$('details').innerHTML.split('<p>APK')[0]+'<p>'+(a.quick?'快捷入口':a.live?'实时活动':'小组件')+' · 3 倍 PNG</p>'+a.source+'<p>场景与定位（pt）</p>'+a.scenes.map(id=>{
  const positions=a.placements.filter(o=>o.id===id),v=positions[0]
  return '<a style="color:var(--mint);margin:6px 0" href="assembly.html#'+id+'">'+a.titles[id]+' ↗</a>'+v.canvas.join(' × ')+' pt · '+(positions.length>1?positions.length+' 个位置见清单':'左上 ('+v.x+', '+v.y+')')+' · '+v.w+' × '+v.h
  }).join('<br>')
