@@ -21,8 +21,8 @@
 <p>六项功能规则已确认，以下为美术交付状态。客户端实现、系统授权和真机表现均待联合验收。</p><table><thead><tr><th>功能</th><th>D5 交付状态</th></tr></thead><tbody><tr><td>三步新手引导</td><td>3 张确认稿及微动效 V1 已确认</td></tr>
 <tr><td>每日挑战打卡小组件</td><td>9 张确认稿，含三种尺寸与状态</td></tr>
 <tr><td>快捷入口</td><td>9 张确认稿，含统一设置入口</td></tr>
-<tr><td>实时活动</td><td>7 张确认稿，待补设置详情</td></tr>
-<tr><td>排行榜</td><td>5 张确认稿，日历、结算和榜单文案待更新</td></tr>
+<tr><td>实时活动</td><td>7 个场景已确认，含统一设置与活动详情</td></tr>
+<tr><td>排行榜</td><td>10 张已确认，含 3 种日历状态和 3 个确认弹窗</td></tr>
 <tr><td>iPhone Duo 适配</td><td>7 种布局已确认</td></tr></tbody></table><p>V1.0 不含历史补打、经典局榜单与实时活动、自建账号、iCloud 存档或跨设备进度同步。Game Center 仅用于排行榜。</p></section>
 <section id="first"><h2>02　首次启动与新手引导</h2>
 <table><thead><tr><th>启动路径</th><th>处理顺序</th></tr></thead><tbody><tr><td>首次普通启动</td><td>加载完成后依次介绍玻璃牌桌、系统功能和全球榜。前两页 Next 前进，Skip 结束引导并走普通启动。展示不申请权限。</td></tr>
@@ -93,7 +93,7 @@
 <tr><td>Resume Game / Continue</td><td>双牌恢复最近有效局，日历继续指定挑战。</td></tr>
 <tr><td>Play Today / Play Again / Restart</td><td>开始今日挑战、通关后重玩、确认替换当前进度。</td></tr>
 <tr><td>Daily Challenge / Daily Leaderboard</td><td>日历使用 Next Challenge in，榜单使用 Leaderboard Resets in。</td></tr>
-<tr><td>Crown / Daily Streak / Completed / Today’s Rank</td><td>皇冠、连续打卡天数、今日已打卡、今日排名。</td></tr></tbody></table><h3>美术跟进 · 静态定稿保留</h3><p class="pending">待补视觉稿共 6 张，含首次挑战进行中日历、已有皇冠的重玩中日历、重开确认、换期提示、Magic 确认和实时活动详情。已确认静态稿原样保留，旧文案及旧设置位置以本页规则为准。</p><p>另有 7 处旧稿需同步。日历将 Play 改为 Play Today 并补换日倒计时，榜单补重置倒计时。登录与游客胜利页分别将 Replay 改为 Play Again，游客页将 View My Rank 改为 Sign In to See My Rank。旧版独立活动设置入口由统一设置稿取代。</p></section>
+<tr><td>Crown / Daily Streak / Completed / Today’s Rank</td><td>皇冠、连续打卡天数、今日已打卡、今日排名。</td></tr></tbody></table><h3>D5 补充稿 R1 · 已确认</h3><p>6 张新增稿与 5 张更新稿覆盖 13 处视觉需求。日历和榜单的倒计时为静态示例，运行时按同一 UTC 边界计算。验收项 QA-22 至 QA-32 对应以下画面。</p><div class="links"><a class="cta" href="index.html#r1ui">查看与导出本批 19 件新增资源 ↗</a></div><div class="links"><a href="assembly.html#rankcalendar">未开始日历 ↗</a><a href="assembly.html#rankprogress">首次挑战进行中 ↗</a><a href="assembly.html#rankreplay">皇冠与重玩进度 ↗</a><a href="assembly.html#rankrestart">重开确认 ↗</a><a href="assembly.html#rankday">前台换期提示 ↗</a><a href="assembly.html#rankmagic">Magic 资格确认 ↗</a><a href="assembly.html#ranking">排行榜换期 ↗</a><a href="assembly.html#rankwin">登录胜利页 ↗</a><a href="assembly.html#rankguest">游客胜利页 ↗</a><a href="assembly.html#livesettings">统一设置入口 ↗</a><a href="assembly.html#liveabout">实时活动详情 ↗</a></div></section>
 <section id="qa"><h2>10　联合验收清单</h2>
 <p>以下为客户端真机验收预期。状态与备注仅保存于当前浏览器，交接时请导出全部记录。</p><div class="seg"><select id="filter" aria-label="筛选验收状态"></select><button id="exportQA">导出全部 CSV</button><output id="counts" aria-live="polite"></output></div><p id="storageWarning" hidden>本地存储不可用，请在离开前导出。</p><div id="checks"></div></section>
-</article></main><script src="overview.js?v=27"></script></body></html>
+</article></main><script src="overview.js?v=28"></script></body></html>

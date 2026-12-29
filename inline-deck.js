@@ -41,9 +41,10 @@ function update(){
  })
 }
 function init(render){
- el('results').insertAdjacentHTML('beforebegin','<div class="pairBar" id="pairBar"><select id="scope" aria-label="显示范围"><option value="">全部资源</option><option value="quick">快捷入口新增</option><option value="live">实时活动新增</option><option value="widget">小组件新增</option><option value="daily">每日榜新增</option><option value="done">已改版</option><option value="reuse">原样复用</option></select><span id="pairCount"></span><button id="pick">全选当前</button><button id="unpick">清空选择</button><select id="form" aria-label="导出内容"><option value="all">前后对照 ZIP</option><option value="after">仅改版后 PNG</option><option value="before">仅改版前 PNG</option><option value="sheet">并排图片 ZIP</option><option value="csv">配对表 CSV</option></select><button id="pack"></button><small id="tip"></small></div>')
+ el('results').insertAdjacentHTML('beforebegin','<div class="pairBar" id="pairBar"><select id="scope" aria-label="显示范围"><option value="">全部资源</option><option value="r1">D5 补充稿 R1 新增</option><option value="quick">快捷入口新增</option><option value="live">实时活动新增</option><option value="widget">小组件新增</option><option value="daily">每日榜新增</option><option value="done">已改版</option><option value="reuse">原样复用</option></select><span id="pairCount"></span><button id="pick">全选当前</button><button id="unpick">清空选择</button><select id="form" aria-label="导出内容"><option value="all">前后对照 ZIP</option><option value="after">仅改版后 PNG</option><option value="before">仅改版前 PNG</option><option value="sheet">并排图片 ZIP</option><option value="csv">配对表 CSV</option></select><button id="pack"></button><small id="tip"></small></div>')
  el('stage').insertAdjacentHTML('beforeend','<div id="duo"><div class="two"><div><img id="leftPic" alt="改版前"></div><div><img id="rightPic" alt="改版后"></div><input type="range" min="0" max="100" value="50" aria-label="滑动对比" id="cut"></div><div class="leg"><span>改版前</span><span>改版后</span></div><button id="wipe">滑动对比</button></div>')
  el('detail').querySelector('.info').insertAdjacentHTML('beforeend','<section id="pairedInfo"><p id="origin"></p><div class="pairActions"><a id="d5">下载改版后</a><button id="png">并排图</button><button id="both">本组 ZIP</button></div></section>')
+ if(location.hash==='#r1ui')el('scope').value='r1'
  if(location.hash==='#quickui')el('scope').value='quick'
  if(location.hash==='#liveui')el('scope').value='live'
  if(location.hash==='#widgetui')el('scope').value='widget'
@@ -80,6 +81,7 @@ function init(render){
 function pool(all,c){
  if(prevCat!==c){chosen.clear();prevCat=c}
  const scope=el('scope').value
+ if(scope==='r1')return all.filter(a=>a.added&&((+a.id>=881&&+a.id<=897)||['857','858'].includes(a.id)))
  if(scope==='quick')return all.filter(a=>a.quick)
  if(scope==='live')return all.filter(a=>a.live)
  if(scope==='widget')return all.filter(a=>a.widget)

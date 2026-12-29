@@ -112,6 +112,65 @@ const tests=[
   "首次移动前提示不启表，之后观察和提示计时，提示不加步。撤销加一步，撤销 Magic 不恢复排名资格。"
  ]
 ]
+const visuals=[
+ [
+  "rankcalendar",
+  "未开始日历",
+  "核对 Play Today 与 Next Challenge in，倒计时归零切到新期。点击按钮只发一次牌。"
+ ],
+ [
+  "rankprogress",
+  "首次挑战进行中",
+  "半环与 Continue 同时显示，不显示当日皇冠。继续后牌序、步数和有效用时不变。"
+ ],
+ [
+  "rankreplay",
+  "皇冠与重玩进度",
+  "今日皇冠和存档半环同时可读。Continue 恢复重玩，月度皇冠与连续天数不增加。"
+ ],
+ [
+  "rankrestart",
+  "重开确认",
+  "Continue Playing 保留原局。Restart 重置本局时间、步数与 Magic 标记，保留皇冠、最佳成绩和经典局。"
+ ],
+ [
+  "rankday",
+  "前台换期提示",
+  "Keep Playing 允许打完旧局，不打卡、不参榜。Go to Calendar 需二次确认，取消保留旧局，确认后进入新期日历。"
+ ],
+ [
+  "rankmagic",
+  "Magic 资格确认",
+  "首次使用前提示资格变化。Cancel 不扣次数。成功使用后即使撤销仍不参榜，通关可得皇冠。"
+ ],
+ [
+  "ranking",
+  "排行榜换期",
+  "Leaderboard Resets in 与日历指向同一 UTC 边界。跨日刷新，不显示上期本人名次。"
+ ],
+ [
+  "rankwin",
+  "登录胜利页",
+  "Today’s Rank 进入榜单。Play Again 重开同一期，已有进度先确认，跨期回今日日历。"
+ ],
+ [
+  "rankguest",
+  "游客胜利页",
+  "Sign In to See My Rank 完整可读，主动认证后仅认领本局一次。Play Again 不重复打卡。"
+ ],
+ [
+  "livesettings",
+  "统一设置入口",
+  "iOS Features 下依次显示 Home Screen Widgets、Live Activities、Quick Controls。活动行显示 On 或 Off，返回时保留滚动位置。"
+ ],
+ [
+  "liveabout",
+  "实时活动详情",
+  "检查 Daily Challenge 开关、两种示例与三步说明。关闭后停止展示，回列表显示 Off，存档不丢。系统权限关闭时不得创建活动。"
+ ]
+]
+const target=new Map(visuals.map(([id,name])=>[name,id]))
+tests.push(...visuals.map(([id,name,expect])=>[name,expect]))
 const options=['未验收','通过','不通过','阻塞'],key='solitaire.ios.v1.qa.1'
 let records={}
 try{records=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{$('storageWarning').hidden=false}
@@ -121,6 +180,11 @@ const rows=tests.map(([name,expect],i)=>{
  const row=document.createElement('div'),select=document.createElement('select'),note=document.createElement('input')
  const id='QA-'+String(i+1).padStart(2,'0')
  row.innerHTML='<div><strong>'+id+'　'+name+'</strong><p>'+expect+'</p></div>'
+ const scene=target.get(name)
+ if(scene){
+  const a=document.createElement('a');a.className='inline';a.href='assembly.html#'+scene;a.textContent='对照确认稿 ↗';a.target='_blank';a.rel='noopener'
+  row.firstElementChild.append(a)
+ }
  for(const value of options)select.add(new Option(value,value))
  select.setAttribute('aria-label',name+'验收状态')
  note.setAttribute('aria-label',name+'备注');note.placeholder='设备、版本或问题记录'
@@ -142,7 +206,7 @@ function refresh(){
 filter.onchange=refresh;refresh()
 $('exportQA').onclick=()=>{
  const quote=v=>'"'+(/^[\s]*[=+@-]/.test(v)?"'":'')+v.replaceAll('"','""')+'"'
- const csv=[['编号','场景','操作与通过条件','状态','备注'],...rows.map(r=>[r.id,r.name,r.expect,r.select.value,r.note.value])].map(r=>r.map(quote).join(',')).join('\r\n')
+ const csv=[['编号','场景','操作与通过条件','状态','备注','拼装画面'],...rows.map(r=>[r.id,r.name,r.expect,r.select.value,r.note.value,target.has(r.name)?'拼装效果 #'+target.get(r.name):''])].map(r=>r.map(quote).join(',')).join('\r\n')
  const link=document.createElement('a')
  link.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}))
  link.download='Solitaire-iOS-V1.0-联合验收.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)

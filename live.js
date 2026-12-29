@@ -1,6 +1,6 @@
 (()=>{
-const $=id=>document.getElementById(id),src=s=>'assembly/'+s.id+'-after.png'
-const names=['紧凑','最小','展开','锁屏暂停','通关','设置','说明']
+const $=id=>document.getElementById(id),src=s=>'assembly/'+s.id+'-after.png?v=28'
+const names=['紧凑','最小','展开','锁屏暂停','通关','设置','详情']
 const btn=(el,t,fn)=>{const b=document.createElement('button');b.textContent=t;b.onclick=fn;el.append(b);return b}
 const zoom=$('zoomArt')
 zoom.querySelector('button').onclick=()=>zoom.close()
@@ -13,7 +13,7 @@ scenes.forEach((s,i)=>{
  const art=btn(fig,'',()=>enlarge(s));art.className='art'
  art.innerHTML='<img alt="'+s.title+'" src="'+src(s)+'">'
  const cap=document.createElement('figcaption')
- cap.innerHTML='<b>'+(i===5?'旧稿 · ':i===6?'说明示例 · ':'')+s.title+'</b>'
+ cap.innerHTML='<b>'+s.title+'</b>'
  const link=document.createElement('a');link.href='#'+s.id;link.textContent='演示 ↗'
  link.onclick=e=>{e.preventDefault();history.replaceState(null,'',link.hash);select(i);$('flow').scrollIntoView()}
  cap.append(link);fig.append(cap);$('liveGallery').append(fig)
@@ -21,7 +21,7 @@ scenes.forEach((s,i)=>{
 })
 let enabled=true
 function select(i,msg=''){
- const s=i===5?{id:'quicksettings',title:'设置 · iOS Features',note:'选择 Live Activities，在详情中管理开关。',refs:[]}:scenes[i]
+ const s=scenes[i]
  if(i<5)enabled=true
  Array.from($('choices').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
  $('screen').innerHTML='<img src="'+src(s)+'" alt="'+s.title+'">'
@@ -36,7 +36,7 @@ function select(i,msg=''){
  const actions=$('actions');actions.replaceChildren()
  $('refs').innerHTML='<a href="assembly.html#'+s.id+'">拼装详情 ↗</a>'+s.refs.map(([id,label])=>'<a title="'+label+'" href="index.html#'+id+'">#'+id+'</a>').join('')
  const trail=t=>$('trail').textContent=t
- trail(msg||['模拟状态　已保存原局 · 03:27 · 86 步 · 32/52','仅右侧黑桃属于纸牌。','长按展开期间不计时。','锁屏期间用时保持 03:27。','已结束 · 今日皇冠仅点亮一次。','点击 Live Activities 进入详情。','开关与说明合并。左侧沿用说明示例，新版详情待补图。'][i])
+ trail(msg||['模拟状态　已保存原局 · 03:27 · 86 步 · 32/52','仅右侧黑桃属于纸牌。','长按展开期间不计时。','锁屏期间用时保持 03:27。','已结束 · 今日皇冠仅点亮一次。','点击 Live Activities 进入详情。','点击上方 Daily Challenge 开关，返回设置核对状态。'][i])
  const hot=(label,x,y,w,h,fn,hold)=>{
  const b=btn($('screen'),'',fn)
  b.className='hot';b.setAttribute('aria-label',label);b.title=label
@@ -76,9 +76,11 @@ function select(i,msg=''){
  }else if(i===5){
  const open=()=>select(6)
  hot('Live Activities',40,480,339,60,open);go('Live Activities',open)
- if(!enabled)$('screen').insertAdjacentHTML('beforeend','<span style="position:absolute;right:20%;top:56.8%;color:white;background:#104b3a;font-size:12px;padding:1px 4px">Off</span>')
+ if(!enabled)$('screen').insertAdjacentHTML('beforeend','<span style="position:absolute;left:74%;top:57.05%;width:10%;height:3%;color:white;background:#0c503d;font-size:11px;display:grid;place-items:center;pointer-events:none">Off</span>')
  }else{
  const toggle=()=>{enabled=!enabled;select(6,enabled?'开关已打开，仍需系统允许。':'关闭展示，保留存档与打卡。')}
+ hot('Daily Challenge',307,120,68,48,toggle)
+ if(!enabled)$('screen').insertAdjacentHTML('beforeend','<span style="position:absolute;left:74.25%;top:14.4%;width:14.9%;height:4.2%;border-radius:999px;background:#37534d;box-shadow:inset 0 0 0 1px #94b5ac;pointer-events:none"><i style="display:block;background:#fffefa;border-radius:50%;height:82%;aspect-ratio:1;margin:5%"></i></span>')
  go(enabled?'关闭实时活动':'开启实时活动',toggle)
  go('模拟首次操作',()=>enabled?select(0,'首次有效操作 → 创建活动 → 切出后暂停。'):trail('开关关闭 → 正常游戏，不创建活动。'))
  go('模拟系统禁用',()=>trail('系统不允许 → 不创建活动，正常游戏与存档。'))

@@ -1,3 +1,6 @@
+const order=['rankcalendar','rankprogress','rankreplay','rankrestart','rankday','rankmagic','rankwin','rankguest','ranksignin','ranking']
+const ranked=scenes.filter(s=>order.includes(s.id)).sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id))
+scenes.forEach((s,i)=>{if(order.includes(s.id))scenes[i]=ranked.shift()})
 scenes.push(...duoScenes,...introScenes)
 scenes.push(...['settings','guidesmall','guidemedium','guidelarge'].map((name,i)=>({
  id:'widget'+name,widget:true,concept:true,guide:true,width:900,height:1600,group:'小组件添加指南',
@@ -7,7 +10,7 @@ scenes.push(...['settings','guidesmall','guidemedium','guidelarge'].map((name,i)
 })))
 ;(()=>{
 const $=id=>document.getElementById(id),folder=document.querySelector('.showroom').dataset.folder
-const url=(s,side)=>folder+s.id+'-'+side+'.png?v=18'
+const url=(s,side)=>folder+s.id+'-'+side+'.png?v=28'
 let current,selected='after'
 $('total').textContent=scenes.length+' 组'
 $('pages').innerHTML=scenes.map(s=>`<a href="#${s.id}"><img alt="" src="${url(s,'after')}">${s.title}</a>`).join('')
@@ -73,9 +76,10 @@ function render(){
  $('title').textContent=s.title
  document.title=s.title+' · 拼装效果 · Solitaire'
  $('source').textContent=s.source
- $('note').textContent=(['widgetsettings','livesettings','liveabout'].includes(s.id)?'历史示例，设置入口及详情以 iOS 版最新通用规则为准。原稿说明：':'')+s.note
+ $('note').textContent=(['widgetsettings'].includes(s.id)?'历史示例，设置入口及详情以 iOS 版最新通用规则为准。原稿说明：':'')+s.note
  $('method').textContent='改版后由入库资源'+(s.layer?'与'+s.layer.replace('D5-','').replace('预览','')+'透明前景':'与界面文字')+'拼装。以此图核对视觉效果，交互与运行时适配另验。'
  if(single)$('method').textContent='排名和成绩为示例。Game Center 认证、数据与交互待实机验证。点击编号可在资源库查看和导出。'
+ if(order.includes(s.id)&&s.id!=='ranksignin'||['liveabout','livesettings'].includes(s.id))$('method').textContent='D5 补充稿 R1 已确认。点击编号可查看尺寸、定位及导出素材。交互与系统表现待真机验证。'
  $('summary').textContent='关联素材编号（'+s.refs.length+'）'
  $('parts').innerHTML=s.refs.map(([id,label])=>`<div><a href="index.html#${id}"><code>#${id}</code>${label} ↗</a></div>`).join('')
  if(s.intro){
@@ -96,9 +100,12 @@ function render(){
  }else if(s.widget){
  $('method').textContent=s.canvas.join(' × ')+' pt · 3 倍静态稿。请按系统分配尺寸适配，数据为示例，WidgetKit 刷新与跳转待实机验证。'
  $('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="index.html#widgetui">查看小组件新增素材 ↗</a><a class="allDaily" href="widgets.html#flow">打卡功能与交互 ↗</a>')
- }else if(single)$('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="index.html#dailyui">查看全部新增素材 ↗</a><a class="allDaily" href="ios.html#flow">排行榜功能与交互 ↗</a>')
+ }else if(single)$('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="index.html#dailyui">查看全部新增素材 ↗</a><a class="allDaily" href="ios.html#'+s.id+'">排行榜功能与交互 ↗</a>')
  if(s.id==='personal'||s.id==='settings')$('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="live.html#livesettings">实时活动设置 ↗</a>')
  if(s.id==='personal'||s.id==='settings')$('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="widgets.html#guide">iOS 小组件设置入口 ↗</a>')
+ if(['livesettings','quicksettings'].includes(s.id))$('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="#liveabout">打开实时活动详情 ↗</a>')
+ if(order.includes(s.id)&&s.id!=='ranksignin'||['liveabout','livesettings'].includes(s.id))$('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="index.html#r1ui">本批新增 19 件资源 ↗</a>')
+ if(s.id==='liveabout')$('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="#livesettings">返回统一设置 ↗</a>')
  if(['widgetsettings','livesettings','liveabout','quicksettings'].includes(s.id))$('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="overview.html#settings">统一设置与适配 ↗</a>')
  $('parts').scrollTop=0
  for(const side of single?['after']:['before','after']){

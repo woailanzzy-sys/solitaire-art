@@ -61,7 +61,7 @@
 <h3>视觉与适配</h3>
 <p>设计参考为 158 × 158、338 × 158、338 × 354 pt，导出为 3 倍 PNG。按实际可用区域布局，系统裁切圆角，文字与日期动态渲染。中号显示周日至周六，大号按月份排 4–6 行。六行时先压缩间距，避免截断月底日期。保留日期、勾和文案区分状态，为 VoiceOver 提供状态、连续天数与操作说明。</p>
 <div class="links"><span>Apple 官方文档</span><a href="https://developer.apple.com/design/human-interface-guidelines/widgets">组件布局 ↗</a><a href="https://developer.apple.com/documentation/widgetkit/linking-to-specific-app-scenes-from-your-widget-or-live-activity">跳转 ↗</a><a href="https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date">刷新机制 ↗</a></div>
-<h3>快照与真实进度</h3><p>首次从组件进入先处理目标，跳过本次引导。已完成优先于重玩存档。点击旧快照时重新核验 UTC 期次和本机存档，读取失败保留最后可信快照，提示重试，不新发牌。</p><p>改钟疑似跳期时不提前解锁。自动收尾跨日按满足条件时刻归属，刷新原日皇冠和新日状态。局中登录、换号、窗口开合不改连续天数。未安装可看教程，设备不支持时隐藏入口。</p><div class="links"><a href="overview.html#day">核对通用规则 ↗</a><a href="overview.html#qa">联合验收清单 ↗</a></div></section>
+<h3>快照与真实进度</h3><p>首次从组件进入先处理目标，跳过本次引导。已完成优先于重玩存档。点击旧快照时重新核验 UTC 期次和本机存档，读取失败保留最后可信快照，提示重试，不新发牌。</p><p>改钟疑似跳期时不提前解锁。自动收尾跨日按满足条件时刻归属，刷新原日皇冠和新日状态。局中登录、换号、窗口开合不改连续天数。未安装可看教程，设备不支持时隐藏入口。</p><div class="links"><a href="overview.html#day">核对通用规则 ↗</a><a href="overview.html#qa">联合验收清单 ↗</a></div><p>小组件打卡后重玩仍显示 Completed。点主区进入带皇冠及 Continue 的日历。</p><div class="links"><a href="assembly.html#rankprogress">首次挑战进行中 ↗</a><a href="assembly.html#rankreplay">皇冠与重玩进度 ↗</a></div></section>
 <section id="test"><h2>05　验收清单 <small>静态视觉已确认 · 以下需 iOS 实机验收</small></h2>
 <table><thead><tr><th>场景</th><th>预期结果</th></tr></thead><tbody>
 <tr><td>三尺寸与三状态</td><td>逐一对照 9 张稿，检查整体入口、日历入口、浅色与深色、系统着色、长连续天数和大字体。小号不显示日历。</td></tr>

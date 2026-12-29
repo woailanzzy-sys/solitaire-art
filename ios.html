@@ -11,9 +11,9 @@
 <div class="crumb">iOS版　 /　 V1.0　 /　 排行榜</div>
 <div class="heading"><h1>每日排行榜 <span>Daily Leaderboard</span></h1><a class="cta" href="#flow">演示交互 ↓</a></div>
 <p class="lead">每天一副牌，一个全球榜。步数越少越靠前，同步数时用时短者优先。每位玩家只保留当天表现最好的一局。</p><a class="rulelink" href="overview.html#matrix">查看六项功能联动演示 ↗</a>
-<section id="visual"><h2>01　视觉稿 <small>D5 v1.1　·　900 × 1600</small></h2>
-<div id="gallery"></div>
-<div class="links"><span>点击视觉稿放大，选择「演示」查看按钮去向。</span><a href="index.html#dailyui">14 件新增素材与坐标 ↗</a><a href="design/index.html?v=D5-1.1">设计规范 ↗</a></div>
+<section id="visual"><h2>01　视觉稿 <small>D5 v1.1　·　10 张确认稿　·　900 × 1600</small></h2>
+<div id="gallery"></div><p>日历的半环仅标记可恢复的存档。重玩时右上角保留皇冠。重开仅在选择 Restart 后替换原局。换期后选择 Go to Calendar，二次确认离开才清除旧局。Magic 只有在使用成功后才取消本局参榜资格。</p>
+<div class="links"><span>点击视觉稿放大，选择「演示」查看按钮去向。</span><a href="index.html#dailyui">31 件新增素材与坐标 ↗</a><a href="design/index.html?v=D5-1.1">设计规范 ↗</a></div>
 </section>
 <section id="flow"><h2>02　交互流程 <small>本地模拟 · 不调用真实账户</small></h2>
 <div class="demo"><div id="screen"></div><div class="instructions">
@@ -66,7 +66,7 @@ elapsedSeconds = score % 100000
 <tr><td>成绩归属</td><td>离线仅暂存已确认期次和账号的最佳成绩，联网后校验同账号、同一期再重试。游客开局仅可在本次结算主动登录或确认认领一次，账号切换或过期不可认领。从日历登录不追溯未绑定成绩。离开本次结算即关闭认领。Game Center 仅提供榜分，不同步本机进度。</td></tr>
 </tbody></table>
 <h3>成绩提交顺序</h3><p>先保存本地结算，再检查资格。对符合条件的本期本人最佳，按 pending → submitting → synced 更新状态。超时先回读本人条目，服务端已有相同或更优成绩就结束重试，否则重新校验资格后再发。过期标记 expired，本地打卡不回滚。</p>
-<div class="links"><span>Apple 官方文档</span><a href="https://developer.apple.com/documentation/gamekit/initializing-and-configuring-game-center">玩家初始化 ↗</a><a href="https://developer.apple.com/documentation/gamekit/creating-recurring-leaderboards">周期排行榜 ↗</a><a href="https://developer.apple.com/help/app-store-connect/reference/game-center/leaderboards/">后台配置 ↗</a><a href="https://developer.apple.com/documentation/gamekit/gkleaderboard">GameKit 接口 ↗</a></div><h3>按开局身份核验成绩</h3><p>首次引导第三页自带登录说明，直接请求系统认证。游客胜利页才经 Sign In to See My Rank 进入全屏引导。日历和榜单分别显示 Next Challenge in 与 Leaderboard Resets in。旧稿中的 Replay 对应 Play Again。</p><p>同日使用统一规则版本和固定可解牌序。关闭三张发牌、三张废牌展示及 Vegas 累计。允许撤销，快速出牌不减步。异常恢复按尝试去重，自动收尾取满足条件时刻，封榜后不补交。</p><table><thead><tr><th>开局 → 结算</th><th>成绩归属与重试</th></tr></thead><tbody><tr><td>A → A</td><td>只提交同期合资格的本人最佳。离线时仅缓存已核验账号与期次的记录。超时先回读，仍更优才重试。</td></tr>
+<div class="links"><span>Apple 官方文档</span><a href="https://developer.apple.com/documentation/gamekit/initializing-and-configuring-game-center">玩家初始化 ↗</a><a href="https://developer.apple.com/documentation/gamekit/creating-recurring-leaderboards">周期排行榜 ↗</a><a href="https://developer.apple.com/help/app-store-connect/reference/game-center/leaderboards/">后台配置 ↗</a><a href="https://developer.apple.com/documentation/gamekit/gkleaderboard">GameKit 接口 ↗</a></div><h3>按开局身份核验成绩</h3><p>首次引导第三页自带登录说明，直接请求系统认证。游客胜利页才经 Sign In to See My Rank 进入全屏引导。日历和榜单分别显示 Next Challenge in 与 Leaderboard Resets in。登录和游客结算均使用 Play Again。</p><p>同日使用统一规则版本和固定可解牌序。关闭三张发牌、三张废牌展示及 Vegas 累计。允许撤销，快速出牌不减步。异常恢复按尝试去重，自动收尾取满足条件时刻，封榜后不补交。</p><table><thead><tr><th>开局 → 结算</th><th>成绩归属与重试</th></tr></thead><tbody><tr><td>A → A</td><td>只提交同期合资格的本人最佳。离线时仅缓存已核验账号与期次的记录。超时先回读，仍更优才重试。</td></tr>
 <tr><td>A → 退出</td><td>保留 A 的待提交记录，仅 A 本期重新认证可重试。不能作为游客局认领。</td></tr>
 <tr><td>A → B</td><td>清除 A 的榜单显示，忽略旧请求回调，绝不转给 B。B 需另开新尝试。</td></tr>
 <tr><td>游客 → 游客</td><td>仅在当前有效胜利页主动选择 Sign In to See My Rank，经全屏引导认证成功可认领一次。取消可返回重试，离开结算即失效。</td></tr>
@@ -79,9 +79,9 @@ elapsedSeconds = score % 100000
 <tr><td>计步与辅助</td><td>整组移动、成功撤销、再次移动共 3 步。Hint 不加步；取消 Magic 不失去资格，实际使用后无提交。</td></tr>
 <tr><td>登录与返回</td><td>分别从日历和胜利页测试已登录、未登录、取消、成功、系统不可用。返回正确入口，不丢牌局，不重复发奖。</td></tr>
 <tr><td>列表与网络</td><td>核对无成绩、首屏前三、并列、第 128 名固定行、长昵称、翻页、断网重试、账号切换及重复回调。</td></tr>
-<tr><td>界面适配</td><td>对照五张稿检查窄屏、刘海与安全区，按钮触控区至少 44 × 44 pt，动态文字不遮挡成绩和返回键。</td></tr>
+<tr><td>界面适配</td><td>对照十张稿检查窄屏、刘海与安全区，按钮触控区至少 44 × 44 pt，动态文字不遮挡成绩和返回键。</td></tr>
 </tbody></table>
-<p class="pending">旧稿中的 Replay、View My Rank 分别更新为 Play Again、Sign In to See My Rank。新状态及文案待补图，按本页规则开发。</p></section>
+<p>按联合验收 QA-22 至 QA-30 检查日期、资格和入口状态。线上榜单与系统认证待真机验证。</p></section>
 </article></main>
 <dialog id="zoomArt"><button aria-label="关闭">×</button><img alt=""></dialog>
-<script>const scenes=[]</script><script src="daily-scenes.js?v=24"></script><script src="ios.js?v=24"></script></body></html>
+<script>const scenes=[]</script><script src="daily-scenes.js?v=28"></script><script src="ios.js?v=28"></script></body></html>

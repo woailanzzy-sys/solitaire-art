@@ -111,7 +111,7 @@ function show(i){
  }).join('<br>')
  $('download').textContent='下载 PNG'
  }else if(a.added){
-  $('details').innerHTML=$('details').innerHTML.split('<p>APK')[0]+'<p>900 × 1600 画布 · 2 倍透明 PNG</p>左上角 ('+a.x+', '+a.y+') · 显示 '+a.width/2+' × '+a.height/2+' px<p>拼装说明</p>'+a.source+'<p>关联页面</p>'+a.scenes.map(id=>'<a style="color:var(--mint)" href="assembly.html#'+id+'">'+({rankcalendar:'日历',rankwin:'已登录结算',ranking:'每日排行榜',ranksignin:'全屏登录 V2',rankguest:'未登录结算'})[id]+' ↗</a>').join('　')
+  $('details').innerHTML=$('details').innerHTML.split('<p>APK')[0]+'<p>900 × 1600 画布 · 2 倍透明 PNG</p>左上角 ('+a.x+', '+a.y+') · 显示 '+a.width/2+' × '+a.height/2+' px<p>拼装说明</p>'+a.source+'<p>关联页面</p>'+a.scenes.map(id=>'<a style="color:var(--mint)" href="assembly.html#'+id+'">'+({rankcalendar:'日历 · 未开始',rankprogress:'首次进行中',rankreplay:'重玩中',rankrestart:'重开确认',rankday:'每日换期',rankmagic:'Magic 确认',rankwin:'已登录结算',ranking:'每日排行榜',ranksignin:'全屏登录 V2',rankguest:'未登录结算'})[id]+' ↗</a>').join('　')
   $('download').textContent='下载透明 PNG'
  }
  if(!$('detail').open)$('detail').showModal()
@@ -139,4 +139,3 @@ $('export').onclick=()=>{
 }
 deck?.init(render)
 render()
-

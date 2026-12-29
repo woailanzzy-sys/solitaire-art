@@ -1,35 +1,41 @@
 (()=>{
 const $=id=>document.getElementById(id)
-const url=s=>'assembly/'+s.id+'-after.png'
+const url=s=>'assembly/'+s.id+'-after.png?v=28'
 const box=$('zoomArt')
 box.querySelector('button').onclick=()=>box.close()
 box.onclick=e=>{if(e.target===box)box.close()}
 let signed=false,entry='calendar',state=0,trace=[]
-scenes.forEach((s,i)=>{
+let calendarState=0
+function openScene(i){
+ signed=[1,2,6].includes(i);entry=[1,4].includes(i)?'win':'calendar'
+ calendarState=[5,6].includes(i)?i:0
+ trace=[];go(i)
+}
+;[0,5,6,7,8,9,1,4,3,2].forEach(i=>{
+ const s=scenes[i]
  const fig=document.createElement('figure')
  fig.innerHTML='<button class="art" aria-label="放大'+s.title+'"><img alt="'+s.title+'" src="'+url(s)+'"></button><figcaption class="cap"><b>'+s.title+'</b><button>演示 ↗</button></figcaption>'
  fig.querySelector('.art').onclick=()=>{
   const img=box.querySelector('img');img.src=url(s);img.alt=s.title;box.showModal()
  }
  fig.querySelector('.cap button').onclick=()=>{
-  signed=i===1||i===2;entry=i===1||i===4?'win':'calendar'
-  reset();if(i===2||i===3)go(i)
+  openScene(i)
   location.hash='flow';$('flow').scrollIntoView()
  }
  $('gallery').append(fig)
 })
-const source=()=>entry==='calendar'?0:signed?1:4
+const source=()=>entry==='calendar'?calendarState:signed?1:4
 function reset(){trace=[];go(source())}
 function go(n){
  state=n
- trace.push(n===5?'系统认证':scenes[n].title)
+ trace.push(n===-1?'系统认证':scenes[n].title)
  render()
 }
 function render(){
- const s=scenes[state===5?3:state]
+ const s=scenes[state===-1?3:state]
  for(const [id,on] of Object.entries({guest:!signed,auth:signed,calendar:entry==='calendar',win:entry==='win'}))$(id).setAttribute('aria-pressed',on)
  $('screen').innerHTML='<img alt="'+s.title+'" src="'+url(s)+'">'
- $('step').innerHTML='<h3>'+(state===5?'系统认证 · 模拟结果':s.title)+'</h3><p>'+(state===5?'此处由 iOS 提供认证界面。选择一种回调结果继续演示。':s.note)+'</p>'
+ $('step').innerHTML='<h3>'+(state===-1?'系统认证 · 模拟结果':s.title)+'</h3><p>'+(state===-1?'此处由 iOS 提供认证界面。选择一种回调结果继续演示。':s.note)+'</p>'
  $('actions').replaceChildren()
  $('trail').textContent='访问路径　'+trace.slice(-6).join(' → ')
  $('refs').innerHTML='<a href="assembly.html#'+s.id+'">拼装详情 ↗</a>'+s.refs.map(([id,text])=>'<a href="index.html#'+id+'" title="'+text+'">#'+id+'</a>').join('')
@@ -43,37 +49,55 @@ function render(){
  }
  const end=message=>()=>$('trail').textContent='演示终点　'+message
  const back=()=>go(source()),arrow=[34,39,110,110]
- if(state===0){
-  action('Leaderboard',()=>go(signed?2:3),[175,461,550,110])
-  action('Play Today',end('未开始则开局，有进度时显示 Continue。已完成且没有进行中尝试时显示 Play Again。'),[155,1415,590,112])
+ if([0,5,6].includes(state)){
+  calendarState=state
+  action('Leaderboard',()=>go(signed?2:3),[175,398,550,110])
+  action(state?'Continue':'Play Today',end(['启动今日固定牌局。','恢复首次挑战，保留步数和时间。','恢复重玩，保留今日皇冠。'][state?state-4:0]),[155,1415,590,112])
   action('返回牌桌',end('恢复进入日历前的牌局。'),arrow)
+  if(state)action('模拟重开',()=>go(7))
+ }else if([7,8,9].includes(state)){
+  const a=[126,950,648,112],b=[126,1086,648,112]
+  if(state===7){
+   action('Continue Playing',end('返回原尝试，保留计时和步数。'),a)
+   action('Restart',end('同一期生成新尝试，保留皇冠、历史最佳与经典局。'),b)
+  }else if(state===8){
+   action('Keep Playing',end('可完成旧局，仅展示胜利，不打卡、不参榜。'),a)
+   action('Go to Calendar',()=>{
+    $('actions').replaceChildren();$('screen').querySelectorAll('.hot').forEach(el=>el.remove())
+    $('trail').textContent='离开后无法恢复昨日进度，确认离开？'
+    action('取消',()=>go(8));action('确认离开',()=>{calendarState=0;go(0);$('trail').textContent='已返回新期日历，日期和倒计时为静态示意。'})
+   },b)
+  }else{
+   action('Use Magic',end('使用成功后本局不再参榜，仍可点亮皇冠。'),a)
+   action('Cancel',end('返回当前牌局，保留参榜资格。'),b)
+  }
  }else if(state===1||state===4){
   action(signed?'Today’s Rank':'Sign In to See My Rank',()=>go(signed?2:3),[115,883,670,110])
   action('New Game',end('打开原有 New Game 菜单。'),[132,1164,636,112])
   action('Play Again',end('仅在同一期重开，独立计步。换期后返回今日日历。'),[132,1304,636,112])
  }else if(state===3){
-  action('Sign In',()=>go(5),[111,1214,678,112])
+  action('Sign In',()=>go(-1),[111,1214,678,112])
   action('Maybe Later',back,[111,1360,678,112]);action('返回',back,arrow)
- }else if(state===5){
+ }else if(state===-1){
   action('认证成功',()=>{signed=true;go(2);$('trail').textContent=entry==='win'?'本次结算主动登录 → 核验同一期与资格 → 认领本局一次 → 刷新榜单。':'从日历登录 → 只读取榜单，不认领过去的成绩。'})
   action('取消认证',()=>go(3))
   action('认证不可用',()=>{go(3);$('trail').textContent='请前往系统设置检查 Game Center。可选择稍后登录。'})
  }else{
   action('返回原入口',back,arrow)
-  action('模拟已有进度',()=>{
-   $('trail').textContent='Restart Daily Challenge? Your current progress will be lost. Your best result will be kept.'
-   $('actions').replaceChildren();$('screen').querySelectorAll('.hot').forEach(b=>b.remove())
-   action('Continue Playing',()=>{render();$('trail').textContent='返回原局，保留进度。'})
-   action('Restart',()=>{render();$('trail').textContent='同一期新尝试，保留皇冠、最佳成绩及经典局。'})
-  })
-  action('Play Again',end('重新核对当前期次，开始本期挑战。已有进度时先确认重开。'),[155,1415,590,112])
+  action('模拟已有进度',()=>go(7))
+  action('Play Again',calendarState?()=>go(7):end('重新核对当前期次，开始本期挑战。已有进度时先确认重开。'),[155,1415,590,112])
  }
 }
 $('guest').onclick=()=>{signed=false;reset()}
 $('auth').onclick=()=>{signed=true;reset()}
-$('calendar').onclick=()=>{entry='calendar';reset()}
+$('calendar').onclick=()=>{entry='calendar';calendarState=0;reset()}
 $('win').onclick=()=>{entry='win';reset()}
 reset()
+function route(){
+ const i=scenes.findIndex(s=>s.id===location.hash.slice(1))
+ if(i>=0){openScene(i);$('flow').scrollIntoView()}
+}
+route();window.addEventListener('hashchange',route)
 function calculate(){
  const m=$('moves').valueAsNumber,t=$('seconds').valueAsNumber
  if(!Number.isSafeInteger(m)||m<1||m>999999||!Number.isInteger(t)||t<0||t>=100000){
