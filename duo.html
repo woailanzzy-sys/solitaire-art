@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>iPhone Duo 适配 · iOS版 V1.0 · Solitaire</title>
-<link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="ios.css?v=27"><link rel="stylesheet" href="duo.css"></head>
+<link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="ios.css?v=29"><link rel="stylesheet" href="duo.css"></head>
 <body><header><div class="wrap bar"><a class="brand" href="index.html"><b>♠</b>Solitaire <span>美术工作台</span></a>
 <nav><a href="index.html">资源库</a><a href="assembly.html">拼装效果</a><a class="active" href="overview.html" aria-current="page">iOS版</a><a href="design/index.html?v=D5-1.1">设计规范</a><a href="history.html">版本记录</a></nav></div></header>
 <main class="wrap ios">
@@ -31,13 +31,13 @@
 </tbody></table><p>原生层与游戏层使用同一个窗口坐标系。若沿用 Flutter，需把可用矩形和像素比例传给游戏层。牌面、点击区域与拖动目标同时更新，避免显示已换位但触点仍在旧位置。</p></section>
 <section id="flow"><h2>04　交互与联动</h2>
 <table><thead><tr><th>事件</th><th>处理与返回</th></tr></thead><tbody>
-<tr><td>开合、旋转、分屏</td><td>快照保存 attemptID、种子、牌序、撤销栈、选择、收牌进度、步数、用时及 Magic 标记。按新区域重排后恢复当前牌桌或弹窗。仅尺寸变化不停表，不触发开局、结算或新活动。</td></tr>
+<tr><td>开合、旋转、分屏</td><td>快照保存 attemptID、牌序、撤销栈、选择、收牌进度、步数、用时及 Magic 标记。按新区域重排后恢复当前牌桌或弹窗。仅尺寸变化不停表，不触发开局、结算或新活动。</td></tr>
 <tr><td>点选与拖动</td><td>点一次选中，再点合法目标完成移动，点原牌取消。形态变化时未提交的拖动回原位，不加步，保留可用的选择。已提交只结束动画，按原操作记一次。非法目标不得改变存档。</td></tr>
 <tr><td>失活与解锁</td><td>失活时先遮牌、冻结有效用时、保存原局并更新暂停快照。返回后校验 UTC 期次与尝试，解锁成功且牌桌可操作才续计。失活和后台连续回调只处理一次。</td></tr>
-<tr><td>日历与排行榜</td><td>宽屏可并列显示日历和今日详情，榜单与本人最佳同理。窄屏保留当前详情、月份、滚动位置和返回来源。前台换日可完成旧局但不打卡、不参榜，后台旧局失效。自动收尾按满足通关条件的时刻判定。</td></tr>
+<tr><td>日历与排行榜</td><td>宽屏可并列显示日历和今日详情，榜单与本人最佳同理。窄屏保留当前详情、月份、滚动位置和返回来源。前台换日可完成旧局但不打卡、不参榜，后台旧局失效。自动收尾按引擎确认自动接管的时刻判定。</td></tr>
 <tr><td>弹窗与认证</td><td>New Game、Magic、重开确认及胜利弹窗放在一个可用区域内，空间不足时内容可滚动。系统认证由系统呈现。开合不重新请求认证，不重复认领、发奖或提交成绩。</td></tr>
 <tr><td>桌面与锁屏入口</td><td>小组件与快捷按钮先保存原局再按目标跳转。实时活动绑定同一期与尝试，不能因换屏重复创建。过期链接回今日日历。沿用系统提供的活动位置，不复刻普通 iPhone 的居中岛体。</td></tr>
-</tbody></table><div class="links"><a href="overview.html#day">换日与自动收尾 ↗</a><a href="live.html#rules">实时活动 ↗</a><a href="quick.html#rules">快捷入口 ↗</a><a href="widgets.html#flow">小组件 ↗</a><a href="ios.html#rules">排行榜 ↗</a></div><h3>六项功能共用的窗口状态</h3><p>七种布局切换复用场景状态。保留引导页码、选牌、撤销栈、计时、attemptID 与当前认证请求。不重新消费小组件或快捷入口，不重建活动。仅失去交互时遮牌、存档并暂停。</p><p>落牌前开合回原位不计步，已提交动作仅计一次。自动收尾中保留完成时刻及收牌进度，胜利页不重复发奖、提交或认领。切后台跨期按 UTC 规则复核，普通窗口沿用 D5。</p><div class="links"><a href="overview.html#system">核对通用规则 ↗</a><a href="overview.html#qa">联合验收清单 ↗</a></div><p>重排日历时保持皇冠和日期分离。重开、换期和 Magic 确认不得跨越折叠区，开合后保留待选操作。</p><div class="links"><a href="assembly.html#rankrestart">重开确认 ↗</a><a href="assembly.html#rankday">前台换期提示 ↗</a><a href="assembly.html#rankmagic">Magic 资格确认 ↗</a></div></section>
+</tbody></table><div class="links"><a href="overview.html#day">换日与自动收尾 ↗</a><a href="live.html#rules">实时活动 ↗</a><a href="quick.html#rules">快捷入口 ↗</a><a href="widgets.html#flow">小组件 ↗</a><a href="ios.html#rules">排行榜 ↗</a></div><h3>六项功能共用的窗口状态</h3><p>七种布局切换复用场景状态。保留引导页码、选牌、撤销栈、计时、attemptID 与当前认证请求。不重新消费小组件或快捷入口，不重建活动。仅失去交互时遮牌、存档并暂停。</p><p>落牌前开合回原位不计步，已提交动作仅计一次。自动收尾中保留完成时刻及收牌进度，胜利页不重复发奖、提交或认领。切后台跨期按 UTC 规则复核，普通窗口沿用 D5。</p><div class="links"><a href="overview.html#system">核对通用规则 ↗</a><a href="overview.html#qa">联合验收清单 ↗</a></div><p>重排日历时保持皇冠和日期分离。重开、换期和 Magic 确认不得跨越折叠区，开合后保留待选操作。</p><div class="links"><a href="assembly.html#rankrestart">重开确认 ↗</a><a href="assembly.html#rankday">前台换期提示 ↗</a><a href="assembly.html#rankmagic">Magic 资格确认 ↗</a></div><h3>七种布局的联合验收</h3><p>每种布局分别检查日历四态、排名行最长 CTA、提交失败与活动说明。未提交拖动回原位，已提交只记一次。旋转或分屏不重放认证与控制入口。接管后冻结用时，沿用同一收尾队列。失去交互按统一暂停规则处理。开启大字后允许文案折行及内容滚动，按钮保持可达。无岛设备的新手引导不展示灵动岛。</p><div class="links"><a href="overview.html#config">系统配置与接口表 ↗</a><a href="overview.html#QA-43">对应专项验收 ↗</a></div></section>
 <section id="qa"><h2>05　设备验收 <small>静态稿已确认 · 原生交互待验证</small></h2>
 <div id="poseChecks"></div>
 <p>在 Xcode 和真机上双向切换全部形态。另测大字号、左手模式、相机启用、最长牌列、拖牌中开合、认证取消和跨日自动收尾。记录切换前后尝试 ID、牌序、收牌数、有效时间、步数与活动数量。备忘录、设备边框与阴影只用于场景演示。</p>

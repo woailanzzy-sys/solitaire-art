@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>实时活动 · iOS版 V1.0 · Solitaire 美术工作台</title>
-<link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="ios.css?v=27"><link rel="stylesheet" href="live.css"></head>
+<link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="ios.css?v=29"><link rel="stylesheet" href="live.css"></head>
 <body><header><div class="wrap bar"><a class="brand" href="index.html"><b>♠</b>Solitaire <span>美术工作台</span></a>
 <nav><a href="index.html">资源库</a><a href="assembly.html">拼装效果</a><a class="active" href="overview.html" aria-current="page">iOS版</a><a href="design/index.html?v=D5-1.1">设计规范</a><a href="history.html">版本记录</a></nav></div></header>
 <main class="wrap ios">
@@ -56,7 +56,7 @@
 <tr><td>结束与过期</td><td>暂停时把 <code>staleDate</code> 设为暂停期限与换期时刻中较早者。过期标志只说明内容失效，不能替代 <code>end</code>。过期界面隐藏恢复按钮，改为 Open Solitaire。App 可执行时校验并结束。通关时提交最终内容并结束，锁屏短暂保留由系统调度。</td></tr>
 <tr><td>素材适配</td><td>黑色岛体和系统控件由 iOS 提供。3 倍 PNG 坐标以屏幕左上角为原点，排除手机边框；按系统区域布局，不能照搬绝对坐标。顶牌复用 D5 牌面，空位显示占位轮廓。动态文字、百分比与数字由客户端绘制。</td></tr>
 </tbody></table>
-<div class="links"><span>Apple 官方文档</span><a href="https://developer.apple.com/design/human-interface-guidelines/live-activities">展示规范 ↗</a><a href="https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities">创建与更新 ↗</a><a href="https://developer.apple.com/documentation/activitykit/activitycontent/staledate">失效时间 ↗</a><a href="https://developer.apple.com/documentation/widgetkit/dynamicisland">灵动岛 ↗</a></div><h3>中断恢复与生命周期</h3><p>首次通过活动唤起不展示引导。前台仅调整窗口不暂停、不重建。失去交互时遮牌停表并保存暂停快照。手动移除标记随 attemptID 保存，重启也不自动重建。</p><p>异常退出后先校验存档。无法恢复时回今日日历，保留原档供重试。自动收尾跨日仅按原期结算一次。无岛保留锁屏，不支持活动则使用局内续局。Settings → iOS Features → Live Activities 进入详情。顶部开关控制每日挑战，下方是两种展示示例和使用步骤。返回列表同步开关状态。</p><div class="links"><a href="overview.html#system">核对通用规则 ↗</a><a href="overview.html#qa">联合验收清单 ↗</a></div></section>
+<div class="links"><span>Apple 官方文档</span><a href="https://developer.apple.com/design/human-interface-guidelines/live-activities">展示规范 ↗</a><a href="https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities">创建与更新 ↗</a><a href="https://developer.apple.com/documentation/activitykit/activitycontent/staledate">失效时间 ↗</a><a href="https://developer.apple.com/documentation/widgetkit/dynamicisland">灵动岛 ↗</a></div><h3>中断恢复与生命周期</h3><p>首次通过活动唤起不展示引导。前台仅调整窗口不暂停、不重建。失去交互时遮牌停表并保存暂停快照。手动移除标记随 attemptID 保存，重启也不自动重建。</p><p>异常退出后先校验存档。无法恢复时回今日日历，保留原档供重试。自动收尾跨日仅按原期结算一次。无岛保留锁屏，不支持活动则使用局内续局。Settings → iOS Features → Live Activities 进入详情。顶部开关控制每日挑战，下方是两种展示示例和使用步骤。返回列表同步开关状态。</p><div class="links"><a href="overview.html#system">核对通用规则 ↗</a><a href="overview.html#qa">联合验收清单 ↗</a></div><h3>时间与生命周期联调</h3><p>首个合法翻牌、回收或移动触发活动。仅发牌、提示、无效操作不触发。引擎确认自动接管即冻结用时，动画结束按实际收牌逐张计步并结算，重复回调不重复发奖。前台跨期立即停止旧活动，暂停期限届满只有原期有效且再次操作才可重建。手动移除后本次尝试禁止自动重建。</p><p>检查 59:59 到 1:00:00 的切换。紧凑布局空间不足时优先保留暂停与用时，展开和锁屏提供完整进度及旁白。无岛只用锁屏。</p><div class="links"><a href="overview.html#config">系统配置与接口表 ↗</a><a href="overview.html#QA-41">对应专项验收 ↗</a></div></section>
 <section id="test"><h2>05　验收清单 <small>静态视觉已确认 · iOS 实机待验</small></h2>
 <table><thead><tr><th>场景</th><th>通过条件</th></tr></thead><tbody>
 <tr><td>启用与退出</td><td>关闭游戏开关、系统禁止、未登录及经典局分别测试。未登录可用，其余不创建。中途关闭不丢存档。</td></tr>
@@ -65,7 +65,7 @@
 <tr><td>重复与过期</td><td>测试冷启动、连续点击、切局、系统移除、换期和过期快照。最多一条有效活动，不能恢复上一期或重复结算。</td></tr>
 <tr><td>联动</td><td>自动收尾结束后显示 52/52，时间及步数与结算一致。Magic 局点亮今日皇冠但不提交。重玩不增加打卡天数。</td></tr>
 </tbody></table>
-<p class="pending">暂停展示期限为 30 分钟。按 QA-31 和 QA-32 核对统一入口及活动详情。通关后的实际展示时长、系统授权提示及不同设备的布局需在真机上确认。</p></section>
+<p class="pending">暂停展示期限为 30 分钟。按 QA-31、QA-32 和 QA-41 核对统一入口及活动详情。通关后的实际展示时长、系统授权提示及不同设备的布局需在真机上确认。</p></section>
 </article></main>
 <dialog id="zoomArt"><button aria-label="关闭">×</button><img alt=""></dialog>
-<script>const scenes=[]</script><script src="live-scenes.js?v=28"></script><script src="live.js?v=28"></script></body></html>
+<script>const scenes=[]</script><script src="live-scenes.js?v=29"></script><script src="live.js?v=29"></script></body></html>

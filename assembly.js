@@ -1,4 +1,4 @@
-const order=['rankcalendar','rankprogress','rankreplay','rankrestart','rankday','rankmagic','rankwin','rankguest','ranksignin','ranking']
+const order=['rankcalendar','rankprogress','rankcomplete','rankreplay','rankrestart','rankday','rankmagic','rankwin','rankguest','ranksignin','ranking','rankclaim','rankused','rankupdating','rankretry','rankexpired','rankempty','rankloading','rankfailed']
 const ranked=scenes.filter(s=>order.includes(s.id)).sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id))
 scenes.forEach((s,i)=>{if(order.includes(s.id))scenes[i]=ranked.shift()})
 scenes.push(...duoScenes,...introScenes)
@@ -10,12 +10,18 @@ scenes.push(...['settings','guidesmall','guidemedium','guidelarge'].map((name,i)
 })))
 ;(()=>{
 const $=id=>document.getElementById(id),folder=document.querySelector('.showroom').dataset.folder
-const url=(s,side)=>folder+s.id+'-'+side+'.png?v=28'
+const url=(s,side)=>folder+s.id+'-'+side+'.png?v=29'
 let current,selected='after'
 $('total').textContent=scenes.length+' 组'
 $('pages').innerHTML=scenes.map(s=>`<a href="#${s.id}"><img alt="" src="${url(s,'after')}">${s.title}</a>`).join('')
 
+const historyTargets={calendar:'rankcalendar',widgetsettings:'livesettings',settings:'livesettings',win:'rankwin'}
 const rail=$('pages')
+for(const link of rail.querySelectorAll('a')){
+ const id=link.hash.slice(1)
+ if(historyTargets[id])link.append(id==='widgetsettings'?' · 历史':' · 基础版')
+ if(scenes.find(s=>s.id===id)?.extension)link.append(' · 补充')
+}
 const added=[...rail.querySelectorAll('a')].filter(a=>scenes.find(s=>s.id===a.hash.slice(1)).concept)
 const label=t=>Object.assign(document.createElement('strong'),{textContent:t})
 const widgets=added.filter(a=>a.hash.startsWith('#widget'))
@@ -79,7 +85,7 @@ function render(){
  $('note').textContent=(['widgetsettings'].includes(s.id)?'历史示例，设置入口及详情以 iOS 版最新通用规则为准。原稿说明：':'')+s.note
  $('method').textContent='改版后由入库资源'+(s.layer?'与'+s.layer.replace('D5-','').replace('预览','')+'透明前景':'与界面文字')+'拼装。以此图核对视觉效果，交互与运行时适配另验。'
  if(single)$('method').textContent='排名和成绩为示例。Game Center 认证、数据与交互待实机验证。点击编号可在资源库查看和导出。'
- if(order.includes(s.id)&&s.id!=='ranksignin'||['liveabout','livesettings'].includes(s.id))$('method').textContent='D5 补充稿 R1 已确认。点击编号可查看尺寸、定位及导出素材。交互与系统表现待真机验证。'
+ if(!s.extension&&((order.includes(s.id)&&s.id!=='ranksignin')||['liveabout','livesettings'].includes(s.id)))$('method').textContent='D5 补充稿 R1 已确认。点击编号可查看尺寸、定位及导出素材。交互与系统表现待真机验证。'
  $('summary').textContent='关联素材编号（'+s.refs.length+'）'
  $('parts').innerHTML=s.refs.map(([id,label])=>`<div><a href="index.html#${id}"><code>#${id}</code>${label} ↗</a></div>`).join('')
  if(s.intro){
@@ -104,9 +110,19 @@ function render(){
  if(s.id==='personal'||s.id==='settings')$('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="live.html#livesettings">实时活动设置 ↗</a>')
  if(s.id==='personal'||s.id==='settings')$('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="widgets.html#guide">iOS 小组件设置入口 ↗</a>')
  if(['livesettings','quicksettings'].includes(s.id))$('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="#liveabout">打开实时活动详情 ↗</a>')
- if(order.includes(s.id)&&s.id!=='ranksignin'||['liveabout','livesettings'].includes(s.id))$('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="index.html#r1ui">本批新增 19 件资源 ↗</a>')
+ if(!s.extension&&((order.includes(s.id)&&s.id!=='ranksignin')||['liveabout','livesettings'].includes(s.id)))$('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="index.html#r1ui">本批新增 19 件资源 ↗</a>')
  if(s.id==='liveabout')$('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="#livesettings">返回统一设置 ↗</a>')
  if(['widgetsettings','livesettings','liveabout','quicksettings'].includes(s.id))$('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="overview.html#settings">统一设置与适配 ↗</a>')
+ if(historyTargets[s.id]){
+ const old=s.id==='widgetsettings'
+ $('note').textContent=(old?'历史入口，仅供回溯。':'基础版对照。iOS 每日挑战及系统入口请使用下方对应稿。')+s.note
+ $('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="#'+historyTargets[s.id]+'">查看 iOS V1.0 对应稿 ↗</a>')
+ }
+ if(s.extension){
+ document.querySelector('.notes dl dd:last-child').textContent='交接补充 · 已确认'
+ $('method').textContent='D5 v1.1 延展静态稿，复用已入库底板与图标。文案和按钮状态由客户端绘制，待真机验证。'
+ }
+ if(s.intro&&s.id!=='introclassic')$('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="welcome.html#variants">能力降级与登录替换层 ↗</a>')
  $('parts').scrollTop=0
  for(const side of single?['after']:['before','after']){
   const a=$(side==='before'?'oldFile':'newFile')

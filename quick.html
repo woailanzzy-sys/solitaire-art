@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>快捷入口 · iOS版 V1.0 · Solitaire 美术工作台</title>
-<link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="ios.css?v=27"><link rel="stylesheet" href="live.css"></head>
+<link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="ios.css?v=29"><link rel="stylesheet" href="live.css"></head>
 <body><header><div class="wrap bar"><a class="brand" href="index.html"><b>♠</b>Solitaire <span>美术工作台</span></a>
 <nav><a href="index.html">资源库</a><a href="assembly.html">拼装效果</a><a class="active" href="overview.html" aria-current="page">iOS版</a><a href="design/index.html?v=D5-1.1">设计规范</a><a href="history.html">版本记录</a></nav></div></header>
 <main class="wrap ios">
@@ -57,7 +57,7 @@
 <tr><td>路由与并发</td><td>入口只传动作。等待前台场景、存档和挑战日期就绪，再由主应用串行处理。合并同次启动的重复回调，避免默认开局抢先执行。每日 UTC 00:00 换期。前台旧局可打完但不打卡、不参榜，主动切走先确认。后台旧局失效，解锁后按挑战模块的期号重判，无法获取今日牌局时允许重试。</td></tr>
 <tr><td>交付</td><td>#861、#863 为单色符号参考，#862、#864 用于游戏内说明。系统负责材质和着色。资源包内 manifest.json 记录 3 倍 PNG 与屏幕坐标，原点不含手机外框。教程文字独立排版。</td></tr>
 </tbody></table>
-<div class="links"><a href="https://developer.apple.com/documentation/widgetkit/creating-controls-to-perform-actions-across-the-system">Apple · 系统控件 ↗</a><a href="https://developer.apple.com/documentation/uikit/add-home-screen-quick-actions">Apple · 桌面快捷操作 ↗</a></div><h3>首启、冲突与异常</h3><p>首次从快捷入口进入时不拦截引导。只有真实操作更新最近顺序。切到经典局后双牌恢复经典，奖杯仍处理今日挑战。已获皇冠且正在重玩时，奖杯进入带 Continue 的日历。</p><p>存档损坏不等于无存档，先重试，确认重开只替换目标局。窗口重排复用同次请求。iOS 18 以下仅保留可用的桌面菜单，系统能力不足仍能从游戏内进入。</p><div class="links"><a href="overview.html#save">核对通用规则 ↗</a><a href="overview.html#qa">联合验收清单 ↗</a></div><p>统一设置列表将活动开关放在详情中，奖杯进入已打卡的重玩日历时保留进度。</p><div class="links"><a href="assembly.html#livesettings">统一设置入口 ↗</a><a href="assembly.html#liveabout">实时活动详情 ↗</a><a href="assembly.html#rankreplay">皇冠与重玩进度 ↗</a></div></section>
+<div class="links"><a href="https://developer.apple.com/documentation/widgetkit/creating-controls-to-perform-actions-across-the-system">Apple · 系统控件 ↗</a><a href="https://developer.apple.com/documentation/uikit/add-home-screen-quick-actions">Apple · 桌面快捷操作 ↗</a></div><h3>首启、冲突与异常</h3><p>首次从快捷入口进入时不拦截引导。只有真实操作更新最近顺序。切到经典局后双牌恢复经典，奖杯仍处理今日挑战。已获皇冠且正在重玩时，奖杯进入带 Continue 的日历。</p><p>存档损坏不等于无存档，先重试，确认重开只替换目标局。窗口重排复用同次请求。iOS 18 以下仅保留可用的桌面菜单，系统能力不足仍能从游戏内进入。</p><div class="links"><a href="overview.html#save">核对通用规则 ↗</a><a href="overview.html#qa">联合验收清单 ↗</a></div><p>统一设置列表将活动开关放在详情中，奖杯进入已打卡的重玩日历时保留进度。</p><div class="links"><a href="assembly.html#livesettings">统一设置入口 ↗</a><a href="assembly.html#liveabout">实时活动详情 ↗</a><a href="assembly.html#rankreplay">皇冠与重玩进度 ↗</a></div><h3>两份存档的裁决顺序</h3><p>先等解锁并处理待结算，再剔除过期或已结束局。损坏不能视为空。双牌优先有有效操作的局，再比较最后有效操作时间、发牌时间，完全相同取经典。两份都未操作直接比较发牌时间。切换账号不改变最近局。普通启动、强退重启和跳过引导共用总览规则。奖杯始终独立判断今日皇冠与存档。</p><p>控制中心、锁屏、桌面长按共用 resume 和 daily。将同一请求标识处理一次，异步请求串行执行，每次跳转前重读当前快照。</p><div class="links"><a href="overview.html#config">系统配置与接口表 ↗</a><a href="overview.html#QA-40">对应专项验收 ↗</a></div></section>
 <section id="test"><h2>05　验收清单</h2>
 <table><thead><tr><th>验证项</th><th>通过条件</th></tr></thead><tbody>
 <tr><td>入口一致</td><td>三个位置 × 两个动作分别测试冷启动、后台恢复和已打开同一局。目标与上表一致，连续触发只创建一局。</td></tr>
@@ -68,4 +68,4 @@
 <p class="pending">已确认静态视觉。系统菜单顺序、按钮尺寸、解锁行为、符号适配及真实存档恢复待 iPhone 验证。</p></section>
 </article></main>
 <dialog id="zoomArt"><button aria-label="关闭">×</button><img alt=""></dialog>
-<script>const scenes=[]</script><script src="quick-scenes.js"></script><script src="quick.js?v=28"></script></body></html>
+<script>const scenes=[]</script><script src="quick-scenes.js"></script><script src="quick.js?v=29"></script></body></html>

@@ -3,6 +3,7 @@ scenes.push(...[
   "id": "rankcalendar",
   "title": "日历 · 未开始",
   "note": "Next Challenge in 按 UTC 00:00 倒计时，Play Today 开始当日挑战。已登录时进入榜单，未登录时进入全屏引导。",
+  "extension": false,
   "group": "每日排行榜",
   "concept": true,
   "refs": [
@@ -60,6 +61,7 @@ scenes.push(...[
   "id": "rankwin",
   "title": "胜利 · 已登录",
   "note": "今日排名行显示 #128，点击进入当日榜单。Play Again 重新挑战该期牌局。",
+  "extension": false,
   "group": "每日排行榜",
   "concept": true,
   "refs": [
@@ -96,7 +98,8 @@ scenes.push(...[
  {
   "id": "ranking",
   "title": "每日排行榜",
-  "note": "步数优先，同步数按用时升序。前三名使用金银铜底章，名次数字单独绘制。底部固定显示本人。Leaderboard Resets in 与日历同步换期。",
+  "note": "步数优先，同步数按用时升序。前三名使用金银铜底章，名次数字单独绘制。底部固定显示本人。Leaderboard Resets in 与日历同步换期。图示已通关，首次未开局使用 Play Today。",
+  "extension": false,
   "group": "每日排行榜",
   "concept": true,
   "refs": [
@@ -138,6 +141,7 @@ scenes.push(...[
   "id": "ranksignin",
   "title": "登录引导 · V2",
   "note": "采用已确认的 V2 全屏稿。Sign In 进入系统认证流程，Maybe Later 或返回键回到来源页。",
+  "extension": false,
   "group": "每日排行榜",
   "concept": true,
   "refs": [
@@ -179,6 +183,7 @@ scenes.push(...[
   "id": "rankguest",
   "title": "胜利 · 未登录",
   "note": "隐藏名次，点击 Sign In to See My Rank 进入全屏登录引导。保留本局成绩、经验和 Play Again。",
+  "extension": false,
   "group": "每日排行榜",
   "concept": true,
   "refs": [
@@ -216,6 +221,7 @@ scenes.push(...[
   "id": "rankprogress",
   "title": "日历 · 进行中",
   "note": "半环表示有存档，不代表百分比。Continue 恢复首次挑战。",
+  "extension": false,
   "group": "每日排行榜",
   "concept": true,
   "refs": [
@@ -277,6 +283,7 @@ scenes.push(...[
   "id": "rankreplay",
   "title": "日历 · 重玩中",
   "note": "当日皇冠保留，半环代表重玩进度。Continue 恢复当前尝试，不重复打卡。",
+  "extension": false,
   "group": "每日排行榜",
   "concept": true,
   "refs": [
@@ -342,6 +349,7 @@ scenes.push(...[
   "id": "rankrestart",
   "title": "确认重开",
   "note": "Continue Playing 保留当前进度。仅 Restart 创建新尝试，保留皇冠和最佳成绩。",
+  "extension": false,
   "group": "每日排行榜",
   "concept": true,
   "refs": [
@@ -375,6 +383,7 @@ scenes.push(...[
   "id": "rankday",
   "title": "每日换期提示",
   "note": "前台跨 UTC 零点后可以继续旧局，但不再打卡或参榜。选择日历后，离开前须再次确认。",
+  "extension": false,
   "group": "每日排行榜",
   "concept": true,
   "refs": [
@@ -408,6 +417,7 @@ scenes.push(...[
   "id": "rankmagic",
   "title": "Magic 资格确认",
   "note": "取消不改变资格。实际使用后本局仍可打卡，不再参榜，撤销不恢复资格。",
+  "extension": false,
   "group": "每日排行榜",
   "concept": true,
   "refs": [
@@ -434,6 +444,328 @@ scenes.push(...[
    [
     "896",
     "参榜提醒魔法棒"
+   ]
+  ]
+ },
+ {
+  "id": "rankcomplete",
+  "title": "日历 · 已通关",
+  "note": "已得皇冠且无重玩存档。Play Again 开始同日新尝试，皇冠不重复计数。",
+  "extension": true,
+  "group": "每日排行榜",
+  "concept": true,
+  "refs": [
+   [
+    "801",
+    "日历排行榜入口底板"
+   ],
+   [
+    "881",
+    "挑战月历面板"
+   ],
+   [
+    "882",
+    "月度皇冠计数框"
+   ],
+   [
+    "883",
+    "月历切换圆底"
+   ],
+   [
+    "884",
+    "月历打卡皇冠"
+   ],
+   [
+    "897",
+    "重玩日期金边圆底"
+   ],
+   [
+    "888",
+    "重玩已获皇冠角标"
+   ],
+   [
+    "886",
+    "日历主按钮底板"
+   ],
+   [
+    "112",
+    "最高分"
+   ],
+   [
+    "519",
+    "进入详情"
+   ],
+   [
+    "087",
+    "每日挑战奖杯"
+   ],
+   [
+    "143",
+    "返回箭头"
+   ],
+   [
+    "401",
+    "计时"
+   ]
+  ]
+ },
+ {
+  "id": "rankclaim",
+  "title": "胜利 · 认领成绩",
+  "note": "游客开局后在局中认证。当前结算主动认领一次，离开、换期或换账号即失效。",
+  "extension": true,
+  "group": "每日排行榜",
+  "concept": true,
+  "refs": [
+   [
+    "802",
+    "结算排名入口底板"
+   ],
+   [
+    "808",
+    "每日挑战加长结算底板"
+   ],
+   [
+    "087",
+    "每日挑战奖杯"
+   ],
+   [
+    "519",
+    "进入详情"
+   ],
+   [
+    "167",
+    "经验高光"
+   ],
+   [
+    "430",
+    "主按钮"
+   ],
+   [
+    "664",
+    "次级按钮"
+   ]
+  ]
+ },
+ {
+  "id": "rankused",
+  "title": "胜利 · 已用 Magic",
+  "note": "保留皇冠与正常结算。资格行只读，不提供提交或认领入口。",
+  "extension": true,
+  "group": "每日排行榜",
+  "concept": true,
+  "refs": [
+   [
+    "802",
+    "结算排名入口底板"
+   ],
+   [
+    "808",
+    "每日挑战加长结算底板"
+   ],
+   [
+    "167",
+    "经验高光"
+   ],
+   [
+    "430",
+    "主按钮"
+   ],
+   [
+    "664",
+    "次级按钮"
+   ]
+  ]
+ },
+ {
+  "id": "rankupdating",
+  "title": "胜利 · 提交中",
+  "note": "先存本机结果，再提交。状态行禁用。回调须匹配账号、期次与尝试。",
+  "extension": true,
+  "group": "每日排行榜",
+  "concept": true,
+  "refs": [
+   [
+    "802",
+    "结算排名入口底板"
+   ],
+   [
+    "808",
+    "每日挑战加长结算底板"
+   ],
+   [
+    "167",
+    "经验高光"
+   ],
+   [
+    "430",
+    "主按钮"
+   ],
+   [
+    "664",
+    "次级按钮"
+   ]
+  ]
+ },
+ {
+  "id": "rankretry",
+  "title": "胜利 · 提交失败",
+  "note": "Retry 先读本人同期最佳，仅合资格且更优时重试。旧排名不能作为实时结果。",
+  "extension": true,
+  "group": "每日排行榜",
+  "concept": true,
+  "refs": [
+   [
+    "802",
+    "结算排名入口底板"
+   ],
+   [
+    "808",
+    "每日挑战加长结算底板"
+   ],
+   [
+    "087",
+    "每日挑战奖杯"
+   ],
+   [
+    "519",
+    "进入详情"
+   ],
+   [
+    "167",
+    "经验高光"
+   ],
+   [
+    "430",
+    "主按钮"
+   ],
+   [
+    "664",
+    "次级按钮"
+   ]
+  ]
+ },
+ {
+  "id": "rankexpired",
+  "title": "胜利 · 已换期",
+  "note": "仅展示已结束的前台旧局。不能补发皇冠、认领、提交或重开。",
+  "extension": true,
+  "group": "每日排行榜",
+  "concept": true,
+  "refs": [
+   [
+    "802",
+    "结算排名入口底板"
+   ],
+   [
+    "808",
+    "每日挑战加长结算底板"
+   ],
+   [
+    "167",
+    "经验高光"
+   ],
+   [
+    "430",
+    "主按钮"
+   ]
+  ]
+ },
+ {
+  "id": "rankempty",
+  "title": "榜单 · 本人未上榜",
+  "note": "全球列表已有成绩，本人无有效成绩。首次开局用 Play Today。",
+  "extension": true,
+  "group": "每日排行榜",
+  "concept": true,
+  "refs": [
+   [
+    "803",
+    "冠军金章底图"
+   ],
+   [
+    "804",
+    "亚军银章底图"
+   ],
+   [
+    "805",
+    "季军铜章底图"
+   ],
+   [
+    "806",
+    "本人排名高亮底板"
+   ],
+   [
+    "807",
+    "每日榜列表面板"
+   ],
+   [
+    "087",
+    "每日挑战奖杯"
+   ],
+   [
+    "143",
+    "返回箭头"
+   ],
+   [
+    "886",
+    "日历主按钮底板"
+   ]
+  ]
+ },
+ {
+  "id": "rankloading",
+  "title": "榜单 · 加载中",
+  "note": "列表加载不影响本机开局，返回时取消本页显示更新。",
+  "extension": true,
+  "group": "每日排行榜",
+  "concept": true,
+  "refs": [
+   [
+    "807",
+    "每日榜列表面板"
+   ],
+   [
+    "087",
+    "每日挑战奖杯"
+   ],
+   [
+    "143",
+    "返回箭头"
+   ],
+   [
+    "886",
+    "日历主按钮底板"
+   ]
+  ]
+ },
+ {
+  "id": "rankfailed",
+  "title": "榜单 · 加载失败",
+  "note": "Retry 仅重新读取当前榜，不重新提交成绩。无网络仍可按本地期次规则游戏。",
+  "extension": true,
+  "group": "每日排行榜",
+  "concept": true,
+  "refs": [
+   [
+    "807",
+    "每日榜列表面板"
+   ],
+   [
+    "087",
+    "每日挑战奖杯"
+   ],
+   [
+    "143",
+    "返回箭头"
+   ],
+   [
+    "886",
+    "日历主按钮底板"
+   ],
+   [
+    "898",
+    "榜单加载失败重试底板"
    ]
   ]
  }

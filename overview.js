@@ -9,7 +9,7 @@ const cases=[
 ['前台换日','旧局可在原桌打完，不打卡、不参榜。下列入口均指向离开旧局后的新期，切走前须确认。','Play Today','Play Today','恢复经典局或新开','开始新一期','结束旧活动','新榜不收旧成绩'],
 ['后台换日','昨日局失效，经典局仍有进度。再次解锁须复核日期。','Play Today','Play Today','恢复经典局','开始新一期','旧链接回日历','新一期榜单'],
 ['放弃重玩','已确认放弃重玩，保留皇冠、最佳成绩和经典局。','Completed','皇冠 · Play Again','恢复经典局','打开日历','结束旧活动','不改变最佳']
-,["首次安装","普通启动先看引导。以下为外部入口单独冷启动时的去向。","Play Today（已添加时）","Play Today","新开经典局","开始今日挑战","未创建","未参榜","普通启动展示，直达优先"],["未登录通关","游客合资格通关，仍停留在本次结算。","Completed","皇冠 · Play Again","新开经典局","打开日历","结束","当场登录认领一次"],["离线通关","本人账号和期次已核验，网络中断。","Completed","皇冠 · Play Again","新开经典局","打开日历","结束","本人同期联网复核重试"],["经典局最近","挑战未完成，最后一次操作在经典局。","Continue","Continue","恢复经典局","恢复挑战","切局已结束","未提交"],["自动收尾跨日","昨日满足收尾条件，动画结束时已换期。皇冠归昨日，新期尚未开始。","Play Today","Play Today","新开经典局","开始新一期","旧活动结束","不投递新榜"],["手动移除活动","已移除活动，今日挑战仍在进行。","Continue","Continue","恢复挑战","恢复挑战","本次不自动重建","资格保留"],["存档异常","首次挑战最后快照为进行中，读取失败。不得当成空档。","保留上次快照","重试读取","重试，不覆盖","重试，不发牌","不可恢复则回日历","保留已有成绩"],["Duo 开合","前台拖牌尚未落下时改变布局，仍可操作。","Continue","Continue","聚焦原局","聚焦原局","复用原活动","资格不变","保留当前步骤或完成标记","拖牌归位，计时继续"]]
+,["首次安装","普通启动先看引导。以下为外部入口单独冷启动时的去向。","Play Today（已添加时）","Play Today","新开经典局","开始今日挑战","未创建","未参榜","普通启动展示，直达优先"],["未登录通关","游客合资格通关，仍停留在本次结算。","Completed","皇冠 · Play Again","新开经典局","打开日历","结束","当场登录认领一次"],["离线通关","本人账号和期次已核验，网络中断。","Completed","皇冠 · Play Again","新开经典局","打开日历","结束","本人同期联网复核重试"],["经典局最近","挑战未完成，最后一次操作在经典局。","Continue","Continue","恢复经典局","恢复挑战","切局已结束","未提交"],["自动收尾跨日","昨日引擎确认自动接管，动画结束时已换期。皇冠归昨日，新期尚未开始。","Play Today","Play Today","新开经典局","开始新一期","旧活动结束","不投递新榜"],["手动移除活动","已移除活动，今日挑战仍在进行。","Continue","Continue","恢复挑战","恢复挑战","本次不自动重建","资格保留"],["存档异常","首次挑战最后快照为进行中，读取失败。不得当成空档。","保留上次快照","重试读取","重试，不覆盖","重试，不发牌","不可恢复则回日历","保留已有成绩"],["Duo 开合","前台拖牌尚未落下时改变布局，仍可操作。","Continue","Continue","聚焦原局","聚焦原局","复用原活动","资格不变","保留当前步骤或完成标记","拖牌归位，计时继续"]]
 const labels=['打卡小组件','挑战日历','双牌 · Resume Game','奖杯 · Daily Challenge','实时活动','每日排行榜','新手引导','Duo 窗口']
 function show(n){
  Array.from($('states').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
@@ -89,7 +89,7 @@ const tests=[
  ],
  [
   "经典设置隔离",
-  "经典开启三张发牌、Vegas、隐藏计时。进入挑战按固定规则计时计步，返回经典偏好不变。比对两台设备同日 52 张牌序。"
+  "经典开启三张发牌、Vegas、隐藏计时。进入挑战按固定规则计时计步，返回经典偏好不变。"
  ],
  [
   "减少动态效果",
@@ -171,6 +171,69 @@ const visuals=[
 ]
 const target=new Map(visuals.map(([id,name])=>[name,id]))
 tests.push(...visuals.map(([id,name,expect])=>[name,expect]))
+const supplemental=[
+ [
+  "跨时区挑战一致性",
+  "分别在月末、年末和闰日切换设备时区并冷启动。日历、牌局、榜单和小组件按同一 UTC 日期展示，切换时区不重置进度、不重复打卡。",
+  "overview.html#day"
+ ],
+ [
+  "收尾临界点",
+  "在 UTC 23:59:59 触发自动接管，动画跨日，中途强退。 按原期停表，逐张计步一次，原期皇冠只发一次，不上新榜。",
+  "overview.html#result"
+ ],
+ [
+  "跨期请求",
+  "在最后一秒提交，延迟回包并切换账号。 读取新旧两期结果，确认新榜无旧分，新账号不显示旧成绩。",
+  "ios.html#kit"
+ ],
+ [
+  "冷启动认证",
+  "模拟已有登录、未认证、状态未定、系统受限，分别从正常入口和组件进入。 不重复请求或强制阻断。第三步与榜单入口正确区分，取消回原页面。",
+  "welcome.html#flow"
+ ],
+ [
+  "入口冲突",
+  "两局均发牌未操作，双牌和奖杯连续触发，再从过期活动进入。 按确认后的优先级串行分流，过期活动回日历，不覆盖任一有效局。",
+  "quick.html#flow"
+ ],
+ [
+  "通关后日历",
+  "已通关无重玩，从大小组件主区、奖杯、日历区进入。 均见皇冠与 Play Again，无半环。开始重玩后日历变 Continue，组件保持 Completed。",
+  "widgets.html#flow"
+ ],
+ [
+  "组件尺寸和热区",
+  "三种尺寸各测试三种状态，切 UTC 月份，延迟一次系统刷新。 小号整块点击，中大号日历区独立，旧快照不误开昨日局，断签与连续天数准确。",
+  "widgets.html#test"
+ ],
+ [
+  "系统快捷入口",
+  "控制中心、锁屏、桌面长按分别测试双牌和奖杯，涵盖冷启动与解锁取消。 六个组合均符合路由，取消不创建新局，重复回调只执行一次。",
+  "quick.html#test"
+ ],
+ [
+  "实时活动多形态",
+  "切换紧凑、最小、展开、无岛锁屏、通关及超时，验证一小时以上用时。 暂停数字不走动，手动移除与自然超时处理不同。失效快照不误开旧局。",
+  "live.html#test"
+ ],
+ [
+  "排行异常与认领",
+  "同分、加载失败、重复提交、局中登录、Magic 后登录与离开结算后返回。 按同局步数与向下取整的有效秒数排序。只允许当前合资格局主动认领一次。",
+  "ios.html#test"
+ ],
+ [
+  "适配与回退",
+  "Duo 七种窗口切换期间打开认证或重开确认，开启大字、旁白、减少动态效果。 未落牌不记步，确认操作只触发一次。无岛、无活动能力时引导只展示可用功能。",
+  "duo.html#qa"
+ ],
+ [
+  "资源交接",
+  "从统一设置、小组件指南、引导及图标对比稿逐个反查复用素材。 实际拼装项有尺寸和定位，示意项标明来源，导出清单能追溯对应页面。",
+  "assembly.html#livesettings"
+ ]
+]
+tests.push(...supplemental.map(([name,expected])=>[name,expected]))
 const options=['未验收','通过','不通过','阻塞'],key='solitaire.ios.v1.qa.1'
 let records={}
 try{records=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{$('storageWarning').hidden=false}
@@ -180,6 +243,9 @@ const rows=tests.map(([name,expect],i)=>{
  const row=document.createElement('div'),select=document.createElement('select'),note=document.createElement('input')
  const id='QA-'+String(i+1).padStart(2,'0')
  row.innerHTML='<div><strong>'+id+'　'+name+'</strong><p>'+expect+'</p></div>'
+ row.id=id
+ const doc=supplemental.find(v=>v[0]===name)?.[2]
+ if(doc){const a=document.createElement('a');a.className='inline';a.href=doc;a.textContent='核对开发规则 ↗';a.target='_blank';a.rel='noopener';row.firstElementChild.append(a)}
  const scene=target.get(name)
  if(scene){
   const a=document.createElement('a');a.className='inline';a.href='assembly.html#'+scene;a.textContent='对照确认稿 ↗';a.target='_blank';a.rel='noopener'
@@ -191,22 +257,27 @@ const rows=tests.map(([name,expect],i)=>{
  const saved=records[name]
  if(options.includes(saved?.status))select.value=saved.status
  note.value=saved?.note||''
- row.append(select,note);$('checks').append(row)
- select.onchange=note.oninput=()=>{
-  records[name]={status:select.value,note:note.value}
+ const group=document.createElement('div'),build=document.createElement('input'),device=document.createElement('input')
+ for(const [el,label,key] of [[build,'构建号','build'],[device,'系统及机型','device']]){
+  el.placeholder=label;el.setAttribute('aria-label',name+label);el.value=saved?.[key]||''
+ }
+ note.placeholder='证据链接或备注';group.className='qaFields';group.append(build,device,note)
+ row.append(select,group);$('checks').append(row)
+ select.onchange=build.oninput=device.oninput=note.oninput=()=>{
+  records[name]={status:select.value,note:note.value,build:build.value,device:device.value}
   try{localStorage.setItem(key,JSON.stringify(records))}catch{$('storageWarning').hidden=false}
   refresh()
  }
- return {row,select,note,id,name,expect}
+ return {row,select,note,id,name,expect,build,device,doc}
 })
 function refresh(){
  for(const {row,select} of rows)row.hidden=filter.selectedIndex>0&&filter.value!==select.value
  $('counts').textContent='共 '+rows.length+' 项　'+options.map(v=>v+' '+rows.filter(r=>r.select.value===v).length).join(' · ')
 }
-filter.onchange=refresh;refresh()
+filter.onchange=refresh;refresh();if(/^#QA-\d+$/.test(location.hash))$(location.hash.slice(1))?.scrollIntoView()
 $('exportQA').onclick=()=>{
  const quote=v=>'"'+(/^[\s]*[=+@-]/.test(v)?"'":'')+v.replaceAll('"','""')+'"'
- const csv=[['编号','场景','操作与通过条件','状态','备注','拼装画面'],...rows.map(r=>[r.id,r.name,r.expect,r.select.value,r.note.value,target.has(r.name)?'拼装效果 #'+target.get(r.name):''])].map(r=>r.map(quote).join(',')).join('\r\n')
+ const csv=[['编号','场景','操作与通过条件','状态','构建号','系统及机型','证据或备注','拼装画面或规则'],...rows.map(r=>[r.id,r.name,r.expect,r.select.value,r.build.value,r.device.value,r.note.value,target.has(r.name)?'拼装效果 #'+target.get(r.name):r.doc||''])].map(r=>r.map(quote).join(',')).join('\r\n')
  const link=document.createElement('a')
  link.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}))
  link.download='Solitaire-iOS-V1.0-联合验收.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)

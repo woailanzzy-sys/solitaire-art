@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>排行榜 · iOS版 V1.0 · Solitaire 美术工作台</title>
-<link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="ios.css?v=27"></head>
+<link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="ios.css?v=29"></head>
 <body><header><div class="wrap bar"><a class="brand" href="index.html"><b>♠</b>Solitaire <span>美术工作台</span></a>
 <nav><a href="index.html">资源库</a><a href="assembly.html">拼装效果</a><a class="active" href="overview.html" aria-current="page">iOS版</a><a href="design/index.html?v=D5-1.1">设计规范</a><a href="history.html">版本记录</a></nav></div></header>
 <main class="wrap ios">
@@ -11,9 +11,9 @@
 <div class="crumb">iOS版　 /　 V1.0　 /　 排行榜</div>
 <div class="heading"><h1>每日排行榜 <span>Daily Leaderboard</span></h1><a class="cta" href="#flow">演示交互 ↓</a></div>
 <p class="lead">每天一副牌，一个全球榜。步数越少越靠前，同步数时用时短者优先。每位玩家只保留当天表现最好的一局。</p><a class="rulelink" href="overview.html#matrix">查看六项功能联动演示 ↗</a>
-<section id="visual"><h2>01　视觉稿 <small>D5 v1.1　·　10 张确认稿　·　900 × 1600</small></h2>
+<section id="visual"><h2>01　视觉稿 <small>D5 v1.1　·　19 张确认稿（含 9 张交接补充稿）　·　900 × 1600</small></h2>
 <div id="gallery"></div><p>日历的半环仅标记可恢复的存档。重玩时右上角保留皇冠。重开仅在选择 Restart 后替换原局。换期后选择 Go to Calendar，二次确认离开才清除旧局。Magic 只有在使用成功后才取消本局参榜资格。</p>
-<div class="links"><span>点击视觉稿放大，选择「演示」查看按钮去向。</span><a href="index.html#dailyui">31 件新增素材与坐标 ↗</a><a href="design/index.html?v=D5-1.1">设计规范 ↗</a></div>
+<div class="links"><span>点击视觉稿放大，选择「演示」查看按钮去向。标有「补充」的画面已确认。</span><a href="index.html#dailyui">32 件新增素材与坐标 ↗</a><a href="design/index.html?v=D5-1.1">设计规范 ↗</a></div>
 </section>
 <section id="flow"><h2>02　交互流程 <small>本地模拟 · 不调用真实账户</small></h2>
 <div class="demo"><div id="screen"></div><div class="instructions">
@@ -23,11 +23,11 @@
 <p id="trail"></p><div id="refs"></div></div></div>
 <h3>页面跳转与返回</h3>
 <table><thead><tr><th>入口</th><th>操作与结果</th></tr></thead><tbody>
-<tr><td>日历</td><td>Leaderboard 始终打开本期榜单。显示 UTC 挑战日期和 Next Challenge in 倒计时。未开始显示 Play Today，进行中显示 Continue。已完成显示皇冠及 Play Again，重玩中保留皇冠并显示 Continue。历史月份仅供查看，过去和未来日期均不可开局。返回时保留浏览月份。</td></tr>
+<tr><td>日历</td><td>点击 Leaderboard，已认证直接打开本期榜单，未认证先进入全屏引导 V2，取消返回原日历。显示 UTC 挑战日期和 Next Challenge in 倒计时。未开始显示 Play Today，进行中显示 Continue。已完成显示皇冠及 Play Again，重玩中保留皇冠并显示 Continue。历史月份仅供查看，过去和未来日期均不可开局。返回时保留浏览月份。</td></tr>
 <tr><td>已登录胜利</td><td>符合资格才提交。Today’s Rank 显示本期个人最佳对应的当前名次，点击进入榜单。Score、Time、Moves 仍是刚结束这局的数值。New Game 延续原菜单，Play Again 仅在同一期内重开原牌局。若已换期，回到今日日历。</td></tr>
 <tr><td>未登录胜利</td><td>符合资格时显示 Sign In to See My Rank。点击进入全屏引导，不自动弹出。游戏内皇冠、经验和正常结算不受登录影响。</td></tr>
 <tr><td>全屏引导 V2</td><td>Sign In 使用可用的系统认证界面。成功后从胜利页进入的有效游客局仅认领一次，再刷新榜单。从日历登录不认领。系统取消回引导，Maybe Later 和左上角返回均回原入口。没有可展示的认证界面时提示前往系统设置检查 Game Center，不循环弹窗。</td></tr>
-<tr><td>每日排行榜</td><td>全球列表按排名翻页，前三名分别展示金、银、铜章。本人行固定在底部，无成绩时显示未上榜。返回原入口，Play Again 开始本期新尝试，不覆盖经典牌局。若存在进行中挑战，先确认是否重开。</td></tr>
+<tr><td>每日排行榜</td><td>全球列表按排名翻页，前三名分别展示金、银、铜章。本人行固定在底部，无成绩时显示未上榜。返回原入口，首次无存档时用 Play Today，其余用 Play Again 开始本期新尝试，不覆盖经典牌局。若存在进行中挑战，先确认是否重开。</td></tr>
 </tbody></table>
 <p><b>示例</b>　玩家已有 110 步、04:20 的成绩，本局为 116 步、03:07。结算页的 Moves 和 Time 显示 116 与 03:07，Today’s Rank 仍取 110 步那局的实时名次。榜单本人行显示 110 与 04:20。</p><h3>补充状态 · 已确认规则，待实机验证</h3>
 <table><tbody>
@@ -40,7 +40,7 @@
 <p>仅限本期固定牌局、翻一张、成功通关、未使用 Magic。可无限重试，Hint 可用，Undo 不回退累计步数。经典局、过期局和未完成局不提交。每日皇冠按挑战日期去重。</p>
 <h3>计步细则 · 上线前与现有 Moves 逐项核对</h3>
 <table><tbody><tr><td>每次 +1</td><td>翻一次牌堆、回收废牌、合法单牌移动、整组移牌、手动收一张牌、成功撤销一次。撤销后再次移动继续计步。</td></tr>
-<tr><td>每张 +1</td><td>自动收牌逐张累加，与手动一致。自动收尾开始时锁定用时，完成后再结算总步数。</td></tr>
+<tr><td>每张 +1</td><td>自动收牌逐张累加，与手动一致。引擎确认自动接管时锁定用时，完成后再结算总步数。</td></tr>
 <tr><td>不计步</td><td>开局发牌、暗牌自动翻开、Hint、无效拖动、取消操作和动画回调。一次有效操作只计一次。</td></tr>
 <tr><td>用时</td><td>从首个有效操作开始，累计前台有效游戏时间，切后台或暂停时遮挡牌面并暂停。开始计时后，Hint、Undo、无效拖动与观察不停表。设置、榜单、广告、系统认证和暂停弹窗均需遮牌停表。手动通关在最后一次收牌时停止。向下取整到秒，计时显示开关不影响内部计时。</td></tr></tbody></table>
 <h3>成绩试算 <small>修改本局数据可检查是否刷新最佳</small></h3>
@@ -49,9 +49,9 @@
 <section id="kit"><h2>04　技术接入 <small>GameKit · 建议实现</small></h2>
 <h3>一期对应一副牌</h3>
 <p>App Store Connect 建立一个周期榜，建议 ID 为 <code>solitaire.daily.v1</code>。使用整数格式、Best Score、Low to High，周期和持续时间均为 24 小时。每日 UTC 00:00 换期。日历、榜单均显示 UTC 日期及下次刷新倒计时。</p>
-<p>从 UTC 日起点生成 periodID，联网后与榜单起点核对，按统一挑战日期取现有 dailySeed，固定发牌算法版本和翻一张规则。客户端不得各自按设备午夜换种子。日历、牌局、榜单显示同一挑战日期。上线前跨设备核对 52 张牌顺序和可解性。</p>
+<p>使用 UTC 零点 Unix 秒数作为 periodID，联网后与榜单起点核对。日历、牌局和榜单显示同一挑战日期，切换本地时区不改变当前挑战。</p>
 <h3>提交与读取</h3><p>建议由游戏层负责牌局、计步、结算与页面状态，由 iOS 原生层封装 GameKit。若沿用 Flutter，使用平台通道传递玩家状态、期次、成绩和分页结果。认证回调和榜单请求都携带本地请求标识，忽略旧账号或旧期次的过期响应。</p>
-<ol><li>启动时读取认证状态，不主动弹登录。用户明确选择登录后通过 <code>GKLocalPlayer.local.authenticateHandler</code> 处理多次回调。仅在有效登录流程中按系统要求呈现认证界面，系统行为待真机验证，以 <code>isAuthenticated</code> 和可用性判断是否可参榜。自绘引导只用于主动访问，不收集账号密码。</li>
+<ol><li>启动时初始化 Game Center，立即设置 <code>GKLocalPlayer.local.authenticateHandler</code> 处理多次回调，区分待定、已认证、未认证和受限。初始化不主动弹登录，仅在用户主动选择登录时按系统要求呈现可用的认证界面，系统行为待真机验证，以 <code>isAuthenticated</code> 和可用性判断是否可参榜。自绘引导只用于主动访问，不收集账号密码。</li>
 <li>按 ID 加载当前 <code>GKLeaderboard</code>，校验开局期次、玩家和规则版本。提交前检查期次仍有效，临界时重新拉取，不向新一期补交上一期的成绩。</li>
 <li>只用同一局的步数和总秒数生成一个整数。使用 <code>submitScore</code> 提交更优记录，成功后读取 <code>loadEntries</code> 的全球榜、当前期次、本人条目和总人数。建议按 25 条分页，名次取 entry.rank，不按本页下标推算。</li></ol>
 <pre>score = moves × 100000 + elapsedSeconds
@@ -61,27 +61,31 @@ elapsedSeconds = score % 100000
 <p>使用 64 位整数，校验 moves ≥ 1、0 ≤ 秒数 &lt; 100000 并检查乘加溢出。超限局保留本地结果，不截断。自绘榜单将整数拆为 Moves 和 Time。苹果原生榜单可能直接展示编码值，提审前需验证系统展示。</p>
 <h3>本地记录与补交</h3>
 <table><tbody>
-<tr><td>开局快照</td><td><code>attemptID, periodID, challengeDate, seed, rulesVersion, playerID</code>。记录来源、翻牌模式、步数、有效时长、Magic 使用状态及完成状态。</td></tr>
+<tr><td>开局快照</td><td><code>attemptID, periodID, challengeDate, playerID</code>。记录来源、翻牌模式、步数、有效时长、Magic 使用状态及完成状态。</td></tr>
 <tr><td>结算记录</td><td>按玩家、期次存储最佳完整成绩，含 <code>moves, elapsedSeconds, score, syncState</code>。重复结算按 attemptID 去重，保存本局和个人最佳两份数据。</td></tr>
 <tr><td>成绩归属</td><td>离线仅暂存已确认期次和账号的最佳成绩，联网后校验同账号、同一期再重试。游客开局仅可在本次结算主动登录或确认认领一次，账号切换或过期不可认领。从日历登录不追溯未绑定成绩。离开本次结算即关闭认领。Game Center 仅提供榜分，不同步本机进度。</td></tr>
 </tbody></table>
 <h3>成绩提交顺序</h3><p>先保存本地结算，再检查资格。对符合条件的本期本人最佳，按 pending → submitting → synced 更新状态。超时先回读本人条目，服务端已有相同或更优成绩就结束重试，否则重新校验资格后再发。过期标记 expired，本地打卡不回滚。</p>
-<div class="links"><span>Apple 官方文档</span><a href="https://developer.apple.com/documentation/gamekit/initializing-and-configuring-game-center">玩家初始化 ↗</a><a href="https://developer.apple.com/documentation/gamekit/creating-recurring-leaderboards">周期排行榜 ↗</a><a href="https://developer.apple.com/help/app-store-connect/reference/game-center/leaderboards/">后台配置 ↗</a><a href="https://developer.apple.com/documentation/gamekit/gkleaderboard">GameKit 接口 ↗</a></div><h3>按开局身份核验成绩</h3><p>首次引导第三页自带登录说明，直接请求系统认证。游客胜利页才经 Sign In to See My Rank 进入全屏引导。日历和榜单分别显示 Next Challenge in 与 Leaderboard Resets in。登录和游客结算均使用 Play Again。</p><p>同日使用统一规则版本和固定可解牌序。关闭三张发牌、三张废牌展示及 Vegas 累计。允许撤销，快速出牌不减步。异常恢复按尝试去重，自动收尾取满足条件时刻，封榜后不补交。</p><table><thead><tr><th>开局 → 结算</th><th>成绩归属与重试</th></tr></thead><tbody><tr><td>A → A</td><td>只提交同期合资格的本人最佳。离线时仅缓存已核验账号与期次的记录。超时先回读，仍更优才重试。</td></tr>
+<div class="links"><span>Apple 官方文档</span><a href="https://developer.apple.com/documentation/gamekit/initializing-and-configuring-game-center">玩家初始化 ↗</a><a href="https://developer.apple.com/documentation/gamekit/creating-recurring-leaderboards">周期排行榜 ↗</a><a href="https://developer.apple.com/help/app-store-connect/reference/game-center/leaderboards/">后台配置 ↗</a><a href="https://developer.apple.com/documentation/gamekit/gkleaderboard">GameKit 接口 ↗</a></div><h3>按开局身份核验成绩</h3><p>首次引导第三页自带登录说明，直接请求系统认证。游客胜利页才经 Sign In to See My Rank 进入全屏引导。日历和榜单分别显示 Next Challenge in 与 Leaderboard Resets in。登录和游客结算均使用 Play Again。</p><p>关闭三张发牌、三张废牌展示及 Vegas 累计。允许撤销，快速出牌不减步。异常恢复按尝试去重，自动收尾取引擎确认自动接管时刻，封榜后不补交。</p><table><thead><tr><th>开局 → 结算</th><th>成绩归属与重试</th></tr></thead><tbody><tr><td>A → A</td><td>只提交同期合资格的本人最佳。离线时仅缓存已核验账号与期次的记录。超时先回读，仍更优才重试。</td></tr>
 <tr><td>A → 退出</td><td>保留 A 的待提交记录，仅 A 本期重新认证可重试。不能作为游客局认领。</td></tr>
 <tr><td>A → B</td><td>清除 A 的榜单显示，忽略旧请求回调，绝不转给 B。B 需另开新尝试。</td></tr>
 <tr><td>游客 → 游客</td><td>仅在当前有效胜利页主动选择 Sign In to See My Rank，经全屏引导认证成功可认领一次。取消可返回重试，离开结算即失效。</td></tr>
 <tr><td>游客 → 局中登录</td><td>仍按游客局处理，不自动绑定。仅本次胜利页明确选择 Claim This Score 可认领。切换账号后失效。</td></tr>
-<tr><td>不可认领</td><td>使用 Magic、已过期、已认领或已离开的结算均不可补交。日历和新手引导登录不追溯。</td></tr></tbody></table><div class="links"><a href="overview.html#account">核对通用规则 ↗</a><a href="overview.html#qa">联合验收清单 ↗</a></div></section>
+<tr><td>不可认领</td><td>使用 Magic、已过期、已认领或已离开的结算均不可补交。日历和新手引导登录不追溯。</td></tr></tbody></table><div class="links"><a href="overview.html#account">核对通用规则 ↗</a><a href="overview.html#qa">联合验收清单 ↗</a></div><h3>资格与按钮优先级</h3><table><thead><tr><th>判断顺序</th><th>显示与动作</th></tr></thead><tbody><tr><td>1　过期 / Magic</td><td>前台旧局仅 Back to Calendar。同期已使用 Magic 显示 Not Ranked · Magic Used，资格行只读。此前最佳仍保留。</td></tr>
+<tr><td>2　游客局</td><td>游客结算用 Sign In to See My Rank。局中已认证且未换人时改为 Claim This Score，置于同一排名行。只绑定当前局一次，离开结算即关闭。拒绝跨账号转交。</td></tr>
+<tr><td>3　已绑定局</td><td>提交中显示 Updating…，禁用重复提交。失败 Retry 先读本人同期最佳，成功显示 Today’s Rank。未上榜显示 Not Ranked。</td></tr>
+<tr><td>4　全球榜</td><td>加载用 Loading…，失败用 Retry 仅读取。本人未上榜仍可查看全球列表。未发牌用 Play Today。当前有存档则用 Play Again 并先确认重开。已通关无存档直接 Play Again。</td></tr>
+<tr><td>5　回到日历</td><td>按皇冠与存档重新计算按钮。只有皇冠时 Play Again，有存档时 Continue，两者都无时 Play Today。</td></tr></tbody></table><p>跨 UTC 零点前校验实际榜单起点。无法确认期次时只保留本机记录，恢复网络后先读后交。跨界回调隔离，核对新旧榜单实际结果。旧期不得重发。</p><div class="links"><a href="overview.html#account">归属与跨期提交 ↗</a></div><div class="links"><a href="overview.html#config">系统配置与接口表 ↗</a><a href="overview.html#QA-42">对应专项验收 ↗</a></div></section>
 <section id="test"><h2>05　验收清单 <small>测试用例 · 尚未在 iOS 实机执行</small></h2>
 <table><thead><tr><th>测试场景</th><th>预期结果</th></tr></thead><tbody>
-<tr><td>两台设备跨时区</td><td>同一期的日期、牌序、规则完全一致。前台旧局可打完，不打卡、不参榜。后台失效。若自动通关条件在换日前已满足，皇冠归原日，旧榜已关则不补交。</td></tr>
+<tr><td>两台设备跨时区</td><td>同一期的日期、牌序、规则完全一致。前台旧局可打完，不打卡、不参榜。后台失效。若引擎在换日前已确认自动接管，皇冠归原日，旧榜已关则不补交。</td></tr>
 <tr><td>同日重玩</td><td>依次完成 116 步 187 秒、118 步 90 秒、116 步 180 秒，榜单最终为 116 步 03:00，皇冠只增加一次。</td></tr>
 <tr><td>计步与辅助</td><td>整组移动、成功撤销、再次移动共 3 步。Hint 不加步；取消 Magic 不失去资格，实际使用后无提交。</td></tr>
 <tr><td>登录与返回</td><td>分别从日历和胜利页测试已登录、未登录、取消、成功、系统不可用。返回正确入口，不丢牌局，不重复发奖。</td></tr>
 <tr><td>列表与网络</td><td>核对无成绩、首屏前三、并列、第 128 名固定行、长昵称、翻页、断网重试、账号切换及重复回调。</td></tr>
-<tr><td>界面适配</td><td>对照十张稿检查窄屏、刘海与安全区，按钮触控区至少 44 × 44 pt，动态文字不遮挡成绩和返回键。</td></tr>
+<tr><td>界面适配</td><td>对照 19 个状态检查窄屏、刘海与安全区，按钮触控区至少 44 × 44 pt，动态文字不遮挡成绩和返回键。</td></tr>
 </tbody></table>
-<p>按联合验收 QA-22 至 QA-30 检查日期、资格和入口状态。线上榜单与系统认证待真机验证。</p></section>
+<p>按联合验收 QA-22 至 QA-30、QA-33 至 QA-36 和 QA-42 检查日期、资格和入口状态。线上榜单与系统认证待真机验证。</p></section>
 </article></main>
 <dialog id="zoomArt"><button aria-label="关闭">×</button><img alt=""></dialog>
-<script>const scenes=[]</script><script src="daily-scenes.js?v=28"></script><script src="ios.js?v=28"></script></body></html>
+<script>const scenes=[]</script><script src="daily-scenes.js?v=29"></script><script src="ios.js?v=28"></script></body></html>

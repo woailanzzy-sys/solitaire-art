@@ -1,5 +1,5 @@
 (()=>{
-const $=id=>document.getElementById(id),src=s=>'assembly/'+s.id+'-after.png?v=28'
+const $=id=>document.getElementById(id),src=s=>'assembly/'+s.id+'-after.png?v=29'
 const names=['紧凑','最小','展开','锁屏暂停','通关','设置','详情']
 const btn=(el,t,fn)=>{const b=document.createElement('button');b.textContent=t;b.onclick=fn;el.append(b);return b}
 const zoom=$('zoomArt')

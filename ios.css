@@ -71,3 +71,11 @@ header nav{overflow:auto;white-space:nowrap;min-width:0}nav>*,.brand{flex-shrink
 @media(max-width:740px){#checks>div{grid-template-columns:98px minmax(0,1fr);gap:10px}#checks>div>div{grid-column:1/-1}.systems b{font-size:16px}}
 
 #duo #desk{overflow-x:clip}
+.handoff{margin:0 0 24px;overflow-wrap:anywhere}
+#checks .qaFields{display:grid;grid-template-columns:1fr 1.25fr;gap:5px}
+#checks .qaFields input{width:100%;font-size:13px;padding:7px}
+#checks .qaFields input:last-child{grid-column:1/-1}
+#checks>div{scroll-margin:18px}
+@media(max-width:740px){#checks>div>.qaFields{grid-column:2}.qaFields{min-width:0}}
+@media(min-width:901px){#leaderboard #gallery{grid-template-columns:repeat(5,minmax(0,1fr))}}
+

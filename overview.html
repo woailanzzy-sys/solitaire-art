@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>功能总览与通用规则 · iOS版 V1.0 · Solitaire</title>
-<link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="ios.css?v=27"></head>
+<link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="ios.css?v=29"></head>
 <body><header><div class="wrap bar"><a class="brand" href="index.html"><b>♠</b>Solitaire <span>美术工作台</span></a>
 <nav><a href="index.html">资源库</a><a href="assembly.html">拼装效果</a><a class="active" href="overview.html" aria-current="page">iOS版</a><a href="design/index.html?v=D5-1.1">设计规范</a><a href="history.html">版本记录</a></nav></div></header>
 <main class="wrap ios">
 <aside class="tree"><h2>iOS版</h2><details open><summary>V1.0</summary><a class="leaf" href="#overview" aria-current="page">功能总览与通用规则</a><a class="leaf" href="welcome.html">三步新手引导</a><a class="leaf" href="widgets.html">每日挑战打卡小组件</a><a class="leaf" href="quick.html">快捷入口</a><a class="leaf" href="live.html">实时活动</a><a class="leaf" href="ios.html">排行榜</a><a class="leaf" href="duo.html">iPhone Duo 适配</a></details>
 <div class="toc"><small>本页目录</small><a href="#scope">01　版本范围与功能总览</a><a href="#first">02　首次启动与新手引导</a><a href="#matrix">03　跨功能联动演示</a><a href="#day">04　全球换日与挑战规则</a><a href="#save">05　存档管理与入口跳转</a><a href="#result">06　计时计步与通关结算</a><a href="#account">07　Game Center 与数据归属</a><a href="#system">08　系统适配与异常处理</a><a href="#settings">09　设置结构与英文文案</a><a href="#qa">10　联合验收清单</a></div></aside><article id="overview">
 <div class="crumb">iOS版　 /　 V1.0　 /　 产品与开发共用</div>
-<div class="heading"><h1>功能总览与通用规则</h1><a class="cta" href="#qa">联合验收 ↓</a></div>
+<div class="heading"><h1>功能总览与通用规则</h1><a class="cta" href="#qa">联合验收 ↓</a></div><div class="links"><a href="#config">系统配置 ↓</a><a href="ios.html#visual">交接补充稿 ↗</a><a href="overview.html#qa">44 项验收 ↓</a></div>
 <p class="lead">同一期共用一副牌。先保存牌局，再判断入口。今日皇冠、未完成牌局和榜单最佳成绩分别记录。</p>
 <section id="scope"><h2>01　版本范围与功能总览</h2>
 <div class="systems"><a href="welcome.html"><small>01　查看文档 ↗</small><b>三步新手引导</b>初识玻璃牌桌与系统功能</a>
@@ -17,12 +17,12 @@
 <a href="live.html"><small>04　查看文档 ↗</small><b>实时活动</b>离桌暂停，点击返回指定局</a>
 <a href="ios.html"><small>05　查看文档 ↗</small><b>排行榜</b>先比步数，再比同局用时</a>
 <a href="duo.html"><small>06　查看文档 ↗</small><b>iPhone Duo 适配</b>窗口改变，牌局保持</a></div>
-<p class="pending">首次引导 → 小组件或快捷入口 → 今日固定牌局 ⇄ 实时活动续局 → 本机打卡 → 可选参榜。Duo 适配贯穿全程。</p>
-<p>六项功能规则已确认，以下为美术交付状态。客户端实现、系统授权和真机表现均待联合验收。</p><table><thead><tr><th>功能</th><th>D5 交付状态</th></tr></thead><tbody><tr><td>三步新手引导</td><td>3 张确认稿及微动效 V1 已确认</td></tr>
+<p class="pending">首次引导 → 小组件或快捷入口 → 今日挑战 ⇄ 实时活动续局 → 本机打卡 → 可选参榜。Duo 适配贯穿全程。</p>
+<p>六项功能方向、交接细则与扩展稿均已确认，以下为美术交付状态。客户端实现、系统授权和真机表现均待联合验收。</p><table><thead><tr><th>功能</th><th>D5 交付状态</th></tr></thead><tbody><tr><td>三步新手引导</td><td>3 张确认稿及微动效 V1 已确认</td></tr>
 <tr><td>每日挑战打卡小组件</td><td>9 张确认稿，含三种尺寸与状态</td></tr>
 <tr><td>快捷入口</td><td>9 张确认稿，含统一设置入口</td></tr>
 <tr><td>实时活动</td><td>7 个场景已确认，含统一设置与活动详情</td></tr>
-<tr><td>排行榜</td><td>10 张已确认，含 3 种日历状态和 3 个确认弹窗</td></tr>
+<tr><td>排行榜</td><td>19 张已确认，含 9 张交接补充稿，覆盖 4 种日历状态及成绩异常分支</td></tr>
 <tr><td>iPhone Duo 适配</td><td>7 种布局已确认</td></tr></tbody></table><p>V1.0 不含历史补打、经典局榜单与实时活动、自建账号、iCloud 存档或跨设备进度同步。Game Center 仅用于排行榜。</p></section>
 <section id="first"><h2>02　首次启动与新手引导</h2>
 <table><thead><tr><th>启动路径</th><th>处理顺序</th></tr></thead><tbody><tr><td>首次普通启动</td><td>加载完成后依次介绍玻璃牌桌、系统功能和全球榜。前两页 Next 前进，Skip 结束引导并走普通启动。展示不申请权限。</td></tr>
@@ -39,15 +39,15 @@
 <section id="day"><h2>04　全球换日与挑战规则</h2>
 
 <div class="clockbox"><div>当前挑战日（UTC）<b id="date"></b></div><div>Next Challenge in<b id="left"></b></div><div>本机下次换日时间<b id="local"></b></div></div>
-<p>每天 UTC 00:00 开始，至次日 UTC 00:00 前截止。用本期起点作为 periodID，用 UTC 日期计算种子、周历、月历和 Daily Streak。离线按同一规则计算，联网后复核榜单期次。时区改变不换牌、不重复打卡。</p>
+<p>每天 UTC 00:00 开始，至次日 UTC 00:00 前截止。用本期起点作为 periodID，按 UTC 日期更新今日挑战、周历、月历和 Daily Streak。离线按同一规则计算，联网后复核榜单期次。时区改变不换牌、不重复打卡。</p>
 <p>日历及榜单均显示挑战日期和刷新倒计时。上方示例使用本机时钟。换期时刷新日历、榜单和小组件快照，结束旧活动，拒绝过期回调。历史只读，不补打。</p>
 <table><thead><tr><th>跨日时机</th><th>唯一处理结果</th></tr></thead><tbody>
 <tr><td>正在前台打牌</td><td>提示 “A new Daily Challenge is available.” 可留在原牌桌打完。保留胜利展示，不点亮皇冠、不参榜、不重开。主动离开前确认，取消则留在旧局。离开后不可恢复。</td></tr>
 <tr><td>后台、锁屏或恢复中</td><td>旧存档失效。旧活动链接进入今日日历，普通今日入口按新期实际状态分流。若前台过期局随后退到后台，同样不可恢复。</td></tr>
-<tr><td>自动收尾跨日</td><td>确认已满足自动通关条件时锁定完成时刻、所属期次和用时。收牌动画结束后按实际收齐张数计步，皇冠归原日。若榜单已关闭，不向新榜补交。手动通关取最后一次收牌时刻。</td></tr>
-</tbody></table><h3>时间校验与同题条件</h3>
-<p>联网校验可信时间与榜单期次。离线优先按最近可信时间加单调时钟经过时长推算。无锚点时本机 UTC 仅作暂定。发现回拨、跳日或重启后无法确认日期时，保留已得记录，不因改钟开放未来局或重复发奖。允许继续已核验局，待联网复核再开放新期和提交同期成绩。离线无法完全防止改钟。</p>
-<p>同一 periodID 和 rulesVersion 必须对应同一可解牌序。跨设备比对完整 52 张顺序与发牌结果。挑战使用独立配置，退出即恢复经典偏好。</p><table><thead><tr><th>设置</th><th>每日挑战</th></tr></thead><tbody><tr><td>Deal Three Cards / Show Three Waste Cards</td><td>两项均关闭，单张发牌，废牌仅露顶牌。经典局设置不变。</td></tr>
+<tr><td>自动收尾跨日</td><td>引擎确认自动接管时锁定完成时刻、所属期次和用时。收牌动画结束后按实际收齐张数计步，皇冠归原日。若榜单已关闭，不向新榜补交。手动通关取最后一次收牌时刻。</td></tr>
+</tbody></table><h3>时间校验与挑战设置</h3>
+<p>联网校验可信时间与榜单期次。离线优先按最近可信时间加单调时钟经过时长推算。首次离线无锚点且未发现改钟时，可按本机 UTC 暂玩今日挑战，结果暂存并标为待校验，不提交。联网后仅在期次吻合时确认该期记录，过期不补交或转入新期。发现回拨、跳日或重启后无法确认日期时，保留已得记录，不因改钟开放未来局或重复发奖。允许继续已核验局，待联网复核再开放新期和提交同期成绩。离线无法完全防止改钟。</p>
+<p>挑战使用独立配置，退出即恢复经典偏好。</p><table><thead><tr><th>设置</th><th>每日挑战</th></tr></thead><tbody><tr><td>Deal Three Cards / Show Three Waste Cards</td><td>两项均关闭，单张发牌，废牌仅露顶牌。经典局设置不变。</td></tr>
 <tr><td>Vegas Scoring / Cumulative</td><td>均关闭。经典局累计分不参与榜单。</td></tr>
 <tr><td>Undo / Hint / Magic</td><td>允许撤销，提示不加步，实际使用 Magic 取消本次参榜资格。</td></tr>
 <tr><td>Enable Timer / Quick Play</td><td>计时开关仅控制显示。快速出牌沿用个人偏好，执行相同移动时计步一致。</td></tr>
@@ -56,7 +56,7 @@
 
 <p>本机只保留一份经典局和一份当期挑战局。皇冠按挑战日期去重，最佳成绩按玩家与期次独立保存。重玩沿用同一牌序，分配新 attemptID，重置步数、时间和 Magic 标记。完成记录与最佳成绩保留。</p>
 <table><thead><tr><th>入口</th><th>路由顺序</th></tr></thead><tbody>
-<tr><td>普通启动 / 双牌</td><td>普通轻点 App 沿用原启动。Resume Game 选择最近有效操作的未完成局，包括重玩。无有效存档才开经典局。自动保存不改变最近顺序。</td></tr>
+<tr><td>普通启动 / 双牌</td><td>已完成引导后轻点图标、强退重启和前两步 Skip 均先恢复待结算记录，再按正常启动流程。已有前台可恢复页面优先保留，冷启动无页面时按 Resume Game 分流。Resume Game 选择最近有效操作的未完成局，包括重玩。无有效存档才开经典局。有真实操作优先，按最后一次有效操作排序，再按发牌时间，完全相同取经典局。两局都未操作时按发牌时间。自动保存、登录和窗口变化不改变顺序。</td></tr>
 <tr><td>奖杯 / 组件主区</td><td>已通关先到日历，即使正在重玩。未通关有存档则继续，无存档则开始。日历主按钮优先 Continue，其次按是否已有皇冠显示 Play Again 或 Play Today。</td></tr>
 <tr><td>实时活动</td><td>只接受同一期、同一 attemptID 的有效挑战。失效、旧尝试或已结束时回今日日历，不能误开经典局或其他尝试。</td></tr>
 <tr><td>榜单 / 胜利页</td><td>Play Again 发起同一期新尝试。若已有进度，先询问 Restart Daily Challenge? 选择 Continue Playing 返回原局，只有 Restart 可替换。过期胜利页回今日日历。</td></tr>
@@ -66,25 +66,29 @@
 <section id="result"><h2>06　计时计步与通关结算</h2>
 
 <table><tbody>
-<tr><td>起止</td><td>首次有效操作开始计时。之后观察、Hint、Undo、无效拖动均累计时间。手动最后收牌或确认自动通关条件即停表，动画与加载不计时。</td></tr>
+<tr><td>起止</td><td>首次有效操作开始计时。之后观察、Hint、Undo、无效拖动均累计时间。手动最后收牌或引擎确认自动接管即停表，动画与加载不计时。</td></tr>
 <tr><td>暂停</td><td>手动暂停、遮挡式弹窗、设置、榜单、广告、系统认证、控制中心、通知中心、来电、后台及锁屏时先遮牌并冻结时间。仍可观察决策的浮层不停表。恢复到可操作牌桌再续计，重复事件只处理一次。</td></tr>
 <tr><td>Moves</td><td>翻牌堆、回收、合法单牌或整组移动、成功撤销各加 1。手动或自动收牌每张加 1。发牌、自动翻暗牌、Hint、取消、无效拖动和动画回调不加步。</td></tr>
 <tr><td>Magic</td><td>第一次使用前询问 Use Magic? 说明仍可获皇冠但本局不参榜。取消不影响资格。实际使用后标记持续到本局结束，撤销不恢复资格。结算显示 Not Ranked · Magic Used，可 Play Again。</td></tr>
 <tr><td>通关</td><td>按 attemptID 去重保存本局，按完成期次更新本机皇冠和连续天数，刷新小组件，结束实时活动，再判断参榜资格。重复通关不增加打卡次数。排名按同局最少步数、同分最短有效秒数。</td></tr>
 </tbody></table><p>首次合法翻牌、回收或移动才启动计时。发牌后只观察、请求提示或无效拖动不启动。用时累计后取整秒，暂停时保留不足一秒的部分。</p></section>
-<section id="account"><h2>07　Game Center 与数据归属</h2>
+<div class="handoff"><h3>自动接管唯一判定</h3><p>每日挑战在有效操作提交后检查。七列无暗牌、牌库与废牌为空，且模拟仅向收牌区移动即可合法收齐 52 张，才自动接管。按列号升序选择首张可收牌，移动后从第一列重新检查。未能收齐则继续手动。接管时立即冻结输入和计时，持久化 UTC 完成时刻、所属期次和剩余队列，不等待确认、动画或网络。最终步数为已记步数加未收张数。最后一张手动收齐时按手动结算。</p></div><section id="account"><h2>07　Game Center 与数据归属</h2>
 <p>存档、皇冠、连续天数、个人统计与偏好归本机。其他设备可读取账号榜分，不据此生成皇冠。切换账号保留本机记录。</p><table><thead><tr><th>开局 → 结算</th><th>成绩归属与重试</th></tr></thead><tbody><tr><td>A → A</td><td>只提交同期合资格的本人最佳。离线时仅缓存已核验账号与期次的记录。超时先回读，仍更优才重试。</td></tr>
 <tr><td>A → 退出</td><td>保留 A 的待提交记录，仅 A 本期重新认证可重试。不能作为游客局认领。</td></tr>
 <tr><td>A → B</td><td>清除 A 的榜单显示，忽略旧请求回调，绝不转给 B。B 需另开新尝试。</td></tr>
 <tr><td>游客 → 游客</td><td>仅在当前有效胜利页主动选择 Sign In to See My Rank，经全屏引导认证成功可认领一次。取消可返回重试，离开结算即失效。</td></tr>
 <tr><td>游客 → 局中登录</td><td>仍按游客局处理，不自动绑定。仅本次胜利页明确选择 Claim This Score 可认领。切换账号后失效。</td></tr>
-<tr><td>不可认领</td><td>使用 Magic、已过期、已认领或已离开的结算均不可补交。日历和新手引导登录不追溯。</td></tr></tbody></table><p>每次提交校验玩家、periodID、attemptID 和请求标识。取同一次尝试的 Moves × 100000 + 向下取整的有效秒数，数值越小越好。秒数须小于 100000，相同成绩不替换。不能拼接两局最佳值。</p></section><section id="system"><h2>08　系统适配与异常处理</h2>
+<tr><td>不可认领</td><td>使用 Magic、已过期、已认领或已离开的结算均不可补交。日历和新手引导登录不追溯。</td></tr></tbody></table><p>每次提交校验玩家、periodID、attemptID 和请求标识。取同一次尝试的 Moves × 100000 + 向下取整的有效秒数，数值越小越好。秒数须小于 100000，相同成绩不替换。不能拼接两局最佳值。</p></section><div class="handoff"><h3>提交跨界与回读</h3><p>每条请求绑定玩家、periodID、attemptID、请求 ID 和编码分数。发出前重新读取当前期，时间或账号不可信时只保存本地结果。超时先回读本人同期最佳。旧请求跨界返回时隔离响应，不写新期、不再重发，记录请求与两期实榜结果。若发现旧分写入新期，停止自动重试并阻断提测，交由工程核查。丢弃回调不能证明服务端未收分。</p></div><section id="system"><h2>08　系统适配与异常处理</h2>
 <table><thead><tr><th>场景</th><th>处理方式</th></tr></thead><tbody><tr><td>窗口与设备开合</td><td>前台可操作时仅重排。保留 attemptID、选牌、步数、撤销栈、计时、引导页码、认证请求和活动实例。未落下拖牌回原处，不计步。已提交移动仅记一次。自动收尾及胜利页不重复发奖。</td></tr>
 <tr><td>失去交互或锁屏</td><td>先遮牌、暂停、存档并更新暂停快照。恢复时复核期次，牌桌可操作再计时。手动移除活动后本局不自动重建。暂停满 30 分钟或切局结束展示后，可在同期恢复并再次有效操作时重建。</td></tr>
 <tr><td>网络或 Game Center 不可用</td><td>保留本机游戏与打卡。登录可跳过，榜单可重试，不阻断结算。</td></tr>
 <tr><td>无灵动岛或活动权限</td><td>无岛仅用锁屏。无活动能力隐藏入口，权限关闭说明原因，改从游戏内继续。</td></tr>
 <tr><td>组件与快捷入口</td><td>未添加组件展示设置教程，设备不支持则隐藏对应入口。iOS 18 以下仅提供可用的桌面长按菜单。按实际能力裁剪 iPad。</td></tr>
-<tr><td>其他机型与辅助功能</td><td>普通窗口沿用 D5。减少动态效果改静态展示，大字允许折行，旁白读出状态和操作，不能仅靠颜色区分。</td></tr></tbody></table></section><section id="settings"><h2>09　设置结构与英文文案</h2>
+<tr><td>其他机型与辅助功能</td><td>普通窗口沿用 D5。减少动态效果改静态展示，大字允许折行，旁白读出状态和操作，不能仅靠颜色区分。</td></tr></tbody></table></section><div class="handoff"><h3 id="config">系统配置与接口核对</h3><table><thead><tr><th>项目</th><th>V1.0 客户端约定</th></tr></thead><tbody><tr><td>系统范围</td><td>联调建议以 iOS 16.1 为基线，最终最低版本以工程批准值为准。小组件检查 WidgetKit 支持，实时活动检查 ActivityKit 与授权，系统控制按钮限 iOS 18 及以上。无岛使用锁屏。低版本保留可用的桌面长按菜单。</td></tr>
+<tr><td>签名与共享容器</td><td>设 B 为团队登记的主 App Bundle ID。扩展建议 B.Widgets（含组件、活动、快捷控制），共享容器 group.B。两端签名与 App Groups 必须一致。B 是占位符，禁止照抄，正式 ID、权限和签名待工程核验。</td></tr>
+<tr><td>Game Center</td><td>主 App 启用 Game Center。建议榜单 ID solitaire.daily.v1，首次起点对齐 UTC 00:00，持续和重复间隔均 24 小时。使用全球榜、Best Score、整数、低分优先。提测前核验实际 ID 与连续两期起点。</td></tr>
+<tr><td>路由与 Intent</td><td>solitaire://daily/today 对应 daily，solitaire://daily/calendar 仅看日历，solitaire://daily/resume?periodID=…&amp;attemptID=… 仅恢复指定尝试。resume 动作为最近一局，不能与活动链接混用。只接受约定参数，重复请求合并。若工程已有 Scheme，统一替换全部入口。</td></tr>
+<tr><td>权限与降级</td><td>活动游戏内开关默认开，系统禁止时提示原因，禁止创建。组件与快捷入口无需登录。无 Game Center 可游戏和打卡。Duo 根据窗口与预留区域布局，其他窗口沿用 D5。</td></tr></tbody></table><p><a class="inline" href="https://developer.apple.com/documentation/widgetkit/">Apple WidgetKit ↗</a>　<a class="inline" href="https://developer.apple.com/documentation/gamekit/creating-recurring-leaderboards">Game Center 周期榜 ↗</a></p></div><section id="settings"><h2>09　设置结构与英文文案</h2>
 
 <p>以<a class="inline" href="assembly.html#quicksettings"> 最新设置稿 ↗ </a>为准。Settings → iOS Features 下依次为 Home Screen Widgets、Live Activities、Quick Controls。列表显示活动开关状态，详情页放 Daily Challenge 开关及使用说明。返回保留滚动位置。</p>
 <table><thead><tr><th>英文文案</th><th>使用位置</th></tr></thead><tbody><tr><td>Next / Skip</td><td>引导前进或跳过。第三页使用 Sign In to Game Center 和 Maybe Later。</td></tr>
@@ -95,5 +99,5 @@
 <tr><td>Daily Challenge / Daily Leaderboard</td><td>日历使用 Next Challenge in，榜单使用 Leaderboard Resets in。</td></tr>
 <tr><td>Crown / Daily Streak / Completed / Today’s Rank</td><td>皇冠、连续打卡天数、今日已打卡、今日排名。</td></tr></tbody></table><h3>D5 补充稿 R1 · 已确认</h3><p>6 张新增稿与 5 张更新稿覆盖 13 处视觉需求。日历和榜单的倒计时为静态示例，运行时按同一 UTC 边界计算。验收项 QA-22 至 QA-32 对应以下画面。</p><div class="links"><a class="cta" href="index.html#r1ui">查看与导出本批 19 件新增资源 ↗</a></div><div class="links"><a href="assembly.html#rankcalendar">未开始日历 ↗</a><a href="assembly.html#rankprogress">首次挑战进行中 ↗</a><a href="assembly.html#rankreplay">皇冠与重玩进度 ↗</a><a href="assembly.html#rankrestart">重开确认 ↗</a><a href="assembly.html#rankday">前台换期提示 ↗</a><a href="assembly.html#rankmagic">Magic 资格确认 ↗</a><a href="assembly.html#ranking">排行榜换期 ↗</a><a href="assembly.html#rankwin">登录胜利页 ↗</a><a href="assembly.html#rankguest">游客胜利页 ↗</a><a href="assembly.html#livesettings">统一设置入口 ↗</a><a href="assembly.html#liveabout">实时活动详情 ↗</a></div></section>
 <section id="qa"><h2>10　联合验收清单</h2>
-<p>以下为客户端真机验收预期。状态与备注仅保存于当前浏览器，交接时请导出全部记录。</p><div class="seg"><select id="filter" aria-label="筛选验收状态"></select><button id="exportQA">导出全部 CSV</button><output id="counts" aria-live="polite"></output></div><p id="storageWarning" hidden>本地存储不可用，请在离开前导出。</p><div id="checks"></div></section>
+<p>共 44 项。QA-01 至 32 保留原编号与记录，QA-33 至 44 为开发交接专项。每项可填写构建号、系统与机型、证据或备注。状态与备注仅保存于当前浏览器，交接时请导出全部记录。</p><div class="seg"><select id="filter" aria-label="筛选验收状态"></select><button id="exportQA">导出全部 CSV</button><output id="counts" aria-live="polite"></output></div><p id="storageWarning" hidden>本地存储不可用，请在离开前导出。</p><div id="checks"></div></section>
 </article></main><script src="overview.js?v=28"></script></body></html>
