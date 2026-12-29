@@ -103,7 +103,14 @@ function show(i){
  $('details').innerHTML=`<h2>${a.label}</h2><small>#${a.id}　/　${a.category}</small><p>文件名</p>${a.file}<p>图片规格</p>${a.width} × ${a.height} px　 PNG　 ${(a.bytes/1024).toFixed(2)} KB<p>APK 内路径</p>${a.source}`
  $('download').download=a.file
  deck?.show(a)
- if(a.added){
+ if(a.widget){
+
+ $('details').innerHTML=$('details').innerHTML.split('<p>APK')[0]+'<p>小组件 · 3 倍 PNG</p>'+a.source+'<p>场景与定位（pt）</p>'+a.scenes.map(id=>{
+ const positions=a.placements.filter(o=>o.id===id),v=positions[0]
+ return '<a style="color:var(--mint);margin:6px 0" href="assembly.html#'+id+'">'+a.titles[id]+' ↗</a>'+v.canvas.join(' × ')+' pt · '+(positions.length>1?positions.length+' 个位置见清单':'左上 ('+v.x+', '+v.y+')')+' · '+v.w+' × '+v.h
+ }).join('<br>')
+ $('download').textContent='下载 PNG'
+ }else if(a.added){
   $('details').innerHTML=$('details').innerHTML.split('<p>APK')[0]+'<p>900 × 1600 画布 · 2 倍透明 PNG</p>左上角 ('+a.x+', '+a.y+') · 显示 '+a.width/2+' × '+a.height/2+' px<p>拼装说明</p>'+a.source+'<p>关联页面</p>'+a.scenes.map(id=>'<a style="color:var(--mint)" href="assembly.html#'+id+'">'+({rankcalendar:'日历',rankwin:'已登录结算',ranking:'每日排行榜',ranksignin:'全屏登录 V2',rankguest:'未登录结算'})[id]+' ↗</a>').join('　')
   $('download').textContent='下载透明 PNG'
  }

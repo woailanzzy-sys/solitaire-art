@@ -3,7 +3,7 @@ const el=id=>document.getElementById(id),uri=s=>'data:image/png;base64,'+s
 const assets={},chosen=new Set(),pair=a=>originalPairs[a.id]
 for(const a of items){
  if(a.added){
-  originalPairs[a.id]={code:a.id,name:a.label,kind:'每日榜新增',added:true,after:dailyImages[a.id],newSize:a.width+' × '+a.height,meta:a}
+  originalPairs[a.id]={code:a.id,name:a.label,kind:a.widget?'小组件新增':'每日榜新增',added:true,after:dailyImages[a.id],newSize:a.width+' × '+a.height,meta:a}
   assets[a.id]={file:a.file}
   continue
  }
@@ -34,16 +34,17 @@ function update(){
  form.options[1].textContent=hasNew?'成品 PNG 包':'仅改版后 PNG'
  form.options[4].textContent=hasNew?'资源表 CSV':'配对表 CSV'
  const reused=matches.filter(a=>pair(a).reuse).length
- el('tip').textContent=count===matches.length&&count?'2 倍透明 PNG · 适配 900 × 1600 画布。素材包内含坐标、尺寸与使用说明。':'已改版 '+(matches.length-reused-count)+' 件 · 原样复用 '+reused+' 件'+(count?' · 新增 '+count+' 件':'')+'。'+(hasNew?'改版前和并排图仅导出有原版的资源。':'')
+ el('tip').textContent=count===matches.length&&count?(matches.every(a=>a.widget)?'3 倍 PNG · 小组件尺寸与定位见素材包内 manifest.json。':matches.some(a=>a.widget)?'按功能分目录导出，含各自的倍率和坐标。':'2 倍透明 PNG · 适配 900 × 1600 画布。素材包内含坐标、尺寸与使用说明。'):'已改版 '+(matches.length-reused-count)+' 件 · 原样复用 '+reused+' 件'+(count?' · 新增 '+count+' 件':'')+'。'+(hasNew?'改版前和并排图仅导出有原版的资源。':'')
  document.querySelectorAll('.choosePair').forEach(b=>{
  const yes=chosen.has(b.closest('article').dataset.id)
  b.textContent=yes?'✓ 已选':'＋ 选择';b.setAttribute('aria-pressed',yes)
  })
 }
 function init(render){
- el('results').insertAdjacentHTML('beforebegin','<div class="pairBar" id="pairBar"><select id="scope" aria-label="显示范围"><option value="">全部资源</option><option value="daily">每日榜新增</option><option value="done">已改版</option><option value="reuse">原样复用</option></select><span id="pairCount"></span><button id="pick">全选当前</button><button id="unpick">清空选择</button><select id="form" aria-label="导出内容"><option value="all">前后对照 ZIP</option><option value="after">仅改版后 PNG</option><option value="before">仅改版前 PNG</option><option value="sheet">并排图片 ZIP</option><option value="csv">配对表 CSV</option></select><button id="pack"></button><small id="tip"></small></div>')
+ el('results').insertAdjacentHTML('beforebegin','<div class="pairBar" id="pairBar"><select id="scope" aria-label="显示范围"><option value="">全部资源</option><option value="widget">小组件新增</option><option value="daily">每日榜新增</option><option value="done">已改版</option><option value="reuse">原样复用</option></select><span id="pairCount"></span><button id="pick">全选当前</button><button id="unpick">清空选择</button><select id="form" aria-label="导出内容"><option value="all">前后对照 ZIP</option><option value="after">仅改版后 PNG</option><option value="before">仅改版前 PNG</option><option value="sheet">并排图片 ZIP</option><option value="csv">配对表 CSV</option></select><button id="pack"></button><small id="tip"></small></div>')
  el('stage').insertAdjacentHTML('beforeend','<div id="duo"><div class="two"><div><img id="leftPic" alt="改版前"></div><div><img id="rightPic" alt="改版后"></div><input type="range" min="0" max="100" value="50" aria-label="滑动对比" id="cut"></div><div class="leg"><span>改版前</span><span>改版后</span></div><button id="wipe">滑动对比</button></div>')
  el('detail').querySelector('.info').insertAdjacentHTML('beforeend','<section id="pairedInfo"><p id="origin"></p><div class="pairActions"><a id="d5">下载改版后</a><button id="png">并排图</button><button id="both">本组 ZIP</button></div></section>')
+ if(location.hash==='#widgetui')el('scope').value='widget'
  if(location.hash==='#dailyui')el('scope').value='daily'
  if(location.hash==='#batch14')el('query').value='第十四批'
  if(location.hash==='#batch13')el('query').value='第十三批'
@@ -77,7 +78,8 @@ function init(render){
 function pool(all,c){
  if(prevCat!==c){chosen.clear();prevCat=c}
  const scope=el('scope').value
- if(scope==='daily')return all.filter(a=>a.added)
+ if(scope==='widget')return all.filter(a=>a.widget)
+ if(scope==='daily')return all.filter(a=>a.added&&!a.widget)
  return scope?all.filter(a=>!a.added&&pair(a)&&Boolean(pair(a).reuse)===(scope==='reuse')):all
 }
 function decorate(list){

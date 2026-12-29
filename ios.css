@@ -40,3 +40,9 @@ header nav{overflow:auto;white-space:nowrap;min-width:0}nav>*,.brand{flex-shrink
 @media(max-width:650px){.demo{display:block;padding:13px}#screen{max-width:238px;margin:0 auto 18px}.ios h1{font-size:24px}.ios h1 span{display:block;margin:0;font-size:14px}.ios h2 small{display:block;margin:6px 0 0}.ios td,.ios th{padding:9px}.ios tr>*:first-child{width:27%}.calc{padding:10px}.calc input{max-width:32vw}.ios .lead{font-size:14px}.ios button{font-size:13px;padding:9px}.ios .tree{display:flex}}
 .ios h3{display:block}.tree summary{list-style:disclosure-closed}.tree details[open] summary{list-style:disclosure-open}
 @media(max-width:900px){.tree details[open] .leaf{display:inline-flex}.tree summary:after{content:" ▾";margin-left:6px}.tree details[open] summary:after{content:" ▴"}}
+
+.tree .leaf{margin:4px 0 4px 2px;padding:11px 7px;font-size:14px}
+.tree .leaf:not([aria-current]){background:none;color:#ccdbdf;border-color:transparent}
+.tree .leaf:hover{color:var(--mint);background:#1b322d}
+.tree details{margin-bottom:20px}
+@media(max-width:900px){.tree details{margin:0}.tree h2{white-space:nowrap}.tree .leaf{font-size:13px}.tree{gap:8px}.tree summary{margin-right:2px}}

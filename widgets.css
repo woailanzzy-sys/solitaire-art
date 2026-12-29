@@ -1,0 +1,32 @@
+#matrix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px;max-width:1080px;margin:auto}
+#matrix figure{margin:0;min-width:0;display:flex;flex-direction:column;align-items:center}
+#matrix .art{padding:0;width:100%;background:transparent;cursor:zoom-in}
+#matrix .small .art,#matrix .small figcaption{width:max(46.746%,140px);max-width:100%}
+#matrix .art img,#mock img{display:block;width:100%;filter:drop-shadow(0 5px 6px #0003)}
+#matrix .art:hover{filter:brightness(1.1)}
+#matrix figcaption{width:100%;display:flex;align-items:center;justify-content:space-between;gap:5px;padding:8px 0;font-size:13px;flex-wrap:wrap}
+#matrix figcaption button{font-size:12px;padding:3px;background:none;color:var(--mint)}
+#mock{position:relative;margin:auto}
+#mock .hot{position:absolute;border:1.5px dashed #ffe397b8;border-radius:15px;background:none;padding:0}
+#mock .hot:hover,#mock .hot:focus{background:#ffe39720}
+#hint{text-align:center;color:#a6b8c5;font-size:12px}
+.ios .demo{grid-template-columns:minmax(240px,360px) minmax(0,1fr)}
+.ios .inline{display:inline;color:var(--mint)}
+.repair{margin:18px 0;background:#152722;border:1px solid #305246;border-radius:16px;padding:21px}
+.ios .repair h3{margin:0}
+#dates{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:16px 0}
+#dates button{justify-content:center;font-size:16px}
+#metrics{font-size:17px;font-weight:600;margin-bottom:14px;color:#ffdf99}
+.repair button:disabled{opacity:.45;cursor:default}
+@media(max-width:1050px){.ios .demo{grid-template-columns:42% minmax(0,1fr)}#matrix{gap:12px}.ios .seg button{padding:8px}}
+@media(max-width:650px){#matrix{grid-template-columns:1fr;max-width:338px}#dates{grid-template-columns:repeat(3,1fr)}#metrics{font-size:14px}.ios .repair{padding:12px}#matrix figure{padding-bottom:6px;border-bottom:1px solid #ffffff1a}.ios .demo{display:block}}
+
+
+.guideDemo{display:grid;grid-template-columns:minmax(255px,335px) minmax(0,1fr);gap:4%;align-items:center;padding:22px;background:#171e23;border:1px solid #2b3b40;border-radius:16px}
+#guidePhone{position:relative;max-width:335px;margin:auto;width:100%}
+#guidePhone img{width:100%;display:block;border-radius:13px}
+#guidePhone button{position:absolute;padding:0;background:transparent;border-radius:15px}
+#guidePhone button:hover,#guidePhone button:focus-visible{outline:2px dashed #ffe198;background:#ffdc6520}
+#guidePhone button[aria-label="Home Screen Widgets"]{outline:2px dashed #ffe198}
+#guide ol{padding-left:22px}#guide .links{gap:12px}
+@media(max-width:730px){.guideDemo{display:block;padding:14px}#guidePhone{margin-bottom:20px}}

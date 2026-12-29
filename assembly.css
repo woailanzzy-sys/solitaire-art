@@ -46,3 +46,8 @@ summary{cursor:pointer;color:var(--mint);font-size:13px}
 #parts a:hover,.allDaily{color:var(--mint)}.allDaily{display:block;font-size:13px;margin:0 0 6px}
 @media(min-width:821px){#pages{max-height:calc(100dvh - 170px);overflow:auto;scrollbar-width:thin}}
 @media(max-width:820px){#pages strong{display:none}}
+
+.widgetThumb img{object-fit:contain;object-position:center}
+.widget #viewer{max-width:min(var(--widget),680px);padding:18px;border:1px solid #314039;background:radial-gradient(ellipse at 35% 20%,#214537,#12211f);border-radius:22px}
+.widget .stage img{aspect-ratio:auto;max-height:65vh;object-fit:contain;box-shadow:none}
+#full.actual{width:var(--native,900px)}#full:not(.actual){width:auto;height:auto;max-height:100%}
