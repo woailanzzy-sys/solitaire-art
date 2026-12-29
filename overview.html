@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>功能总览与通用规则 · iOS版 V1.0 · Solitaire</title>
+<link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="ios.css?v=24"></head>
+<body><header><div class="wrap bar"><a class="brand" href="index.html"><b>♠</b>Solitaire <span>美术工作台</span></a>
+<nav><a href="index.html">资源库</a><a href="assembly.html">拼装效果</a><a class="active" href="overview.html" aria-current="page">iOS版</a><a href="design/index.html?v=D5-1.1">设计规范</a><a href="history.html">版本记录</a></nav></div></header>
+<main class="wrap ios">
+<aside class="tree"><h2>iOS版</h2><details open><summary>V1.0</summary><a class="leaf" href="#overview" aria-current="page">功能总览与通用规则</a><a class="leaf" href="ios.html">排行榜</a><a class="leaf" href="widgets.html">每日挑战打卡小组件</a><a class="leaf" href="live.html">实时活动</a><a class="leaf" href="quick.html">快捷入口</a></details>
+<div class="toc"><small>本页目录</small><a href="#matrix">01　跨功能联动</a><a href="#day">02　全球换日</a><a href="#save">03　存档与入口</a><a href="#result">04　计时与结算</a><a href="#settings">05　设置与适配</a><a href="#qa">06　联合验收</a></div></aside><article id="overview">
+<div class="crumb">iOS版　 /　 V1.0　 /　 产品与开发共用</div>
+<div class="heading"><h1>功能总览与通用规则</h1><a class="cta" href="#qa">联合验收 ↓</a></div>
+<p class="lead">同一期共用一副牌。先保存牌局，再判断入口。今日皇冠、未完成牌局和榜单最佳成绩分别记录。</p>
+<div class="systems">
+<a href="widgets.html"><small>01　每日挑战打卡小组件 ↗</small><b>查看打卡</b>今日状态与连续天数</a>
+<a href="quick.html"><small>02　快捷入口 ↗</small><b>进入牌局</b>双牌续局，奖杯看今日</a>
+<a href="live.html"><small>03　实时活动 ↗</small><b>中断与恢复</b>暂停计时，返回指定局</a>
+<a href="ios.html"><small>04　排行榜 ↗</small><b>通关与重玩</b>先比步数，再比用时</a>
+</div>
+<section id="matrix"><h2>01　跨功能联动 <small>选择一个场景，对照四个功能的预期表现</small></h2>
+<div class="seg" id="states"></div>
+<div class="statebox" aria-live="polite"><p id="context"></p><dl id="outputs"></dl></div>
+<p>场景仅模拟本机数据。默认已授权、已登录且挑战局为最近操作。小组件中大号的日历区域始终打开日历。实时活动一栏展示切出后的预期状态。</p>
+</section>
+<section id="day"><h2>02　全球换日 <small>UTC+0 · 适用全部入口</small></h2>
+<div class="clockbox"><div>当前挑战日（UTC）<b id="date"></b></div><div>Next Challenge in<b id="left"></b></div><div>本机下次换日时间<b id="local"></b></div></div>
+<p>每天 UTC 00:00 开始，至次日 UTC 00:00 前截止。用本期起点作为 periodID，用 UTC 日期计算种子、周历、月历和 Daily Streak。离线按同一规则计算，联网后复核榜单期次。时区改变不换牌、不重复打卡。</p>
+<p>日历及榜单均显示挑战日期和刷新倒计时。上方示例使用本机时钟。换期时刷新日历、榜单和小组件快照，结束旧活动，拒绝过期回调。历史只读，不补打。</p>
+<table><thead><tr><th>跨日时机</th><th>唯一处理结果</th></tr></thead><tbody>
+<tr><td>正在前台打牌</td><td>提示 “A new Daily Challenge is available.” 可留在原牌桌打完。保留胜利展示，不点亮皇冠、不参榜、不重开。主动离开前确认，取消则留在旧局。离开后不可恢复。</td></tr>
+<tr><td>后台、锁屏或恢复中</td><td>旧存档失效。旧活动链接进入今日日历，普通今日入口按新期实际状态分流。若前台过期局随后退到后台，同样不可恢复。</td></tr>
+<tr><td>自动收尾跨日</td><td>确认已满足自动通关条件时锁定完成时刻、所属期次和用时。收牌动画结束后按实际收齐张数计步，皇冠归原日。若榜单已关闭，不向新榜补交。手动通关取最后一次收牌时刻。</td></tr>
+</tbody></table></section>
+<section id="save"><h2>03　存档与入口</h2>
+<p>本机只保留一份经典局和一份当期挑战局。皇冠按挑战日期去重，最佳成绩按玩家与期次独立保存。重玩沿用同一牌序，分配新 attemptID，重置步数、时间和 Magic 标记。完成记录与最佳成绩保留。</p>
+<table><thead><tr><th>入口</th><th>路由顺序</th></tr></thead><tbody>
+<tr><td>普通启动 / 双牌</td><td>普通轻点 App 沿用原启动。Resume Game 选择最近有效操作的未完成局，包括重玩。无有效存档才开经典局。自动保存不改变最近顺序。</td></tr>
+<tr><td>奖杯 / 组件主区</td><td>已通关先到日历，即使正在重玩。未通关有存档则继续，无存档则开始。日历主按钮优先 Continue，其次按是否已有皇冠显示 Play Again 或 Play Today。</td></tr>
+<tr><td>实时活动</td><td>只接受同一期、同一 attemptID 的有效挑战。失效、旧尝试或已结束时回今日日历，不能误开经典局或其他尝试。</td></tr>
+<tr><td>榜单 / 胜利页</td><td>Play Again 发起同一期新尝试。若已有进度，先询问 Restart Daily Challenge? 选择 Continue Playing 返回原局，只有 Restart 可替换。过期胜利页回今日日历。</td></tr>
+<tr><td>无牌可移</td><td>No More Moves 遮挡牌面并暂停。提供 Undo、Use Magic、Restart、Back to Calendar。不可用操作禁用。返回日历保留进度，确认放弃只清当前尝试。两者均结束展示。已完成的皇冠保留。</td></tr>
+</tbody></table>
+<p>解锁后串行处理请求。先保存现有牌局，再核验存档和日期。重复请求复用同局，读写异常保留原档并提示重试，不能把错误当成空档。冷启动优先处理显式入口。</p></section>
+<section id="result"><h2>04　计时、计步与结算</h2>
+<table><tbody>
+<tr><td>起止</td><td>首次有效操作开始计时。之后观察、Hint、Undo、无效拖动均累计时间。手动最后收牌或确认自动通关条件即停表，动画与加载不计时。</td></tr>
+<tr><td>暂停</td><td>手动暂停、遮挡式弹窗、设置、榜单、广告、系统认证、控制中心、通知中心、来电、后台及锁屏时先遮牌并冻结时间。仍可观察决策的浮层不停表。恢复到可操作牌桌再续计，重复事件只处理一次。</td></tr>
+<tr><td>Moves</td><td>翻牌堆、回收、合法单牌或整组移动、成功撤销各加 1。手动或自动收牌每张加 1。发牌、自动翻暗牌、Hint、取消、无效拖动和动画回调不加步。</td></tr>
+<tr><td>Magic</td><td>第一次使用前询问 Use Magic? 说明仍可获皇冠但本局不参榜。取消不影响资格。实际使用后标记持续到本局结束，撤销不恢复资格。结算显示 Not Ranked · Magic Used，可 Play Again。</td></tr>
+<tr><td>通关</td><td>按 attemptID 去重保存本局，按完成期次更新本机皇冠和连续天数，刷新小组件，结束实时活动，再判断参榜资格。重复通关不增加打卡次数。排名按同局最少步数、同分最短有效秒数。</td></tr>
+<tr><td>登录与离线</td><td>游客仅在本次有效胜利结算内主动登录，可认领本局一次。取消认证可返回，离开结算、换账号或换期后不可认领。已登录离线局仅暂存已核验账号和期次的本人最佳，同账号同一期重试。超时先回读，不跨期补交。</td></tr>
+</tbody></table>
+<p>存档、皇冠、连续天数、个人统计及偏好仅存本机，不接入 iCloud，不做跨设备合并。Game Center 仅用于榜单。其他设备可读账号榜分，不据此生成本机皇冠。切换账号清除旧榜单显示，保留本机打卡，禁止转交旧成绩。</p></section>
+<section id="settings"><h2>05　设置、文案与适配</h2>
+<p>以<a class="inline" href="assembly.html#quicksettings"> 最新设置稿 ↗ </a>为准。Settings → iOS Features 下依次为 Home Screen Widgets、Live Activities、Quick Controls。列表显示活动开关状态，详情页放 Daily Challenge 开关及使用说明。返回保留滚动位置。</p>
+<p>按设备实际能力显示功能。Game Center 不可用仍能游戏和打卡。缺少小组件或活动能力时隐藏相应入口，无灵动岛时仅展示锁屏。禁用权限时说明原因。iOS 18 以下仅保留可用的桌面长按教程。iPad 同样按可用性裁剪。</p>
+<p>术语统一为 Daily Challenge、Daily Leaderboard、Today’s Rank、Crown、Daily Streak。Continue 继续指定挑战，Resume Game 恢复入口指向的牌局。Completed 表示今日已打卡。Play Again 是通关后重玩，Restart 表示放弃当前进度并重开。游客按钮用 Sign In to See My Rank。</p>
+<p class="pending">待补视觉稿共 6 张，含首次挑战进行中日历、已有皇冠的重玩中日历、重开确认、换期提示、Magic 确认和实时活动详情。已确认静态稿原样保留，旧文案及旧设置位置以本页规则为准。</p></section>
+<section id="qa"><h2>06　联合验收 <small>预期行为 · 待客户端真机验证</small></h2>
+<table><thead><tr><th>操作</th><th>通过条件</th></tr></thead><tbody>
+<tr><td>双存档交替进入</td><td>经典局切换挑战，锁屏 120 秒，取消再解锁。步数和时间不变，重复点击只恢复一次，两份进度互不覆盖。</td></tr>
+<tr><td>首次通关再重玩</td><td>组件保持 Completed，日历带皇冠及 Continue，双牌可续重玩。取消重开保留进度。旧活动链接不能覆盖新尝试。</td></tr>
+<tr><td>UTC 月末边界</td><td>分别在前台、后台、自动收尾时跨月，核对上表三种结果。新月进度重算，连续天数可跨月，切时区不再发奖。</td></tr>
+<tr><td>授权与超时</td><td>手动移除后本局不自动重建。暂停满 30 分钟或切局后，返回同一期有效局并再次操作可重建。任何时刻最多一条有效活动。</td></tr>
+<tr><td>资格与网络</td><td>Magic、未登录、离线三种通关均可打卡。分别验证禁止上榜、当场认领一次、同账号同期重试。切换账号后不得转交成绩。</td></tr>
+<tr><td>失败与降级</td><td>测试无牌、读档失败、不可用权限、旧系统及大字号。返回日历不清存档，确认放弃不清皇冠，功能不可用时仍可正常打牌。</td></tr>
+</tbody></table></section>
+</article></main><script src="overview.js"></script></body></html>

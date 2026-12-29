@@ -162,7 +162,7 @@ scenes.push(...[
  {
   "id": "rankguest",
   "title": "胜利 · 未登录",
-  "note": "隐藏名次，点击 View My Rank 进入全屏登录引导。保留本局成绩、经验和原有操作。",
+  "note": "隐藏名次，点击 Sign In to See My Rank（旧稿为 View My Rank） 进入全屏登录引导。保留本局成绩、经验和原有操作。",
   "group": "每日排行榜",
   "concept": true,
   "refs": [

@@ -45,21 +45,27 @@ function render(){
  const back=()=>go(source()),arrow=[34,39,110,110]
  if(state===0){
   action('Leaderboard',()=>go(signed?2:3),[175,461,550,110])
-  action('Play',end('进入今日固定牌局，历史日期仅供查看。'),[155,1415,590,112])
+  action('Play Today',end('未开始则开局，有进度时显示 Continue。已完成且没有进行中尝试时显示 Play Again。'),[155,1415,590,112])
   action('返回牌桌',end('恢复进入日历前的牌局。'),arrow)
  }else if(state===1||state===4){
-  action(signed?'Today’s Rank':'View My Rank',()=>go(signed?2:3),[115,883,670,110])
+  action(signed?'Today’s Rank':'Sign In to See My Rank',()=>go(signed?2:3),[115,883,670,110])
   action('New Game',end('打开原有 New Game 菜单。'),[132,1164,636,112])
-  action('Replay',end('仅在同一期重开，独立计步。换期后返回今日日历。'),[132,1304,636,112])
+  action('Play Again',end('仅在同一期重开，独立计步。换期后返回今日日历。'),[132,1304,636,112])
  }else if(state===3){
   action('Sign In',()=>go(5),[111,1214,678,112])
   action('Maybe Later',back,[111,1360,678,112]);action('返回',back,arrow)
  }else if(state===5){
-  action('认证成功',()=>{signed=true;go(2)})
+  action('认证成功',()=>{signed=true;go(2);$('trail').textContent=entry==='win'?'本次结算主动登录 → 核验同一期与资格 → 认领本局一次 → 刷新榜单。':'从日历登录 → 只读取榜单，不认领过去的成绩。'})
   action('取消认证',()=>go(3))
   action('认证不可用',()=>{go(3);$('trail').textContent='请前往系统设置检查 Game Center。可选择稍后登录。'})
  }else{
   action('返回原入口',back,arrow)
+  action('模拟已有进度',()=>{
+   $('trail').textContent='Restart Daily Challenge? Your current progress will be lost. Your best result will be kept.'
+   $('actions').replaceChildren();$('screen').querySelectorAll('.hot').forEach(b=>b.remove())
+   action('Continue Playing',()=>{render();$('trail').textContent='返回原局，保留进度。'})
+   action('Restart',()=>{render();$('trail').textContent='同一期新尝试，保留皇冠、最佳成绩及经典局。'})
+  })
   action('Play Again',end('重新核对当前期次，开始本期挑战。已有进度时先确认重开。'),[155,1415,590,112])
  }
 }

@@ -26,7 +26,7 @@ const cases=[
  ['无存档 · 今日未开始','新开经典局','开始今日固定牌局'],
  ['仅有经典局 · 今日未开始','恢复经典局','保存经典局，开始今日固定牌局'],
  ['今日已通关 · 无未完成局','新开经典局','打开今日挑战日历'],
- ['今日重玩最近 · 已通关','恢复今日重玩局','打开今日日历，保留重玩存档'],
+ ['今日重玩最近 · 已通关','恢复今日重玩局','打开今日日历，保留重玩存档，皇冠旁点 Continue'],
  ['仅有昨日挑战 · 今日未开始','忽略昨日挑战，新开经典局','开始今日固定牌局'],
  ['读取存档失败','保留存档，提示重试','保留存档，提示重试']
 ]
@@ -69,7 +69,7 @@ function select(i,msg=''){
  actions.replaceChildren()
  trail(name+' → 等待系统解锁，牌局保持暂停。')
  go('解锁成功',result);go('取消解锁',()=>select(i,'已取消，存档和计时不变。'))
- go('模拟跨日解锁',()=>{state=6;result()})
+ go('模拟跨日解锁',()=>{if(state===7)return result();state=[0,1,3].includes(state)?3:6;result()})
  }
  const box=[[29+88*j,497,72,72],[29+176*j,497,160,72],[48+271*j,771,51,51],[34,271+51*j,274,51]][[0,1,2,6].indexOf(i)]
  hot(name,...box,run);go(name,run)
@@ -77,7 +77,7 @@ function select(i,msg=''){
  go('查看添加说明',()=>select([4,4,5,,,,7][i]))
  }else if(i===3){
  const open=()=>select(4)
- hot('Quick Controls',39,541,340,58,open);go('Quick Controls',open)
+ hot('Live Activities',39,480,340,58,()=>location.href='live.html#liveabout');hot('Home Screen Widgets',39,420,340,58,()=>location.href='widgets.html#guide');hot('Quick Controls',39,541,340,58,open);go('Quick Controls',open)
  }else if(i===8){
  go('放大对比图',()=>enlarge(s));$('screen').querySelector('img').onclick=()=>enlarge(s)
  go('小号效果',()=>select(0));go('锁屏效果',()=>select(2))

@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>快捷入口 · iOS版 V1.0 · Solitaire 美术工作台</title>
-<link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="ios.css?v=20"><link rel="stylesheet" href="live.css"></head>
+<link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="ios.css?v=24"><link rel="stylesheet" href="live.css"></head>
 <body><header><div class="wrap bar"><a class="brand" href="index.html"><b>♠</b>Solitaire <span>美术工作台</span></a>
-<nav><a href="index.html">资源库</a><a href="assembly.html">拼装效果</a><a class="active" href="ios.html" aria-current="page">iOS版</a><a href="design/index.html?v=D5-1.1">设计规范</a><a href="history.html">版本记录</a></nav></div></header>
+<nav><a href="index.html">资源库</a><a href="assembly.html">拼装效果</a><a class="active" href="overview.html" aria-current="page">iOS版</a><a href="design/index.html?v=D5-1.1">设计规范</a><a href="history.html">版本记录</a></nav></div></header>
 <main class="wrap ios">
-<aside class="tree"><h2>iOS版</h2><details open><summary>V1.0</summary><a class="leaf" href="ios.html">排行榜</a><a class="leaf" href="widgets.html">每日挑战打卡小组件</a><a class="leaf" href="live.html">实时活动</a><a class="leaf" href="#quick" aria-current="page">快捷入口</a></details>
+<aside class="tree"><h2>iOS版</h2><details open><summary>V1.0</summary><a class="leaf" href="overview.html">功能总览与通用规则</a><a class="leaf" href="ios.html">排行榜</a><a class="leaf" href="widgets.html">每日挑战打卡小组件</a><a class="leaf" href="live.html">实时活动</a><a class="leaf" href="#quick" aria-current="page">快捷入口</a></details>
 <div class="toc"><small>本页目录</small><a href="#visual">01　视觉稿</a><a href="#flow">02　交互演示</a><a href="#rules">03　存档与跳转</a><a href="#kit">04　技术接入</a><a href="#test">05　验收清单</a></div></aside>
 <article id="quick">
 <div class="crumb">iOS版　 /　 V1.0　 /　 快捷入口</div>
@@ -16,7 +16,7 @@
 #step select{max-width:100%;margin:8px 0;padding:9px;border-radius:8px;background:#153329;color:#fff;border:1px solid #599880}
 #quick td{overflow-wrap:anywhere}#quick .links{flex-wrap:wrap}
 </style>
-<p class="lead">从控制中心、锁屏或桌面长按菜单直达牌局。双牌继续最近未完成的一局，奖杯只处理今天的挑战。三个入口共用同一套存档判断。</p>
+<p class="lead">从控制中心、锁屏或桌面长按菜单直达牌局。双牌继续最近未完成的一局，奖杯只处理今天的挑战。三个入口共用同一套存档判断。</p><a class="rulelink" href="overview.html#matrix">对照四个功能的联动状态 ↗</a>
 <section id="visual"><h2>01　视觉稿 <small>D5 v1.1 · 9 张确认稿 · 点击放大</small></h2>
 <div id="liveGallery"></div>
 <div class="links"><a href="index.html#quickui">14 件新增素材与定位清单 ↗</a><a href="assembly.html#quicksmall">查看拼装效果 ↗</a><a href="design/index.html?v=D5-1.1">设计规范 ↗</a></div>
@@ -44,17 +44,17 @@
 <tr><td>仅有经典局，今日未通关</td><td>恢复经典局</td><td>保存经典局，再开今日挑战</td></tr>
 <tr><td>今日首次挑战进行中</td><td>从所有有效局中选择最近操作的一局</td><td>直接恢复今天的挑战</td></tr>
 <tr><td>今日已通关</td><td>继续其他有效局，无则新开经典局</td><td>打开今日日历，保留通关标记</td></tr>
-<tr><td>今日通关后正在重玩</td><td>重玩局可参与最近操作时间比较</td><td>仍进入日历，不清除重玩进度</td></tr>
+<tr><td>今日通关后正在重玩</td><td>重玩局可参与最近操作时间比较</td><td>打开日历，皇冠与 Continue 并存</td></tr>
 <tr><td>昨日挑战过期</td><td>忽略旧挑战，优先继续经典局</td><td>仅按今天的状态判断，无补打</td></tr>
 </tbody></table>
-<p>建议用最后一次有效操作时间排序，自动保存和后台刷新不改变顺序。同一时间优先当前局，再按稳定的局 ID 排序。打开同一局时复用现有界面。读档失败时提示重试，保留原文件，避免把故障当作空档。</p>
-<p>恢复时保留牌序、翻牌状态、撤销记录、用时、步数和辅助使用标记。切出、解锁和加载期间不累计挑战时间。快捷入口不要求 Game Center 登录，也不触发打卡或成绩提交。</p>
+<p>用最后一次有效操作时间排序，自动保存和后台刷新不改变顺序。同一时间优先当前局，再按稳定的局 ID 排序。打开同一局时复用现有界面。读档失败时提示重试，保留原文件，避免把故障当作空档。</p>
+<p>恢复时保留牌序、翻牌状态、撤销记录、用时、步数和辅助使用标记。切出、解锁和加载期间不累计挑战时间。只使用本机经典、每日各一份存档，不跨设备同步。返回日历保留存档，Restart 需确认。过期活动链接回今日日历，不能走双牌逻辑。快捷入口不要求 Game Center 登录，也不触发打卡或成绩提交。</p>
 <div class="links"><a href="widgets.html">打卡与换期 ↗</a><a href="live.html">实时活动与计时 ↗</a><a href="ios.html">排行榜规则 ↗</a></div></section>
 <section id="kit"><h2>04　技术接入 <small>建议实现 · 尚未接入客户端</small></h2>
 <table><thead><tr><th>模块</th><th>实现要点</th></tr></thead><tbody>
 <tr><td>系统按钮</td><td>iOS 18 起通过 WidgetKit 注册两项独立的 ControlWidgetButton，以 App Intent 请求打开应用并传递 resume 或 daily。较低版本只保留可用的桌面教程。不要使用开关，也不要由扩展直接写牌局。</td></tr>
 <tr><td>桌面菜单</td><td>在 Info.plist 的 UIApplicationShortcutItems 中声明两个固定动作。冷启动读取连接选项中的 shortcutItem，已有场景处理 performActionFor。按类型映射到同一动作。</td></tr>
-<tr><td>路由与并发</td><td>入口只传动作。等待前台场景、存档和挑战日期就绪，再由主应用串行处理。合并同次启动的重复回调，避免默认开局抢先执行。跨日按挑战模块的期号重判，无法获取今日牌局时允许重试。</td></tr>
+<tr><td>路由与并发</td><td>入口只传动作。等待前台场景、存档和挑战日期就绪，再由主应用串行处理。合并同次启动的重复回调，避免默认开局抢先执行。每日 UTC 00:00 换期。前台旧局可打完但不打卡、不参榜，主动切走先确认。后台旧局失效，解锁后按挑战模块的期号重判，无法获取今日牌局时允许重试。</td></tr>
 <tr><td>交付</td><td>#861、#863 为单色符号参考，#862、#864 用于游戏内说明。系统负责材质和着色。资源包内 manifest.json 记录 3 倍 PNG 与屏幕坐标，原点不含手机外框。教程文字独立排版。</td></tr>
 </tbody></table>
 <div class="links"><a href="https://developer.apple.com/documentation/widgetkit/creating-controls-to-perform-actions-across-the-system">Apple · 系统控件 ↗</a><a href="https://developer.apple.com/documentation/uikit/add-home-screen-quick-actions">Apple · 桌面快捷操作 ↗</a></div></section>
@@ -68,5 +68,5 @@
 <p class="pending">已确认静态视觉。系统菜单顺序、按钮尺寸、解锁行为、符号适配及真实存档恢复待 iPhone 验证。</p></section>
 </article></main>
 <dialog id="zoomArt"><button aria-label="关闭">×</button><img alt=""></dialog>
-<script>const scenes=[]</script><script src="quick-scenes.js"></script><script src="quick.js"></script></body></html>
+<script>const scenes=[]</script><script src="quick-scenes.js"></script><script src="quick.js?v=24"></script></body></html>
 

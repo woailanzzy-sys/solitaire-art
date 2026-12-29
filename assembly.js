@@ -63,7 +63,7 @@ function render(){
  $('title').textContent=s.title
  document.title=s.title+' · 拼装效果 · Solitaire'
  $('source').textContent=s.source
- $('note').textContent=s.note
+ $('note').textContent=(['widgetsettings','livesettings','liveabout'].includes(s.id)?'历史示例，设置入口及详情以 iOS 版最新通用规则为准。原稿说明：':'')+s.note
  $('method').textContent='改版后由入库资源'+(s.layer?'与'+s.layer.replace('D5-','').replace('预览','')+'透明前景':'与界面文字')+'拼装。以此图核对视觉效果，交互与运行时适配另验。'
  if(single)$('method').textContent='排名和成绩为示例。Game Center 认证、数据与交互待实机验证。点击编号可在资源库查看和导出。'
  $('summary').textContent='关联素材编号（'+s.refs.length+'）'
@@ -83,6 +83,7 @@ function render(){
  }else if(single)$('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="index.html#dailyui">查看全部新增素材 ↗</a><a class="allDaily" href="ios.html#flow">排行榜功能与交互 ↗</a>')
  if(s.id==='personal'||s.id==='settings')$('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="live.html#livesettings">实时活动设置 ↗</a>')
  if(s.id==='personal'||s.id==='settings')$('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="widgets.html#guide">iOS 小组件设置入口 ↗</a>')
+ if(['widgetsettings','livesettings','liveabout','quicksettings'].includes(s.id))$('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="overview.html#settings">统一设置与适配 ↗</a>')
  $('parts').scrollTop=0
  for(const side of single?['after']:['before','after']){
   const a=$(side==='before'?'oldFile':'newFile')

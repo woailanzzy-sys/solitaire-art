@@ -13,7 +13,7 @@ scenes.forEach((s,i)=>{
  const art=btn(fig,'',()=>enlarge(s));art.className='art'
  art.innerHTML='<img alt="'+s.title+'" src="'+src(s)+'">'
  const cap=document.createElement('figcaption')
- cap.innerHTML='<b>'+s.title+'</b>'
+ cap.innerHTML='<b>'+(i===5?'旧稿 · ':i===6?'说明示例 · ':'')+s.title+'</b>'
  const link=document.createElement('a');link.href='#'+s.id;link.textContent='演示 ↗'
  link.onclick=e=>{e.preventDefault();history.replaceState(null,'',link.hash);select(i);$('flow').scrollIntoView()}
  cap.append(link);fig.append(cap);$('liveGallery').append(fig)
@@ -21,7 +21,7 @@ scenes.forEach((s,i)=>{
 })
 let enabled=true
 function select(i,msg=''){
- const s=scenes[i]
+ const s=i===5?{id:'quicksettings',title:'设置 · iOS Features',note:'选择 Live Activities，在详情中管理开关。',refs:[]}:scenes[i]
  if(i<5)enabled=true
  Array.from($('choices').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
  $('screen').innerHTML='<img src="'+src(s)+'" alt="'+s.title+'">'
@@ -36,7 +36,7 @@ function select(i,msg=''){
  const actions=$('actions');actions.replaceChildren()
  $('refs').innerHTML='<a href="assembly.html#'+s.id+'">拼装详情 ↗</a>'+s.refs.map(([id,label])=>'<a title="'+label+'" href="index.html#'+id+'">#'+id+'</a>').join('')
  const trail=t=>$('trail').textContent=t
- trail(msg||['模拟状态　已保存原局 · 03:27 · 86 步 · 32/52','仅右侧黑桃属于纸牌。','长按展开期间不计时。','锁屏期间用时保持 03:27。','已结束 · 今日奖章仅点亮一次。','仅改变演示开关。关闭不会删除存档。','两张示例图仅用于讲解。'][i])
+ trail(msg||['模拟状态　已保存原局 · 03:27 · 86 步 · 32/52','仅右侧黑桃属于纸牌。','长按展开期间不计时。','锁屏期间用时保持 03:27。','已结束 · 今日皇冠仅点亮一次。','点击 Live Activities 进入详情。','开关与说明合并。左侧沿用说明示例，新版详情待补图。'][i])
  const hot=(label,x,y,w,h,fn,hold)=>{
  const b=btn($('screen'),'',fn)
  b.className='hot';b.setAttribute('aria-label',label);b.title=label
@@ -67,19 +67,21 @@ function select(i,msg=''){
  const unlock=()=>{actions.replaceChildren();trail('等待系统解锁，计时仍为 03:27。');go('解锁成功',resume);go('取消解锁',()=>select(3,'取消解锁 → 保持暂停。'));go('已换期',expired)}
  hot('点按活动并解锁',26,575,365,159,unlock);go('Resume Game',unlock)
  }
- go('模拟换期',expired)
+ go('后台换期',expired)
+ go('暂停满 30 分钟',()=>{select(5,'展示失效，保留同一期进度。');go('返回原局并操作',()=>select(0,'再次有效操作后重建活动，切出时重新暂停。'))})
+ go('手动移除',()=>select(5,'当前尝试停止展示，存档和总开关不变。下次新尝试可再次创建。'))
  }else if(i===4){
  const finish=()=>trail('打开本期日历，不恢复已结束的牌局。')
  hot('打开今日日历',26,604,365,130,finish);go('查看日历',finish);go('同日重玩',()=>select(0,'新尝试 → 首次有效操作创建新活动 → 切出后暂停。'))
  }else if(i===5){
- const toggle=()=>{enabled=!enabled;select(5,enabled?'开关已打开。系统允许时，下一局首次有效操作后启动。':'开关已关闭。结束当前展示，保留存档与打卡。')}
- const about=()=>select(6)
- if(!enabled)$('screen').insertAdjacentHTML('beforeend','<span class="offSwitch"></span>')
- hot('Daily Challenge',303,510,77,40,toggle);hot('About Live Activities',42,563,335,62,about)
- go(enabled?'关闭实时活动':'开启实时活动',toggle);go('打开说明',about)
+ const open=()=>select(6)
+ hot('Live Activities',40,480,339,60,open);go('Live Activities',open)
+ if(!enabled)$('screen').insertAdjacentHTML('beforeend','<span style="position:absolute;right:20%;top:56.8%;color:white;background:#104b3a;font-size:12px;padding:1px 4px">Off</span>')
+ }else{
+ const toggle=()=>{enabled=!enabled;select(6,enabled?'开关已打开，仍需系统允许。':'关闭展示，保留存档与打卡。')}
+ go(enabled?'关闭实时活动':'开启实时活动',toggle)
  go('模拟首次操作',()=>enabled?select(0,'首次有效操作 → 创建活动 → 切出后暂停。'):trail('开关关闭 → 正常游戏，不创建活动。'))
  go('模拟系统禁用',()=>trail('系统不允许 → 不创建活动，正常游戏与存档。'))
- }else{
  const back=()=>select(5,'返回设置，保留原开关状态。')
  hot('返回设置',23,31,56,56,back);go('返回设置',back)
  }

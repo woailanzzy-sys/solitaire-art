@@ -49,6 +49,7 @@ function render(){
  hot('打开日历',cal,x*100/w,y*100/h,bw*100/w,bh*100/h)
  button($('actions'),'打开日历',cal)
  }
+ if(status===2)button($('actions'),'模拟重玩中',()=>{$('trail').textContent='皇冠保留 → 桌面仍为 Completed → 进入今日日历 → Continue 继续重玩。'})
  if(status===1)button($('actions'),'模拟通关',()=>{status=2;render();$('trail').textContent='通关 → 点亮 23 日 → 13 天 · 19/31。桌面保持已完成。'})
 }
 render()
@@ -73,17 +74,17 @@ function hot(label,x,y,w,h,click){
 }
 function show(open,i=1){
  entry=!open;index=i
- const key=entry?'widgetsettings':'widgetguide'+sizes[i].toLowerCase()
- $('guideTitle').textContent=entry?'Settings · 个性化分组':'Home Screen Widgets · '+names[i]
- $('guideText').textContent=entry?'点击 Table Design 下方的 Home Screen Widgets 查看添加指南。':['查看连续天数和今日状态。点击预览图可以放大。','查看本周完成情况、月度进度与连续天数。点击预览图可以放大。','查看完整月历与每天的奖章。点击预览图可以放大。'][i]
+ const key=entry?'quicksettings':'widgetguide'+sizes[i].toLowerCase()
+ $('guideTitle').textContent=entry?'Settings · iOS Features':'Home Screen Widgets · '+names[i]
+ $('guideText').textContent=entry?'点击 iOS Features 下的 Home Screen Widgets 查看添加指南。':['查看连续天数和今日状态。点击预览图可以放大。','查看本周完成情况、月度进度与连续天数。点击预览图可以放大。','查看完整月历与每天的皇冠。点击预览图可以放大。'][i]
  $('guideAssembly').href='assembly.html#'+key
  phone.innerHTML='<img src="assembly/'+key+'-after.png" alt="'+$('guideTitle').textContent+'">'
  $('showEntry').setAttribute('aria-pressed',entry)
  $('showGuide').setAttribute('aria-pressed',open)
  $('guideSizes').style.display=entry?'none':'flex'
  if(entry){
- hot('Home Screen Widgets',58,985,784,137,()=>show(true))
- hot('返回小组件概览',22,26,132,132,()=>location.hash='visual')
+ hot('Home Screen Widgets',88,770,712,112,()=>show(true))
+ hot('返回小组件概览',40,52,132,132,()=>location.hash='visual')
  }else{
  hot('返回设置',22,26,132,132,()=>show(false))
  hot('放大组件预览',50,240,800,430,()=>{

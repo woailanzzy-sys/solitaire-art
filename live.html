@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>实时活动 · iOS版 V1.0 · Solitaire 美术工作台</title>
-<link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="ios.css?v=20"><link rel="stylesheet" href="live.css"></head>
+<link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="ios.css?v=24"><link rel="stylesheet" href="live.css"></head>
 <body><header><div class="wrap bar"><a class="brand" href="index.html"><b>♠</b>Solitaire <span>美术工作台</span></a>
-<nav><a href="index.html">资源库</a><a href="assembly.html">拼装效果</a><a class="active" href="ios.html" aria-current="page">iOS版</a><a href="design/index.html?v=D5-1.1">设计规范</a><a href="history.html">版本记录</a></nav></div></header>
+<nav><a href="index.html">资源库</a><a href="assembly.html">拼装效果</a><a class="active" href="overview.html" aria-current="page">iOS版</a><a href="design/index.html?v=D5-1.1">设计规范</a><a href="history.html">版本记录</a></nav></div></header>
 <main class="wrap ios">
-<aside class="tree"><h2>iOS版</h2><details open><summary>V1.0</summary><a class="leaf" href="ios.html">排行榜</a><a class="leaf" href="widgets.html">每日挑战打卡小组件</a><a class="leaf" href="#activity" aria-current="page">实时活动</a><a class="leaf" href="quick.html">快捷入口</a></details>
+<aside class="tree"><h2>iOS版</h2><details open><summary>V1.0</summary><a class="leaf" href="overview.html">功能总览与通用规则</a><a class="leaf" href="ios.html">排行榜</a><a class="leaf" href="widgets.html">每日挑战打卡小组件</a><a class="leaf" href="#activity" aria-current="page">实时活动</a><a class="leaf" href="quick.html">快捷入口</a></details>
 <div class="toc"><small>本页目录</small><a href="#visual">01　视觉稿</a><a href="#flow">02　交互演示</a><a href="#rules">03　状态与计时</a><a href="#kit">04　技术接入</a><a href="#test">05　验收清单</a></div></aside>
 <article id="activity">
 <div class="crumb">iOS版　 /　 V1.0　 /　 实时活动</div>
 <div class="heading"><h1>实时活动 <span>Live Activities</span></h1><a class="cta" href="#flow">演示交互 ↓</a></div>
-<p class="lead">仅用于每日挑战。切出游戏或锁屏时保存牌局并暂停计时。轻点实时活动返回原局，解锁和加载期间不计时。</p>
+<p class="lead">仅用于每日挑战。切出游戏或锁屏时保存牌局并暂停计时。轻点实时活动返回原局，解锁和加载期间不计时。</p><a class="rulelink" href="overview.html#matrix">对照四个功能的联动状态 ↗</a>
 <section id="visual"><h2>01　视觉稿 <small>D5 v1.1 · 7 张已确认场景 · 点图放大</small></h2>
 <div id="liveGallery"></div>
 <div class="links"><a href="index.html#liveui">16 件新增素材与定位清单 ↗</a><a href="assembly.html#livecompact">查看拼装效果 ↗</a><a href="design/index.html?v=D5-1.1">设计规范 ↗</a></div>
@@ -29,18 +29,18 @@
 <tr><td>最小态</td><td>仅用黑桃和进度环表示当前局。另一项活动不属于本游戏。轻点纸牌入口恢复本局，长按展开。</td></tr>
 <tr><td>展开态与锁屏</td><td>点击活动主体或 Resume Game 走同一路由。设备锁定时按系统要求解锁，取消解锁则保持暂停。收牌、计时和步数只读，不能在锁屏移动牌或撤销。</td></tr>
 <tr><td>通关</td><td>停止计时，展示 You Win!、最终成绩和 52/52，去掉恢复入口。若结束卡片仍可见，点击进入本期日历；不重开、不重复发奖。系统可能直接移除已结束的活动。</td></tr>
-<tr><td>设置与说明</td><td>Settings → Live Activities → Daily Challenge，游戏内默认开启，受系统授权约束。About Live Activities 展示紧凑态及锁屏示例，示例不可开局。左上角返回设置并保留滚动位置。</td></tr>
+<tr><td>设置与说明</td><td>Settings → iOS Features → Live Activities 详情 → Daily Challenge，游戏内默认开启，受系统授权约束。详情页合并开关及说明，展示紧凑态及锁屏示例，示例不可开局。左上角返回设置并保留滚动位置。</td></tr>
 </tbody></table></section>
 <section id="rules"><h2>03　状态与计时</h2>
 <div class="path"><b>首次有效操作</b> → <b>离开时保存并暂停</b> → <b>验证并恢复</b> → <b>通关结束</b></div>
 <table><tbody>
-<tr><td>等待开局</td><td>打开日历、浏览设置、进入发牌界面、无效点击均不创建活动。每日挑战第一步有效操作后，在前台检查开关与权限，每个尝试最多创建一条。经典局不创建。</td></tr>
-<tr><td>离开游戏</td><td>失去活动状态时遮挡牌局、停止累计有效用时，保存牌序、历史、步数、四组收牌及计时快照，更新活动。连续收到 inactive、background 时只暂停一次。回消息、锁屏和接听电话期间不计时。</td></tr>
+<tr><td>等待开局</td><td>打开日历、浏览设置、进入发牌界面、无效点击均不创建活动。每日挑战第一步有效操作后，在前台检查开关与权限，同一时刻最多一条有效活动。经典局不创建。</td></tr>
+<tr><td>离开游戏</td><td>失去活动状态时遮挡牌局、停止累计有效用时，保存牌序、历史、步数、四组收牌及计时快照，更新活动。连续收到 inactive、background 时只暂停一次。回消息、锁屏、来电、系统认证、控制中心及通知中心均暂停。无牌可移时遮挡停表，返回日历结束展示并保留进度。Magic 局仍展示，结算不参榜。</td></tr>
 <tr><td>恢复</td><td>冷启动和前台唤醒共用校验。先保存当前其他牌局，再核对挑战期次、尝试 ID 和有效存档。牌桌恢复且可操作后才继续计时；重复点击不能二次启动计时器。已在原局则仅聚焦。</td></tr>
-<tr><td>通关与重玩</td><td>由游戏结算模块提供最终成绩。首次通关点亮今日奖章，通知小组件刷新，按资格提交排名。重玩同日牌局使用新尝试 ID，不重复打卡。使用 Magic 仍可显示活动和打卡，但该局不参榜。</td></tr>
-<tr><td>切局或放弃</td><td>切到其他牌局、确认放弃或 Replay 前结束旧活动。切局保留独立存档，放弃按原游戏流程处理。旧链接不可覆盖新尝试。关闭实时活动不改变暂停规则。</td></tr>
-<tr><td>换期</td><td>以排行榜与小组件共用的 periodID 为准。过期局停止展示，不能继续、重玩、打卡或参榜。点击过期链接、无效存档或已结束局时回今日日历，禁止自动覆盖存档。历史记录只读。</td></tr>
-<tr><td>关闭与超时</td><td>用户关闭开关或移除展示时保留游戏进度，本局不自动反复弹出。建议暂停满 30 分钟后让展示失效，当前期次内仍可从游戏继续。30 分钟为建议值，不能保证系统届时立即移除。</td></tr>
+<tr><td>通关与重玩</td><td>由游戏结算模块提供最终成绩。首次通关点亮今日皇冠，通知小组件刷新，按资格提交排名。重玩同日牌局使用新尝试 ID，不重复打卡。使用 Magic 仍可显示活动和打卡，但该局不参榜。</td></tr>
+<tr><td>切局或放弃</td><td>切到其他牌局、确认放弃或 Restart / Play Again 前结束旧活动。切局保留独立存档，放弃按原游戏流程处理。旧链接不可覆盖新尝试。关闭实时活动不改变暂停规则。</td></tr>
+<tr><td>换期</td><td>以排行榜与小组件共用的 periodID 为准。UTC 00:00 结束旧活动。前台旧局可在原桌打完，不再创建活动、打卡或参榜。后台旧局不可恢复。换日前已确认自动通关的按原期结算。点击过期链接、无效存档或已结束局时回今日日历，禁止自动覆盖存档。历史记录只读。</td></tr>
+<tr><td>关闭与超时</td><td>关闭开关、禁用权限或手动移除均保留进度。手动移除后本次尝试不自动重建。暂停满 30 分钟展示失效，系统可能延迟移除。因超时或切局结束后，回到同期有效局并再次有效操作可重建。新尝试独立判断。</td></tr>
 </tbody></table>
 <h3>用一局数据对照三处显示</h3>
 <p>四个收牌区从 A 计到 K，空位为 0。示例 8♠、6♥、9♣、9♦ 合计 32/52，进度约 61.5%。撤销导致收牌回退时同步减少，不能用历史最大值。暂停 2 分钟后，回到牌桌仍为 03:27、86 步。再玩 91 秒、增加 30 步，结算为 04:58、116 步。</p>
@@ -53,7 +53,7 @@
 <tr><td>动态快照</td><td><code>ContentState</code> 传递 phase、elapsedSeconds、moves、foundations、revision。花色顺序固定为黑桃、红桃、梅花、方块。进度由四组数值相加计算。拒绝旧版本回调，完整牌序只留在本地存档中。</td></tr>
 <tr><td>计时与更新</td><td>用已累计有效时长加当前前台时间段计算，界面显示取整秒。暂停时输出静态时间，不能让锁屏时间继续走。合并连续变动，优先同步暂停、恢复和结束事件，无需每秒后台更新。</td></tr>
 <tr><td>深层链接</td><td>建议使用 <code>solitaire://daily/resume?periodID=…&amp;attemptID=…</code>。只接受已知路由，链接不传牌序和成绩。以本地状态校验期次与尝试，禁止通过 URL 恢复旧局。</td></tr>
-<tr><td>结束与过期</td><td>暂停时建议把 <code>staleDate</code> 设为暂停期限与换期时刻中较早者。过期标志只说明内容失效，不能替代 <code>end</code>。过期界面隐藏恢复按钮，改为 Open Solitaire。App 可执行时校验并结束。通关时提交最终内容并结束，锁屏短暂保留由系统调度。</td></tr>
+<tr><td>结束与过期</td><td>暂停时把 <code>staleDate</code> 设为暂停期限与换期时刻中较早者。过期标志只说明内容失效，不能替代 <code>end</code>。过期界面隐藏恢复按钮，改为 Open Solitaire。App 可执行时校验并结束。通关时提交最终内容并结束，锁屏短暂保留由系统调度。</td></tr>
 <tr><td>素材适配</td><td>黑色岛体和系统控件由 iOS 提供。3 倍 PNG 坐标以屏幕左上角为原点，排除手机边框；按系统区域布局，不能照搬绝对坐标。顶牌复用 D5 牌面，空位显示占位轮廓。动态文字、百分比与数字由客户端绘制。</td></tr>
 </tbody></table>
 <div class="links"><span>Apple 官方文档</span><a href="https://developer.apple.com/design/human-interface-guidelines/live-activities">展示规范 ↗</a><a href="https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities">创建与更新 ↗</a><a href="https://developer.apple.com/documentation/activitykit/activitycontent/staledate">失效时间 ↗</a><a href="https://developer.apple.com/documentation/widgetkit/dynamicisland">灵动岛 ↗</a></div></section>
@@ -63,10 +63,10 @@
 <tr><td>暂停与解锁</td><td>消息切换、来电、锁屏各暂停 120 秒。长按、取消解锁及反复切换不增加时间或步数。返回后牌序、收牌和剩余辅助次数一致。</td></tr>
 <tr><td>活动布局</td><td>核对单活动、多活动、展开、无灵动岛设备、常亮显示、大字体及一小时以上计时。检查遮挡、截断、VoiceOver 朗读与真实点击范围。</td></tr>
 <tr><td>重复与过期</td><td>测试冷启动、连续点击、切局、系统移除、换期和过期快照。最多一条有效活动，不能恢复上一期或重复结算。</td></tr>
-<tr><td>联动</td><td>自动收尾结束后显示 52/52，时间及步数与结算一致。Magic 局点亮今日奖章但不提交。重玩不增加打卡天数。</td></tr>
+<tr><td>联动</td><td>自动收尾结束后显示 52/52，时间及步数与结算一致。Magic 局点亮今日皇冠但不提交。重玩不增加打卡天数。</td></tr>
 </tbody></table>
-<p class="pending">待确认　后台展示建议保留 30 分钟。通关后的实际展示时长、系统授权提示及不同设备的布局需在真机上确认。</p></section>
+<p class="pending">暂停展示期限为 30 分钟。旧版设置图仅回溯，<a class="inline" href="assembly.html#quicksettings">以统一设置稿为准 ↗</a>。详情页待补图。通关后的实际展示时长、系统授权提示及不同设备的布局需在真机上确认。</p></section>
 </article></main>
 <dialog id="zoomArt"><button aria-label="关闭">×</button><img alt=""></dialog>
-<script>const scenes=[]</script><script src="live-scenes.js"></script><script src="live.js"></script></body></html>
+<script>const scenes=[]</script><script src="live-scenes.js"></script><script src="live.js?v=24"></script></body></html>
 
