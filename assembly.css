@@ -51,3 +51,5 @@ summary{cursor:pointer;color:var(--mint);font-size:13px}
 .widget #viewer{max-width:min(var(--widget),680px);padding:18px;border:1px solid #314039;background:radial-gradient(ellipse at 35% 20%,#214537,#12211f);border-radius:22px}
 .widget .stage img{aspect-ratio:auto;max-height:65vh;object-fit:contain;box-shadow:none}
 #full.actual{width:var(--native,900px)}#full:not(.actual){width:auto;height:auto;max-height:100%}
+
+.liveScene #viewer{max-width:calc(max(460px,100dvh - 244px) * 418 / 872)}.liveScene .stage img{aspect-ratio:418/872;box-shadow:none}#pages a[href^="#live"] img{object-fit:contain;border:none}

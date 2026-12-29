@@ -16,7 +16,8 @@ const added=[...rail.querySelectorAll('a')].filter(a=>scenes.find(s=>s.id===a.ha
 const label=t=>Object.assign(document.createElement('strong'),{textContent:t})
 const widgets=added.filter(a=>a.hash.startsWith('#widget'))
 widgets.forEach(a=>a.classList.add('widgetThumb'))
-rail.prepend(label('打卡小组件 · iOS'),...widgets,label('每日排行榜 · iOS'),...added.filter(a=>!widgets.includes(a)),label('原版与改版对比'))
+const live=added.filter(a=>a.hash.startsWith('#live'))
+rail.prepend(label('实时活动 · iOS'),...live,label('打卡小组件 · iOS'),...widgets,label('每日排行榜 · iOS'),...added.filter(a=>!widgets.includes(a)&&!live.includes(a)),label('原版与改版对比'))
 const local=new Map()
 window.assemblyLocal=(id,imgs)=>{
  local.set(id,imgs)
@@ -37,8 +38,9 @@ function render(){
  current=scenes.find(s=>s.id===location.hash.slice(1))||scenes[0]
  const s=current
  const single=!!s.concept
+ document.querySelector('.showroom').classList.toggle('liveScene',!!s.live)
  document.querySelector('.showroom').classList.toggle('widget',!!s.widget&&!s.guide)
- document.querySelector('.notes dd').textContent=s.widget?s.width+' × '+s.height+' px':'900 × 1600 px'
+ document.querySelector('.notes dd').textContent=s.width?s.width+' × '+s.height+' px':'900 × 1600 px'
  $('viewer').style.setProperty('--widget',s.width+'px')
  $('full').style.width=''
  $('full').style.setProperty('--native',(s.width||900)+'px')
@@ -47,7 +49,7 @@ function render(){
  $('switchImg').hidden=single
  $('newFile').textContent=single?'↓ 概念稿 PNG':'↓ 改版后 PNG'
  document.querySelector('.notes dl dd:last-child').textContent=single?'静态概念稿':'静态目标稿'
- document.querySelector('.stamp').textContent=s.widget?'D5  /  iOS 打卡小组件':single?'D5  /  iOS 每日排行榜':'D5  /  交付参考'
+ document.querySelector('.stamp').textContent=s.live?'D5 / iOS 实时活动':s.widget?'D5  /  iOS 打卡小组件':single?'D5  /  iOS 每日排行榜':'D5  /  交付参考'
  document.querySelectorAll('#pages a').forEach(a=>{
   if(a.hash==='#'+s.id){
    a.setAttribute('aria-current','page')
@@ -55,7 +57,7 @@ function render(){
    else if(a.offsetTop-rail.offsetTop+65>rail.scrollTop+rail.clientHeight||a.offsetTop-rail.offsetTop<rail.scrollTop)rail.scrollTop=a.offsetTop-rail.offsetTop-40
   }else a.removeAttribute('aria-current')
  })
- $('section').textContent=String(scenes.filter(a=>!!a.concept===single&&!!a.widget===!!s.widget&&!!a.guide===!!s.guide).indexOf(s)+1).padStart(2,'0')+' / '+s.group
+ $('section').textContent=String(scenes.filter(a=>!!a.concept===single&&!!a.widget===!!s.widget&&!!a.guide===!!s.guide&&!!a.live===!!s.live).indexOf(s)+1).padStart(2,'0')+' / '+s.group
  $('title').textContent=s.title
  document.title=s.title+' · 拼装效果 · Solitaire'
  $('source').textContent=s.source
@@ -64,13 +66,17 @@ function render(){
  if(single)$('method').textContent='排名和成绩为示例。Game Center 认证、数据与交互待实机验证。点击编号可在资源库查看和导出。'
  $('summary').textContent='关联素材编号（'+s.refs.length+'）'
  $('parts').innerHTML=s.refs.map(([id,label])=>`<div><a href="index.html#${id}"><code>#${id}</code>${label} ↗</a></div>`).join('')
- if(s.guide){
+ if(s.live){
+ $('method').textContent='393 × 852 pt 屏幕示意，含外框导出。素材坐标以屏幕左上角为原点。系统布局与时间表现待实机验证。'
+ $('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="index.html#liveui">实时活动新增素材 ↗</a><a class="allDaily" href="live.html#'+s.id+'">演示此状态 ↗</a>')
+ }else if(s.guide){
  $('method').textContent='英文静态稿。示例名称为 Solitaire，系统菜单以实际版本为准。'
  $('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="widgets.html#guide">设置与添加指南演示 ↗</a>')
  }else if(s.widget){
  $('method').textContent=s.canvas.join(' × ')+' pt · 3 倍静态稿。请按系统分配尺寸适配，数据为示例，WidgetKit 刷新与跳转待实机验证。'
  $('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="index.html#widgetui">查看小组件新增素材 ↗</a><a class="allDaily" href="widgets.html#flow">打卡功能与交互 ↗</a>')
  }else if(single)$('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="index.html#dailyui">查看全部新增素材 ↗</a><a class="allDaily" href="ios.html#flow">排行榜功能与交互 ↗</a>')
+ if(s.id==='personal'||s.id==='settings')$('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="live.html#livesettings">实时活动设置 ↗</a>')
  if(s.id==='personal'||s.id==='settings')$('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="widgets.html#guide">iOS 小组件设置入口 ↗</a>')
  $('parts').scrollTop=0
  for(const side of single?['after']:['before','after']){
