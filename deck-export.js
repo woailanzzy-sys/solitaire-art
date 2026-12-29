@@ -26,6 +26,10 @@ function zip(files){
  return new Blob([...data,...central,record([0x06054b50],0,0,files.size,files.size,[centralSize],[start],0)],{type:'application/zip'})
 }
 function mapping(rows,assets){
+ if(rows.some(r=>r.added)){
+  const table=[['编号','名称','处理方式','原图','改版后或新增','原图尺寸','成品尺寸','倍率','画布左上X','画布左上Y','使用说明'],...rows.map(r=>[r.code,r.name,r.added?'新增':r.reuse?'原样复用':'已改版',r.added?'':'before/'+assets[r.code].file,(r.added?'daily-ui/':'after/')+assets[r.code].file,r.oldSize,r.newSize,r.added?2:'',r.meta?.x,r.meta?.y,r.meta?.source])]
+  return '\ufeff'+table.map(row=>row.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\r\n')
+ }
  if(rows.every(r=>r.kind==='原包文件')){
   const table=[['编号','名称','原始文件','改版前','改版后','改版前尺寸','改版后尺寸','处理方式'],...rows.map(r=>[r.code,r.name,assets[r.code].file,'before/'+assets[r.code].file,'after/'+assets[r.code].file,r.oldSize,r.newSize,r.reuse?'原样复用':'已改版'])]
   return '\ufeff'+table.map(row=>row.map(x=>'"'+x.replaceAll('"','""')+'"').join(',')).join('\r\n')
@@ -36,6 +40,10 @@ function mapping(rows,assets){
 function bundle(rows,assets,mode='all'){
  const files=new Map(),decode=s=>s instanceof Uint8Array?s:Uint8Array.from(atob(s),v=>v.charCodeAt(0))
  for(const r of rows){
+  if(r.added){
+   files.set('daily-ui/'+assets[r.code].file,decode(r.after))
+   continue
+  }
   if(r.kind==='原包文件'){
    for(const side of ['before','after'])if(mode==='all'||mode===side)files.set(side+'/'+assets[r.code].file,decode(r[side]))
    continue
@@ -47,6 +55,7 @@ function bundle(rows,assets,mode='all'){
   if(r.layer&&mode==='source'&&r.kind!=='原包组件参考图')files.set('source/'+r.code+'-ref.png',decode(r.before))
   if(mode==='all'||mode==='source')for(const id of r.ids)files.set('source/'+assets[id].file,decode(assets[id].data))
  }
+ if(mode==='all'&&rows.some(r=>r.added))files.set('daily-ui/manifest.json',enc.encode(JSON.stringify({canvas:[900,1600],scale:2,parts:rows.filter(r=>r.added).map(r=>r.meta)},null,2)))
  if(mode==='all')files.set('mapping.csv',enc.encode(mapping(rows,assets)))
  return zip(files)
 }

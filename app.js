@@ -1,4 +1,4 @@
-const imagesLoaded={},requests={}
+for(const [id,b] of Object.entries(dailyImages))images[id]='data:image/png;base64,'+b;const imagesLoaded={},requests={}
 function ensureImage(id){
  if(images[id])return Promise.resolve(images[id])
  const n=groupOf[id]
@@ -29,7 +29,7 @@ function watchGrid(){
  document.querySelectorAll('.thumb img').forEach(img=>images[img.dataset.image]?hydrate(img):watcher.observe(img))
 }
 function viewImage(a){
- if(deck?.info(a)){
+ if(!a.added&&deck?.info(a)){
   const img=$('large')
   delete img.dataset.image
   img.onclick=null
@@ -57,7 +57,7 @@ box:'M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10'}
 const icon=k=>'<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>'
 document.querySelectorAll('[data-i]').forEach(i=>i.innerHTML=icon(i.dataset.i))
 let deck=window.inlineDeck
-const src=a=>a.virtual?deck.preview(a):images[a.id],find=id=>items.find(a=>a.id===String(id)),icons=['grid','card','stack','diamond','toggle','gift','image','spark','book','box']
+const src=a=>a.added?"data:image/png;base64,"+dailyImages[a.id]:a.virtual?deck.preview(a):images[a.id],find=id=>items.find(a=>a.id===String(id)),icons=['grid','card','stack','diamond','toggle','gift','image','spark','book','box']
 document.querySelector('.fan').innerHTML=[428,524,712,509,499].map((id,i)=>'<img alt="" style="--n:'+(i-2)+'" src="'+src(find(id))+'">').join('')
 $('size').innerHTML=icon('box')+(items.reduce((s,a)=>s+a.bytes,0)/1048576).toFixed(2)+' MB'
 let cat=0,result=[],current
@@ -96,13 +96,17 @@ $('results').onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('article'))e.tar
 function show(i){
  current=(i+result.length)%result.length
  const a=result[current]
- if(deck?.info(a)&&!originalPairs[a.id].after){$('tip').textContent='该资源正在加载，请稍后再试。';return}
+ if(!a.added&&deck?.info(a)&&!originalPairs[a.id].after){$('tip').textContent='该资源正在加载，请稍后再试。';return}
  $('position').textContent=(current+1)+' / '+result.length
  viewImage(a);$('large').alt=a.label
  $('large').className='';$('zoom').textContent='原始尺寸'
  $('details').innerHTML=`<h2>${a.label}</h2><small>#${a.id}　/　${a.category}</small><p>文件名</p>${a.file}<p>图片规格</p>${a.width} × ${a.height} px　 PNG　 ${(a.bytes/1024).toFixed(2)} KB<p>APK 内路径</p>${a.source}`
  $('download').download=a.file
  deck?.show(a)
+ if(a.added){
+  $('details').innerHTML=$('details').innerHTML.split('<p>APK')[0]+'<p>900 × 1600 画布 · 2 倍透明 PNG</p>左上角 ('+a.x+', '+a.y+') · 显示 '+a.width/2+' × '+a.height/2+' px<p>拼装说明</p>'+a.source+'<p>关联页面</p>'+a.scenes.map(id=>'<a style="color:var(--mint)" href="assembly.html#'+id+'">'+({rankcalendar:'日历',rankwin:'已登录结算',ranking:'每日排行榜',ranksignin:'全屏登录 V2',rankguest:'未登录结算'})[id]+' ↗</a>').join('　')
+  $('download').textContent='下载透明 PNG'
+ }
  if(!$('detail').open)$('detail').showModal()
 }
 
@@ -123,7 +127,7 @@ document.onkeydown=e=>{
 }
 $('export').onclick=()=>{
  const link=document.createElement('a')
- link.href=URL.createObjectURL(new Blob([JSON.stringify(result.map(a=>({...a,localPath:a.path,paired:deck?.info(a)})),null,2)],{type:'application/json'}))
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(result.map(a=>({...a,localPath:a.added?a.path:a.virtual?null:src(a),paired:deck?.info(a)})),null,2)],{type:'application/json'}))
  link.download='Solitaire-'+groups[cat]+'-'+result.length+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
 }
 deck?.init(render)

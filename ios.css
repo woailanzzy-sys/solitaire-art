@@ -1,0 +1,42 @@
+header nav{overflow:auto;white-space:nowrap;min-width:0}nav>*,.brand{flex-shrink:0}
+.ios{display:grid;grid-template-columns:180px minmax(0,1fr);gap:3vw;align-items:start;padding:32px 0 90px}
+.ios article{display:block;overflow:visible;background:none;border:none;padding:0;cursor:auto;border-radius:0;min-width:0;transform:none!important;box-shadow:none!important}
+.tree{position:sticky;top:20px;background:none;padding:0;border:0;width:auto}.tree h2{font-size:21px;margin:0 0 20px}
+.tree summary{font-weight:600;cursor:pointer;padding:10px 0;color:#e0e8ed}.tree .leaf{margin:6px 0 25px 12px;background:#16382f;border:1px solid #275949;color:var(--mint);padding:11px 19px;border-radius:9px;font-weight:600}
+.toc{border-top:1px solid var(--line);padding-top:19px}.toc small{color:#92a4b2}.toc a{margin-top:17px;color:#c6cfd6}.toc a:hover{color:var(--mint)}
+.crumb{font-weight:600;color:var(--mint);font-size:13px;letter-spacing:.8px}
+.heading,.links,#refs,.seg,.calc,#actions,.cap{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.heading,.cap{justify-content:space-between}
+.ios h1{font-size:32px;letter-spacing:0;margin:10px 0}.ios h1 span{font-size:19px;color:#a1b0ba;font-weight:500;margin-left:9px}
+.ios p,.ios li{line-height:1.85;color:#c4cfd7;margin:8px 0}.ios .lead{font-size:16px;margin:0 0 18px}
+.ios section{padding:24px 0 30px;border-top:1px solid var(--line);scroll-margin:12px}
+.ios section h2{font-size:21px;margin:0 0 18px}.ios h3{font-size:17px;margin:26px 0 12px;color:#ecf5f1}.ios h2 small{font-size:13px;color:#99acb6;font-weight:400;margin-left:12px;display:inline-block}
+.ios button,.cta{padding:9px 14px;background:#253139;border-radius:8px;font-weight:600}
+.ios button:hover,.links a,#refs a,.cap button{color:var(--mint)}
+.ios .cta,.ios button[aria-pressed=true],#actions button:first-child{background:var(--mint);color:#072c20}
+#gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+#gallery figure{margin:0;min-width:0}#gallery button{background:transparent;padding:0}#gallery .art{width:100%}
+#gallery img,#screen img{width:100%;display:block;border-radius:12px;box-shadow:0 5px 18px #0004}
+#gallery img{cursor:zoom-in;border:1px solid #34534b}#gallery img:hover{border-color:var(--mint)}
+.cap{margin-top:10px;gap:4px}.cap button{font-size:12px}.cap b{font-weight:600}
+.links{margin-top:20px;gap:12px 24px;color:#a6b6c0;font-size:13px}
+.demo,.calc{background:#171e23;border:1px solid #2b3b40;border-radius:16px;padding:22px}
+.demo{display:grid;grid-template-columns:minmax(235px,310px) minmax(0,1fr);align-items:center;gap:4%}
+#screen{position:relative}#screen .hot{position:absolute;background:transparent;border:2px dashed #ffe292bb;border-radius:50px;padding:0}
+#screen .hot:hover,#screen .hot:focus{background:#ffdf7e44;border-color:#ffeaad}
+.seg{margin:0 0 12px}.instructions{min-width:0}.instructions h3{font-size:21px;margin:18px 0 6px}
+#actions{margin:18px 0}#trail{font-size:13px;color:#abc0c6}#refs{padding-top:14px;border-top:1px solid #34404a;margin-top:16px;font-size:13px}
+.ios table{width:100%;border-collapse:collapse;line-height:1.75;color:#cbd6dd}
+.ios th,.ios td{padding:13px 16px;vertical-align:top;border-bottom:1px solid #2c3840;text-align:left;overflow-wrap:anywhere}
+.ios tr>*:first-child{width:22%;font-weight:600;color:#eff7fb}.ios th,.ios tbody tr:nth-child(odd){background:#181f25}
+.ios th{color:var(--mint)!important;background:#17322d}
+.calc label{display:grid;gap:8px;color:#ccd7de}.calc input{width:136px;border:1px solid #40535e;border-radius:7px;background:#0f171b;padding:10px}.calc output{color:var(--mint);line-height:1.9;white-space:pre-line;margin-left:8px}
+.ios code,.ios pre{color:#9de9cb;font:14px/1.8 Consolas,monospace;overflow-wrap:anywhere}.ios pre{padding:18px;background:#0b231e;border-radius:12px;white-space:pre-wrap}.ios .pending{color:#ffda98;padding:14px;background:#28251e;border-radius:10px;margin-top:18px}
+#zoomArt{width:fit-content;max-width:95vw;border:none;padding:0;max-height:94dvh;background:#111;border-radius:12px}
+#zoomArt img{display:block;max-width:94vw;max-height:94dvh}
+#zoomArt button{position:absolute;right:8px;top:8px;border-radius:50%;width:38px;height:38px;justify-content:center;font-size:26px;background:#021915d9}
+@media(max-width:1150px){.ios{grid-template-columns:145px minmax(0,1fr)}#gallery{gap:8px}.cap{font-size:13px}.demo{grid-template-columns:245px minmax(0,1fr)}}
+@media(max-width:900px){.ios{display:block;padding-top:16px}.tree{display:flex;align-items:center;gap:16px;position:static;margin-bottom:20px}.tree h2{margin:0}.tree details[open] .leaf,.tree summary{display:inline-flex;margin:0}.tree details:not([open]) .leaf,.toc,.crumb{display:none}.tree summary{margin-right:14px}#gallery{display:flex;overflow:auto;gap:14px;padding-bottom:10px}#gallery figure{flex:0 0 185px}}
+@media(max-width:650px){.demo{display:block;padding:13px}#screen{max-width:238px;margin:0 auto 18px}.ios h1{font-size:24px}.ios h1 span{display:block;margin:0;font-size:14px}.ios h2 small{display:block;margin:6px 0 0}.ios td,.ios th{padding:9px}.ios tr>*:first-child{width:27%}.calc{padding:10px}.calc input{max-width:32vw}.ios .lead{font-size:14px}.ios button{font-size:13px;padding:9px}.ios .tree{display:flex}}
+.ios h3{display:block}.tree summary{list-style:disclosure-closed}.tree details[open] summary{list-style:disclosure-open}
+@media(max-width:900px){.tree details[open] .leaf{display:inline-flex}.tree summary:after{content:" ▾";margin-left:6px}.tree details[open] summary:after{content:" ▴"}}
