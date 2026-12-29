@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>每日挑战打卡小组件 · iOS版 V1.0 · Solitaire 美术工作台</title>
-<link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="ios.css?v=24"><link rel="stylesheet" href="widgets.css?v=21"></head>
+<link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="ios.css?v=27"><link rel="stylesheet" href="widgets.css?v=21"></head>
 <body><header><div class="wrap bar"><a class="brand" href="index.html"><b>♠</b>Solitaire <span>美术工作台</span></a>
 <nav><a href="index.html">资源库</a><a href="assembly.html">拼装效果</a><a class="active" href="overview.html" aria-current="page">iOS版</a><a href="design/index.html?v=D5-1.1">设计规范</a><a href="history.html">版本记录</a></nav></div></header>
 <main class="wrap ios">
-<aside class="tree"><h2>iOS版</h2><details open><summary>V1.0</summary><a class="leaf" href="overview.html">功能总览与通用规则</a><a class="leaf" href="ios.html">排行榜</a><a class="leaf" href="#widgets" aria-current="page">每日挑战打卡小组件</a><a class="leaf" href="live.html">实时活动</a><a class="leaf" href="quick.html">快捷入口</a><a class="leaf" href="duo.html">iPhone Duo 适配</a><a class="leaf" href="welcome.html">三步新手引导</a></details>
+<aside class="tree"><h2>iOS版</h2><details open><summary>V1.0</summary><a class="leaf" href="overview.html">功能总览与通用规则</a><a class="leaf" href="welcome.html">三步新手引导</a><a class="leaf" href="#widgets" aria-current="page">每日挑战打卡小组件</a><a class="leaf" href="quick.html">快捷入口</a><a class="leaf" href="live.html">实时活动</a><a class="leaf" href="ios.html">排行榜</a><a class="leaf" href="duo.html">iPhone Duo 适配</a></details>
 <div class="toc"><small>本页目录</small><a href="#visual">01　视觉稿</a><a href="#guide">设置 · 添加指南</a><a href="#flow">02　交互流程</a><a href="#rules">03　连续打卡</a><a href="#kit">04　技术接入</a><a href="#test">05　验收清单</a></div></aside>
 <article id="widgets">
 <div class="crumb">iOS版　 /　 V1.0　 /　 每日挑战打卡小组件</div>
 <div class="heading"><h1>每日挑战打卡小组件 <span>Daily Challenge</span></h1><a class="cta" href="#flow">演示交互 ↓</a></div>
-<p class="lead">在桌面查看打卡进度，一键开始或继续今日挑战。当天通关点亮皇冠，历史日期仅供查看。</p><a class="rulelink" href="overview.html#matrix">对照四个功能的联动状态 ↗</a>
+<p class="lead">在桌面查看打卡进度，一键开始或继续今日挑战。当天通关点亮皇冠，历史日期仅供查看。</p><a class="rulelink" href="overview.html#matrix">查看六项功能联动演示 ↗</a>
 <section id="visual"><h2>01　视觉稿 <small>D5 v1.1　·　3 种尺寸 × 3 种状态</small></h2>
 <div id="matrix"></div>
 <div class="links"><span>点击图片放大，选择「演示」体验当前状态。</span><a href="#guide">设置中的添加指南 ↓</a><a href="index.html#widgetui">18 件素材与坐标 ↗</a><a href="design/index.html?v=D5-1.1">设计规范 ↗</a></div>
@@ -37,7 +37,7 @@
 <table><thead><tr><th>触发位置</th><th>进入游戏后的行为</th></tr></thead><tbody>
 <tr><td>小号整个组件</td><td>仅一个入口。未开始时 Play Today 加载本期固定牌局，进行中 Continue 恢复原牌序、步数与有效时间，已完成时 Completed 打开本期日历。</td></tr>
 <tr><td>中号与大号</td><td>奖杯、连续天数、主操作和其他空白区域与小号一致。点击整块周历或月历打开游戏内挑战日历，查看完成记录。只有今天可以开局或重玩。桌面不设置单个日期按钮。</td></tr>
-<tr><td>从经典局进入</td><td>冷启动先恢复数据再处理跳转。已在游戏中时先保存当前局，经典与每日存档分开。重复点击已在玩的当天挑战，返回原局，不重新发牌。</td></tr>
+<tr><td>从经典局进入</td><td>冷启动先恢复数据再处理跳转。已在游戏中时先保存当前局，经典与每日存档分开。未获皇冠时重复点击已在玩的当天挑战，返回原局，不重新发牌。</td></tr>
 <tr><td>存档或日期变化</td><td>进入时重新读取实际状态。旧期 Continue 不带入新一期，过期存档不可继续，历史皇冠保留。当前存档异常时保留原档并提示重试，不能直接覆盖存档。</td></tr>
 <tr><td>通关与返回</td><td>先保存打卡，再刷新小组件并沿用胜利结算。重复挑战不撤销已完成状态。退出挑战回到日历或原游戏入口，保留经典局。组件不直接登录、发奖或展示名次。</td></tr>
 </tbody></table>
@@ -61,7 +61,7 @@
 <h3>视觉与适配</h3>
 <p>设计参考为 158 × 158、338 × 158、338 × 354 pt，导出为 3 倍 PNG。按实际可用区域布局，系统裁切圆角，文字与日期动态渲染。中号显示周日至周六，大号按月份排 4–6 行。六行时先压缩间距，避免截断月底日期。保留日期、勾和文案区分状态，为 VoiceOver 提供状态、连续天数与操作说明。</p>
 <div class="links"><span>Apple 官方文档</span><a href="https://developer.apple.com/design/human-interface-guidelines/widgets">组件布局 ↗</a><a href="https://developer.apple.com/documentation/widgetkit/linking-to-specific-app-scenes-from-your-widget-or-live-activity">跳转 ↗</a><a href="https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date">刷新机制 ↗</a></div>
-</section>
+<h3>快照与真实进度</h3><p>首次从组件进入先处理目标，跳过本次引导。已完成优先于重玩存档。点击旧快照时重新核验 UTC 期次和本机存档，读取失败保留最后可信快照，提示重试，不新发牌。</p><p>改钟疑似跳期时不提前解锁。自动收尾跨日按满足条件时刻归属，刷新原日皇冠和新日状态。局中登录、换号、窗口开合不改连续天数。未安装可看教程，设备不支持时隐藏入口。</p><div class="links"><a href="overview.html#day">核对通用规则 ↗</a><a href="overview.html#qa">联合验收清单 ↗</a></div></section>
 <section id="test"><h2>05　验收清单 <small>静态视觉已确认 · 以下需 iOS 实机验收</small></h2>
 <table><thead><tr><th>场景</th><th>预期结果</th></tr></thead><tbody>
 <tr><td>三尺寸与三状态</td><td>逐一对照 9 张稿，检查整体入口、日历入口、浅色与深色、系统着色、长连续天数和大字体。小号不显示日历。</td></tr>
@@ -72,5 +72,3 @@
 </tbody></table></section></article></main>
 <dialog id="zoomArt"><button aria-label="关闭">×</button><img alt=""></dialog>
 <script>const scenes=[]</script><script src="widget-scenes.js"></script><script src="widgets.js?v=24"></script></body></html>
-
-

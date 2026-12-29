@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>iPhone Duo 适配 · iOS版 V1.0 · Solitaire</title>
-<link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="ios.css?v=24"><link rel="stylesheet" href="duo.css"></head>
+<link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="ios.css?v=27"><link rel="stylesheet" href="duo.css"></head>
 <body><header><div class="wrap bar"><a class="brand" href="index.html"><b>♠</b>Solitaire <span>美术工作台</span></a>
 <nav><a href="index.html">资源库</a><a href="assembly.html">拼装效果</a><a class="active" href="overview.html" aria-current="page">iOS版</a><a href="design/index.html?v=D5-1.1">设计规范</a><a href="history.html">版本记录</a></nav></div></header>
 <main class="wrap ios">
-<aside class="tree"><h2>iOS版</h2><details open><summary>V1.0</summary><a class="leaf" href="overview.html">功能总览与通用规则</a><a class="leaf" href="ios.html">排行榜</a><a class="leaf" href="widgets.html">每日挑战打卡小组件</a><a class="leaf" href="live.html">实时活动</a><a class="leaf" href="quick.html">快捷入口</a><a class="leaf" href="#duo" aria-current="page">iPhone Duo 适配</a><a class="leaf" href="welcome.html">三步新手引导</a></details>
+<aside class="tree"><h2>iOS版</h2><details open><summary>V1.0</summary><a class="leaf" href="overview.html">功能总览与通用规则</a><a class="leaf" href="welcome.html">三步新手引导</a><a class="leaf" href="widgets.html">每日挑战打卡小组件</a><a class="leaf" href="quick.html">快捷入口</a><a class="leaf" href="live.html">实时活动</a><a class="leaf" href="ios.html">排行榜</a><a class="leaf" href="#duo" aria-current="page">iPhone Duo 适配</a></details>
 <div class="toc"><small>本页目录</small><a href="#visual">01　七种布局</a><a href="#preview">02　切换预览</a><a href="#layout">03　布局计算</a><a href="#flow">04　交互与联动</a><a href="#qa">05　设备验收</a></div></aside>
 <article id="duo"><div class="crumb">iOS版　 /　 V1.0　 /　 iPhone Duo</div>
 <div class="heading"><h1>iPhone Duo 适配</h1><a class="cta" href="#preview">切换牌局预览 ↓</a></div>
@@ -37,7 +37,7 @@
 <tr><td>日历与排行榜</td><td>宽屏可并列显示日历和今日详情，榜单与本人最佳同理。窄屏保留当前详情、月份、滚动位置和返回来源。前台换日可完成旧局但不打卡、不参榜，后台旧局失效。自动收尾按满足通关条件的时刻判定。</td></tr>
 <tr><td>弹窗与认证</td><td>New Game、Magic、重开确认及胜利弹窗放在一个可用区域内，空间不足时内容可滚动。系统认证由系统呈现。开合不重新请求认证，不重复认领、发奖或提交成绩。</td></tr>
 <tr><td>桌面与锁屏入口</td><td>小组件与快捷按钮先保存原局再按目标跳转。实时活动绑定同一期与尝试，不能因换屏重复创建。过期链接回今日日历。沿用系统提供的活动位置，不复刻普通 iPhone 的居中岛体。</td></tr>
-</tbody></table><div class="links"><a href="overview.html#day">换日与自动收尾 ↗</a><a href="live.html#rules">实时活动 ↗</a><a href="quick.html#rules">快捷入口 ↗</a><a href="widgets.html#flow">小组件 ↗</a><a href="ios.html#rules">排行榜 ↗</a></div></section>
+</tbody></table><div class="links"><a href="overview.html#day">换日与自动收尾 ↗</a><a href="live.html#rules">实时活动 ↗</a><a href="quick.html#rules">快捷入口 ↗</a><a href="widgets.html#flow">小组件 ↗</a><a href="ios.html#rules">排行榜 ↗</a></div><h3>六项功能共用的窗口状态</h3><p>七种布局切换复用场景状态。保留引导页码、选牌、撤销栈、计时、attemptID 与当前认证请求。不重新消费小组件或快捷入口，不重建活动。仅失去交互时遮牌、存档并暂停。</p><p>落牌前开合回原位不计步，已提交动作仅计一次。自动收尾中保留完成时刻及收牌进度，胜利页不重复发奖、提交或认领。切后台跨期按 UTC 规则复核，普通窗口沿用 D5。</p><div class="links"><a href="overview.html#system">核对通用规则 ↗</a><a href="overview.html#qa">联合验收清单 ↗</a></div></section>
 <section id="qa"><h2>05　设备验收 <small>静态稿已确认 · 原生交互待验证</small></h2>
 <div id="poseChecks"></div>
 <p>在 Xcode 和真机上双向切换全部形态。另测大字号、左手模式、相机启用、最长牌列、拖牌中开合、认证取消和跨日自动收尾。记录切换前后尝试 ID、牌序、收牌数、有效时间、步数与活动数量。备忘录、设备边框与阴影只用于场景演示。</p>
