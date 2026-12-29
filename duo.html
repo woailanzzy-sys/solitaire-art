@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iPhone Duo 适配 · iOS版 V1.0 · Solitaire</title>
+<link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="ios.css?v=24"><link rel="stylesheet" href="duo.css"></head>
+<body><header><div class="wrap bar"><a class="brand" href="index.html"><b>♠</b>Solitaire <span>美术工作台</span></a>
+<nav><a href="index.html">资源库</a><a href="assembly.html">拼装效果</a><a class="active" href="overview.html" aria-current="page">iOS版</a><a href="design/index.html?v=D5-1.1">设计规范</a><a href="history.html">版本记录</a></nav></div></header>
+<main class="wrap ios">
+<aside class="tree"><h2>iOS版</h2><details open><summary>V1.0</summary><a class="leaf" href="overview.html">功能总览与通用规则</a><a class="leaf" href="ios.html">排行榜</a><a class="leaf" href="widgets.html">每日挑战打卡小组件</a><a class="leaf" href="live.html">实时活动</a><a class="leaf" href="quick.html">快捷入口</a><a class="leaf" href="#duo" aria-current="page">iPhone Duo 适配</a></details>
+<div class="toc"><small>本页目录</small><a href="#visual">01　七种布局</a><a href="#preview">02　切换预览</a><a href="#layout">03　布局计算</a><a href="#flow">04　交互与联动</a><a href="#qa">05　设备验收</a></div></aside>
+<article id="duo"><div class="crumb">iOS版　 /　 V1.0　 /　 iPhone Duo</div>
+<div class="heading"><h1>iPhone Duo 适配</h1><a class="cta" href="#preview">切换牌局预览 ↓</a></div>
+<p class="lead">D5 v1.1 · 七张完整设备稿已确认。所有稿件均为同一副每日挑战牌局，积分 00066、用时 00:12、步数 8。切换形态时只重排，不重开。</p>
+<section id="visual"><h2>01　七种布局 <small>选取缩略图查看对应操作与验收条件</small></h2>
+<div id="duoTabs"></div>
+<div class="duoDetail">
+<button id="zoomDuo" aria-label="放大当前确认稿"><img id="duoArtView" alt=""></button>
+<div id="duoText" aria-live="polite"></div></div>
+<div class="links"><a id="toAssembly">拼装效果与原图下载 ↗</a><a href="#preview" id="tryPose">查看此布局的两种牌局 ↓</a><a href="overview.html#save">通用存档与入口 ↗</a></div>
+</section>
+<section id="preview"><h2>02　切换预览 <small>经典牌局与每日挑战 · 仅演示排版</small></h2>
+<div class="seg" id="pose"></div><div class="seg" id="mode"></div>
+<div id="desk"><div id="frame"></div></div><p id="caption" aria-live="polite"></p>
+<p>深色带标出模拟的折叠预留区。此处仅展示游戏窗口，不含整机和邻窗。按钮与牌面不执行游戏操作。美术验收请使用上方确认稿。</p><a class="rulelink" href="#visual">回到当前布局确认稿 ↑</a></section>
+<section id="layout"><h2>03　布局计算 <small>先确定可用区域，再排牌，最后更新触控</small></h2>
+<table><tbody>
+<tr><td>窗口变化</td><td>读取当前窗口、安全区、大小类和 ReservedRegion，区分摄像头遮挡与折叠分区。以当前游戏窗口为准，分屏只处理本窗内的预留区。完全展开取消额外中缝。不要按机型、角度或概念稿像素硬编码。</td></tr>
+<tr><td>牌宽约束</td><td>扣除边距、系统区域和操作栏后得到净宽 W，列间距为 g。单区上限为 (W − 6g) / 7。左右分区取 (左净宽 − 3g) / 4 和 (右净宽 − 2g) / 3 中较小值。上下分区需同时容纳上区牌堆和下区七列。最终结合可用高度限宽，牌高始终为牌宽 × 172 / 117。</td></tr>
+<tr><td>长列与大字</td><td>先缩短背牌间距，保留明牌点数和花色。仍超高时只滚动牌列区域，拖到边缘可自动滚动。极窄时提供放大查看与点选辅助。按钮触控区至少 44 × 44 pt，标签适应系统字号。</td></tr>
+<tr><td>操作顺序</td><td>侧边自上而下、底部从左到右均为 Daily、Hint、New Game、Magic、Undo。空间不足优先显示 Hint 与 Undo，其余可从系统更多菜单访问。每项保留图标、文字和旁白标签。</td></tr>
+<tr><td>左手模式</td><td>确认稿为默认手持方式。左手模式移动发牌与废牌组合，收牌区让位，七列不反序。折叠时确保整组落在可用区内。操作栏跟随系统外沿，不因切换惯用手改变。</td></tr>
+</tbody></table><p>原生层与游戏层使用同一个窗口坐标系。若沿用 Flutter，需把可用矩形和像素比例传给游戏层。牌面、点击区域与拖动目标同时更新，避免显示已换位但触点仍在旧位置。</p></section>
+<section id="flow"><h2>04　交互与联动</h2>
+<table><thead><tr><th>事件</th><th>处理与返回</th></tr></thead><tbody>
+<tr><td>开合、旋转、分屏</td><td>快照保存 attemptID、种子、牌序、撤销栈、选择、收牌进度、步数、用时及 Magic 标记。按新区域重排后恢复当前牌桌或弹窗。仅尺寸变化不停表，不触发开局、结算或新活动。</td></tr>
+<tr><td>点选与拖动</td><td>点一次选中，再点合法目标完成移动，点原牌取消。形态变化时未提交的拖动回原位，不加步，保留可用的选择。已提交只结束动画，按原操作记一次。非法目标不得改变存档。</td></tr>
+<tr><td>失活与解锁</td><td>失活时先遮牌、冻结有效用时、保存原局并更新暂停快照。返回后校验 UTC 期次与尝试，解锁成功且牌桌可操作才续计。失活和后台连续回调只处理一次。</td></tr>
+<tr><td>日历与排行榜</td><td>宽屏可并列显示日历和今日详情，榜单与本人最佳同理。窄屏保留当前详情、月份、滚动位置和返回来源。前台换日可完成旧局但不打卡、不参榜，后台旧局失效。自动收尾按满足通关条件的时刻判定。</td></tr>
+<tr><td>弹窗与认证</td><td>New Game、Magic、重开确认及胜利弹窗放在一个可用区域内，空间不足时内容可滚动。系统认证由系统呈现。开合不重新请求认证，不重复认领、发奖或提交成绩。</td></tr>
+<tr><td>桌面与锁屏入口</td><td>小组件与快捷按钮先保存原局再按目标跳转。实时活动绑定同一期与尝试，不能因换屏重复创建。过期链接回今日日历。沿用系统提供的活动位置，不复刻普通 iPhone 的居中岛体。</td></tr>
+</tbody></table><div class="links"><a href="overview.html#day">换日与自动收尾 ↗</a><a href="live.html#rules">实时活动 ↗</a><a href="quick.html#rules">快捷入口 ↗</a><a href="widgets.html#flow">小组件 ↗</a><a href="ios.html#rules">排行榜 ↗</a></div></section>
+<section id="qa"><h2>05　设备验收 <small>静态稿已确认 · 原生交互待验证</small></h2>
+<div id="poseChecks"></div>
+<p>在 Xcode 和真机上双向切换全部形态。另测大字号、左手模式、相机启用、最长牌列、拖牌中开合、认证取消和跨日自动收尾。记录切换前后尝试 ID、牌序、收牌数、有效时间、步数与活动数量。备忘录、设备边框与阴影只用于场景演示。</p>
+<div class="links"><a href="https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo">Apple · 设计规范 ↗</a><a href="https://developer.apple.com/documentation/technologyoverviews/preparing-your-app-for-iphone-duo">Apple · 技术适配 ↗</a></div></section></article></main>
+<dialog id="zoomArt"><button aria-label="关闭">×</button><img alt=""></dialog>
+<script src="duo-scenes.js"></script><script src="duo-assets.js"></script><script src="duo.js"></script></body></html>

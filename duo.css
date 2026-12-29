@@ -1,0 +1,14 @@
+#desk{background:#0c1215;padding:12px;border-radius:18px}#frame{position:relative;margin:auto}#surface{background:#07432d url('design/assets/D-bg.png') center/cover;color:white;box-shadow:0 0 0 4px #333c40;border:3px solid #090f10;border-radius:28px;overflow:hidden}#surface{position:absolute;transform-origin:top left}#surface *{position:absolute}#surface img{display:block;object-fit:contain}#surface .playing{filter:drop-shadow(0 1px 1px #001e1e77)}#surface .rail,#surface .score{border-radius:25px;background:linear-gradient(#efffff26,#153c3940);border:1px solid #bcf8ed99;box-shadow:inset 1px 1px 3px #fff3,0 2px 4px #001a1955}#surface span{text-align:center;font:600 13px 'Segoe UI';white-space:nowrap}#surface .score{font-size:17px;line-height:36px;letter-spacing:.4px}#surface .fold{background:#0a171bba;box-shadow:0 0 14px #001b19aa}
+#duoTabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;margin-bottom:18px}
+#duoTabs button{background:#19262d;color:#e3edea;border:2px solid transparent;font-size:13px;padding:6px 6px 10px}
+#duoTabs button[aria-pressed=true]{border-color:var(--mint);background:#153c31;color:var(--mint)}
+#duoTabs img{width:100%;display:block;aspect-ratio:1.22;object-fit:contain;background:#ecece8;border-radius:5px;margin-bottom:9px}
+.duoDetail{display:grid;grid-template-columns:minmax(0,1fr) minmax(292px,33%);gap:24px;align-items:center}
+#zoomDuo{padding:0;cursor:zoom-in;overflow:hidden;background:#ecece8;border-radius:15px}
+#duoArtView{display:block;width:100%;max-height:58vh;object-fit:contain}
+#duoText small{color:#a9bfbd}#duoText h3{font-size:23px;margin:8px 0 16px}#duoText b{color:var(--mint)}#duoText p{margin:5px 0 12px;line-height:1.65}
+@media(max-width:1100px){#duoTabs{grid-template-columns:repeat(4,1fr)}#duoTabs img{max-height:92px}}
+@media(max-width:780px){.duoDetail{grid-template-columns:1fr;gap:14px}#duoTabs{display:flex;overflow:auto}#duoTabs button{flex:0 0 115px}#duoText h3{font-size:20px}}
+
+
+#duoTabs button{display:block;min-width:0;text-align:center}#zoomDuo{display:block;width:100%}

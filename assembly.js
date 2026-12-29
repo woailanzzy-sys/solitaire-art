@@ -1,3 +1,4 @@
+scenes.push(...duoScenes)
 scenes.push(...['settings','guidesmall','guidemedium','guidelarge'].map((name,i)=>({
  id:'widget'+name,widget:true,concept:true,guide:true,width:900,height:1600,group:'小组件添加指南',
  title:['设置 · 小组件入口','添加指南 · 小号','添加指南 · 中号','添加指南 · 大号'][i],
@@ -18,16 +19,22 @@ const widgets=added.filter(a=>a.hash.startsWith('#widget'))
 widgets.forEach(a=>a.classList.add('widgetThumb'))
 const live=added.filter(a=>a.hash.startsWith('#live'))
 const quick=added.filter(a=>a.hash.startsWith('#quick'))
-rail.prepend(label('快捷入口 · iOS'),...quick,label('实时活动 · iOS'),...live,label('打卡小组件 · iOS'),...widgets,label('每日排行榜 · iOS'),...added.filter(a=>!widgets.includes(a)&&!live.includes(a)&&!quick.includes(a)),label('原版与改版对比'))
+const duo=added.filter(a=>a.hash.startsWith('#duo'))
+rail.prepend(label('iPhone Duo · iOS'),...duo,label('快捷入口 · iOS'),...quick,label('实时活动 · iOS'),...live,label('打卡小组件 · iOS'),...widgets,label('每日排行榜 · iOS'),...added.filter(a=>!widgets.includes(a)&&!live.includes(a)&&!quick.includes(a)&&!duo.includes(a)),label('原版与改版对比'))
 const local=new Map()
 window.assemblyLocal=(id,imgs)=>{
- local.set(id,imgs)
+ local.set(id,imgs.map(b=>{
+  if(!b||!id.startsWith('duo'))return b
+  const raw=atob(b),bytes=new Uint8Array(raw.length)
+  for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i)
+  return URL.createObjectURL(new Blob([bytes],{type:'image/png'}))
+ }))
  if(current.id===id)bindFiles(id)
 }
 function bindFiles(id){
  if(location.protocol!=='file:')return
  if(local.has(id)){
-  local.get(id).forEach((b,i)=>b&&($(i?'newFile':'oldFile').href='data:image/png;base64,'+b))
+  local.get(id).forEach((b,i)=>b&&($(i?'newFile':'oldFile').href=id.startsWith('duo')?b:'data:image/png;base64,'+b))
   return
  }
  const script=document.createElement('script')
@@ -39,6 +46,8 @@ function render(){
  current=scenes.find(s=>s.id===location.hash.slice(1))||scenes[0]
  const s=current
  const single=!!s.concept
+ document.querySelector('.showroom').classList.toggle('duoScene',!!s.duo)
+ $('viewer').style.setProperty('--ratio',s.duo?s.width/s.height:1)
  document.querySelector('.showroom').classList.toggle('liveScene',!!s.live||!!s.quick&&s.width===1254)
  document.querySelector('.showroom').classList.toggle('symbols',s.id==='quicksymbols')
  document.querySelector('.showroom').classList.toggle('widget',!!s.widget&&!s.guide)
@@ -51,7 +60,7 @@ function render(){
  $('switchImg').hidden=single
  $('newFile').textContent=single?'↓ 概念稿 PNG':'↓ 改版后 PNG'
  document.querySelector('.notes dl dd:last-child').textContent=single?'静态概念稿':'静态目标稿'
- document.querySelector('.stamp').textContent=s.quick?'D5 / iOS 快捷入口':s.live?'D5 / iOS 实时活动':s.widget?'D5  /  iOS 打卡小组件':single?'D5  /  iOS 每日排行榜':'D5  /  交付参考'
+ document.querySelector('.stamp').textContent=s.duo?'D5 / iPhone Duo':s.quick?'D5 / iOS 快捷入口':s.live?'D5 / iOS 实时活动':s.widget?'D5  /  iOS 打卡小组件':single?'D5  /  iOS 每日排行榜':'D5  /  交付参考'
  document.querySelectorAll('#pages a').forEach(a=>{
   if(a.hash==='#'+s.id){
    a.setAttribute('aria-current','page')
@@ -59,7 +68,7 @@ function render(){
    else if(a.offsetTop-rail.offsetTop+65>rail.scrollTop+rail.clientHeight||a.offsetTop-rail.offsetTop<rail.scrollTop)rail.scrollTop=a.offsetTop-rail.offsetTop-40
   }else a.removeAttribute('aria-current')
  })
- $('section').textContent=String(scenes.filter(a=>!!a.concept===single&&!!a.widget===!!s.widget&&!!a.guide===!!s.guide&&!!a.live===!!s.live&&!!a.quick===!!s.quick).indexOf(s)+1).padStart(2,'0')+' / '+s.group
+ $('section').textContent=String(scenes.filter(a=>!!a.concept===single&&!!a.widget===!!s.widget&&!!a.guide===!!s.guide&&!!a.live===!!s.live&&!!a.quick===!!s.quick&&!!a.duo===!!s.duo).indexOf(s)+1).padStart(2,'0')+' / '+s.group
  $('title').textContent=s.title
  document.title=s.title+' · 拼装效果 · Solitaire'
  $('source').textContent=s.source
@@ -68,7 +77,10 @@ function render(){
  if(single)$('method').textContent='排名和成绩为示例。Game Center 认证、数据与交互待实机验证。点击编号可在资源库查看和导出。'
  $('summary').textContent='关联素材编号（'+s.refs.length+'）'
  $('parts').innerHTML=s.refs.map(([id,label])=>`<div><a href="index.html#${id}"><code>#${id}</code>${label} ↗</a></div>`).join('')
- if(s.quick){
+ if(s.duo){
+ $('method').textContent=s.action+' 完整设备静态稿，实际系统区域与手势待真机验证。'
+ $('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="duo.html#'+s.id+'">对应布局规则与验收 ↗</a>')
+ }else if(s.quick){
  $('method').textContent=s.width===1254?'393 × 852 pt，导出含手机边框。系统布局待真机验证。':'符号大小与留白参考。系统控件请使用单色符号。'
  $('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="index.html#quickui">快捷入口新增素材 ↗</a><a class="allDaily" href="quick.html#'+s.id+'">查看交互说明 ↗</a>')
  }else if(s.live){
