@@ -1,4 +1,4 @@
-scenes.push(...duoScenes)
+scenes.push(...duoScenes,...introScenes)
 scenes.push(...['settings','guidesmall','guidemedium','guidelarge'].map((name,i)=>({
  id:'widget'+name,widget:true,concept:true,guide:true,width:900,height:1600,group:'小组件添加指南',
  title:['设置 · 小组件入口','添加指南 · 小号','添加指南 · 中号','添加指南 · 大号'][i],
@@ -20,11 +20,12 @@ widgets.forEach(a=>a.classList.add('widgetThumb'))
 const live=added.filter(a=>a.hash.startsWith('#live'))
 const quick=added.filter(a=>a.hash.startsWith('#quick'))
 const duo=added.filter(a=>a.hash.startsWith('#duo'))
-rail.prepend(label('iPhone Duo · iOS'),...duo,label('快捷入口 · iOS'),...quick,label('实时活动 · iOS'),...live,label('打卡小组件 · iOS'),...widgets,label('每日排行榜 · iOS'),...added.filter(a=>!widgets.includes(a)&&!live.includes(a)&&!quick.includes(a)&&!duo.includes(a)),label('原版与改版对比'))
+const intro=added.filter(a=>a.hash.startsWith('#intro'))
+rail.prepend(label('三步新手引导 · iOS'),...intro,label('iPhone Duo · iOS'),...duo,label('快捷入口 · iOS'),...quick,label('实时活动 · iOS'),...live,label('打卡小组件 · iOS'),...widgets,label('每日排行榜 · iOS'),...added.filter(a=>!widgets.includes(a)&&!live.includes(a)&&!quick.includes(a)&&!duo.includes(a)&&!intro.includes(a)),label('原版与改版对比'))
 const local=new Map()
 window.assemblyLocal=(id,imgs)=>{
  local.set(id,imgs.map(b=>{
-  if(!b||!id.startsWith('duo'))return b
+  if(!b||!/^(duo|intro)/.test(id))return b
   const raw=atob(b),bytes=new Uint8Array(raw.length)
   for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i)
   return URL.createObjectURL(new Blob([bytes],{type:'image/png'}))
@@ -34,7 +35,7 @@ window.assemblyLocal=(id,imgs)=>{
 function bindFiles(id){
  if(location.protocol!=='file:')return
  if(local.has(id)){
-  local.get(id).forEach((b,i)=>b&&($(i?'newFile':'oldFile').href=id.startsWith('duo')?b:'data:image/png;base64,'+b))
+  local.get(id).forEach((b,i)=>b&&($(i?'newFile':'oldFile').href=/^(duo|intro)/.test(id)?b:'data:image/png;base64,'+b))
   return
  }
  const script=document.createElement('script')
@@ -46,8 +47,8 @@ function render(){
  current=scenes.find(s=>s.id===location.hash.slice(1))||scenes[0]
  const s=current
  const single=!!s.concept
- document.querySelector('.showroom').classList.toggle('duoScene',!!s.duo)
- $('viewer').style.setProperty('--ratio',s.duo?s.width/s.height:1)
+ document.querySelector('.showroom').classList.toggle('duoScene',!!s.duo||!!s.intro)
+ $('viewer').style.setProperty('--ratio',s.duo||s.intro?s.width/s.height:1)
  document.querySelector('.showroom').classList.toggle('liveScene',!!s.live||!!s.quick&&s.width===1254)
  document.querySelector('.showroom').classList.toggle('symbols',s.id==='quicksymbols')
  document.querySelector('.showroom').classList.toggle('widget',!!s.widget&&!s.guide)
@@ -60,7 +61,7 @@ function render(){
  $('switchImg').hidden=single
  $('newFile').textContent=single?'↓ 概念稿 PNG':'↓ 改版后 PNG'
  document.querySelector('.notes dl dd:last-child').textContent=single?'静态概念稿':'静态目标稿'
- document.querySelector('.stamp').textContent=s.duo?'D5 / iPhone Duo':s.quick?'D5 / iOS 快捷入口':s.live?'D5 / iOS 实时活动':s.widget?'D5  /  iOS 打卡小组件':single?'D5  /  iOS 每日排行榜':'D5  /  交付参考'
+ document.querySelector('.stamp').textContent=s.intro?'D5 / 三步新手引导':s.duo?'D5 / iPhone Duo':s.quick?'D5 / iOS 快捷入口':s.live?'D5 / iOS 实时活动':s.widget?'D5  /  iOS 打卡小组件':single?'D5  /  iOS 每日排行榜':'D5  /  交付参考'
  document.querySelectorAll('#pages a').forEach(a=>{
   if(a.hash==='#'+s.id){
    a.setAttribute('aria-current','page')
@@ -68,7 +69,7 @@ function render(){
    else if(a.offsetTop-rail.offsetTop+65>rail.scrollTop+rail.clientHeight||a.offsetTop-rail.offsetTop<rail.scrollTop)rail.scrollTop=a.offsetTop-rail.offsetTop-40
   }else a.removeAttribute('aria-current')
  })
- $('section').textContent=String(scenes.filter(a=>!!a.concept===single&&!!a.widget===!!s.widget&&!!a.guide===!!s.guide&&!!a.live===!!s.live&&!!a.quick===!!s.quick&&!!a.duo===!!s.duo).indexOf(s)+1).padStart(2,'0')+' / '+s.group
+ $('section').textContent=String(scenes.filter(a=>!!a.concept===single&&!!a.widget===!!s.widget&&!!a.guide===!!s.guide&&!!a.live===!!s.live&&!!a.quick===!!s.quick&&!!a.duo===!!s.duo&&!!a.intro===!!s.intro).indexOf(s)+1).padStart(2,'0')+' / '+s.group
  $('title').textContent=s.title
  document.title=s.title+' · 拼装效果 · Solitaire'
  $('source').textContent=s.source
@@ -77,7 +78,10 @@ function render(){
  if(single)$('method').textContent='排名和成绩为示例。Game Center 认证、数据与交互待实机验证。点击编号可在资源库查看和导出。'
  $('summary').textContent='关联素材编号（'+s.refs.length+'）'
  $('parts').innerHTML=s.refs.map(([id,label])=>`<div><a href="index.html#${id}"><code>#${id}</code>${label} ↗</a></div>`).join('')
- if(s.duo){
+ if(s.intro){
+ $('method').textContent='视觉稿 V2 · 微动效 V1。静态原图含英文文案，演示数据不关联真实账号。'
+ $('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="welcome.html#'+s.id+'">播放本页微动效 ↗</a>')
+ }else if(s.duo){
  $('method').textContent=s.action+' 完整设备静态稿，实际系统区域与手势待真机验证。'
  $('parts').insertAdjacentHTML('afterbegin','<a class="allDaily" href="duo.html#'+s.id+'">对应布局规则与验收 ↗</a>')
  }else if(s.quick){

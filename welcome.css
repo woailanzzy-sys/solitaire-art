@@ -1,0 +1,12 @@
+#player{position:relative;max-width:300px;margin:auto;width:100%;border-radius:22px;overflow:hidden;background:#043525}
+#film{display:block;width:100%;aspect-ratio:393/852}
+#player button{position:absolute;background:transparent;padding:0}
+#player button:focus-visible,#player button:hover{outline:2px dashed #ffe291;outline-offset:-2px}
+#next{left:7%;top:83%;width:86%;height:7%}#skip{right:5%;top:4%;width:19%;height:5%}#later{top:92%;left:25%;width:50%;height:5%}
+#galleryIntro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#galleryIntro img{width:100%;display:block;border-radius:12px}
+#galleryIntro button{background:none;padding:0;cursor:zoom-in}
+#galleryIntro figure{margin:0}#galleryIntro figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:14px}
+#galleryIntro a{color:var(--mint)}
+#trail{border-left:2px solid var(--mint);padding:10px 12px;color:#c2e7d8;background:#102722}
+@media(max-width:650px){#galleryIntro{display:flex;overflow:auto}#galleryIntro figure{flex:0 0 65%}#player{max-width:240px;margin-bottom:15px}}

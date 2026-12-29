@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三步新手引导 · iOS版 V1.0 · Solitaire</title>
+<link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="ios.css?v=24"><link rel="stylesheet" href="welcome.css"></head>
+<body><header><div class="wrap bar"><a class="brand" href="index.html"><b>♠</b>Solitaire <span>美术工作台</span></a>
+<nav><a href="index.html">资源库</a><a href="assembly.html">拼装效果</a><a class="active" href="overview.html" aria-current="page">iOS版</a><a href="design/index.html?v=D5-1.1">设计规范</a><a href="history.html">版本记录</a></nav></div></header>
+<main class="wrap ios">
+<aside class="tree"><h2>iOS版</h2><details open><summary>V1.0</summary><a class="leaf" href="overview.html">功能总览与通用规则</a><a class="leaf" href="ios.html">排行榜</a><a class="leaf" href="widgets.html">每日挑战打卡小组件</a><a class="leaf" href="live.html">实时活动</a><a class="leaf" href="quick.html">快捷入口</a><a class="leaf" href="duo.html">iPhone Duo 适配</a><a class="leaf" href="#welcome" aria-current="page">三步新手引导</a></details>
+<div class="toc"><small>本页目录</small><a href="#preview">01　动效预览</a><a href="#art">02　视觉稿</a><a href="#flow">03　交互规则</a><a href="#qa">04　验收说明</a></div></aside>
+<article id="welcome"><div class="crumb">iOS版　 /　 V1.0　 /　 三步新手引导</div>
+<div class="heading"><h1>三步新手引导 <span>Onboarding</span></h1><a class="cta" href="clip-intro-all.mp4" download>下载完整动效 ↓</a></div>
+<p class="lead">从玻璃牌桌到系统续局，再到全球同题。D5 视觉稿 V2 与微动效 V1 已确认。</p>
+<section id="preview"><h2>01　动效预览 <small>每页 5 秒 · 完整版 15 秒 · 静音</small></h2>
+<div class="demo"><div id="player">
+<video id="film" muted playsinline preload="metadata" aria-label="新手引导动效"></video>
+<button id="next" aria-label="下一步"></button><button id="skip" aria-label="跳过"></button><button id="later" aria-label="稍后登录"></button>
+</div><div class="instructions">
+<div class="seg" id="steps"></div><h3 id="headline"></h3><p id="description"></p>
+<div id="actions"><button id="play">播放</button><button id="replay">重播</button></div>
+<p id="trail" aria-live="polite"></p>
+<div class="links"><a id="downloadClip" download>下载本页 MP4 ↓</a><a id="assemblyLink">原图与关联素材 ↗</a></div>
+</div></div></section>
+<section id="art"><h2>02　视觉稿 <small>1179 × 2556 px · 点击放大</small></h2><div id="galleryIntro"></div></section>
+<section id="flow"><h2>03　交互规则</h2><table><thead><tr><th>场景</th><th>产品行为</th></tr></thead><tbody>
+<tr><td>首次普通启动</td><td>加载完毕后进入第一页。通过小组件、实时活动或快捷入口启动时先处理目标牌局，不用引导阻断操作。</td></tr>
+<tr><td>第一页与第二页</td><td>Next 或向左滑进入下一步，向右滑返回。可随时 Skip，按普通启动路径进入游戏。演示的玻璃按钮、小组件和系统活动不执行牌局操作，也不申请权限。</td></tr>
+<tr><td>第三页</td><td>Sign In to Game Center 直接请求系统认证，不重复弹出游戏内登录引导。已认证时显示 Play Today。登录成功或 Maybe Later 均按今日状态分流。取消认证后可以重试或稍后登录。系统不可用时保留免登录入口，不追认历史成绩。</td></tr>
+<tr><td>完成与回看</td><td>跳过或完成后仅在本机记录。后续正常启动不重播，可在 Help Center 回看。回看、切页及设备开合均不重置进度。</td></tr>
+</tbody></table><div class="links"><a href="overview.html#save">存档与入口 ↗</a><a href="ios.html#flow">排行榜登录流程 ↗</a></div></section>
+<section id="qa"><h2>04　验收说明</h2><p>动画只作用于主视觉。标题、页码和按钮保持稳定。切页打断旧动画，操作无需等待播放结束。开启减少动态效果时默认展示静态稿。检查大字、旁白、离线、已登录、认证取消和折叠中断。网页仅演示动效及按钮去向，系统认证与实际路由待客户端验证。</p></section>
+</article></main><dialog id="zoomArt"><button aria-label="关闭">×</button><img alt=""></dialog>
+<script src="welcome-scenes.js"></script><script src="welcome.js"></script></body></html>

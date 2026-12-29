@@ -57,3 +57,5 @@ summary{cursor:pointer;color:var(--mint);font-size:13px}
 .symbols .stage img{aspect-ratio:auto;object-fit:contain}.symbols #viewer{max-width:920px;width:100%}#pages a[href^="#quick"] img{object-fit:contain;border:0}
 
 .duoScene #viewer{max-width:calc(max(460px,100dvh - 260px) * var(--ratio))}.duoScene .stage img{aspect-ratio:auto;object-fit:contain}#pages a[href^="#duo"] img{object-fit:contain;border:none}
+
+#pages a[href^="#intro"] img{object-fit:contain;border:0}
